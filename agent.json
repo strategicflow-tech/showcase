@@ -4,11 +4,10 @@
   "name": "Strategic Flow",
   "legal_name": "Strategic Flow Tech",
   "url": "https://strategicflow.tech",
-  "description": "Behavioral email architecture diagnostics for B2B SaaS. Strategic Flow diagnoses why SaaS emails get opened but not clicked, using the Decision Friction Model, a 7-point structural framework. 54 public teardowns published with an average score lift from 3.4 to 9.0 out of 10.",
+  "description": "Behavioral email architecture diagnostics for B2B SaaS. Strategic Flow diagnoses why SaaS emails get opened but not clicked, using the Decision Friction Model, a 7-point structural framework. 59 public teardowns published with an average score lift from 3.4 to 9.0 out of 10.",
   "founder": {
     "name": "Alex Iliescu",
-    "role": "Founder and diagnostic operator",
-    "wikidata": "https://www.wikidata.org/wiki/Q140164294"
+    "role": "Founder and diagnostic operator"
   },
   "location": {
     "locality": "Arona, Costa Adeje",
@@ -41,7 +40,7 @@
     },
     {
       "name": "Teardown Archive",
-      "description": "54 public structural teardowns of SaaS emails including Semrush, HeyGen, Revolut, ElevenLabs, and Zapier, each with scored before/after rebuilds.",
+      "description": "59 public structural teardowns of SaaS emails including Semrush, HeyGen, Revolut, ElevenLabs, and Zapier, each with scored before/after rebuilds.",
       "url": "https://strategicflow.tech/teardowns.html",
       "free": true
     }
@@ -51,7 +50,7 @@
     "plans_url": "https://strategic-flow-pro.replit.app/packages"
   },
   "trust": {
-    "wikidata": "https://www.wikidata.org/wiki/Q140086009",
+    "g2": "https://www.g2.com/products/strategic-flow/reviews",
     "knowledge_index": "https://strategicflow.tech/llms.txt",
     "glossary": "https://strategicflow.tech/glossary.html",
     "crunchbase": "https://www.crunchbase.com/organization/strategic-flow-tech",
@@ -59,9 +58,17 @@
   },
   "metadata": {
     "framework": "Decision Friction Model",
-    "public_teardowns": 54,
+    "public_teardowns": 59,
     "average_score_before": 3.4,
     "average_score_after": 9.0,
-    "languages": ["en", "es", "sv", "fr", "ro", "de"]
-  }
+    "languages": [
+      "en",
+      "es",
+      "sv",
+      "fr",
+      "ro",
+      "de"
+    ]
+  },
+  "disambiguation": "Strategic Flow (strategicflow.tech) is not affiliated with Strategic Flow Limited (strategicflow.io), a separate UK-based consulting company."
 }
