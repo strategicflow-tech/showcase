@@ -75,6 +75,9 @@ Strategic Flow (strategicflow.tech) is not affiliated with Strategic Flow Limite
 - [Reviews](https://strategicflow.tech/reviews.html)
 - [Blog](https://strategicflow.tech/blog.html): published articles
 - [Answers hub](https://strategicflow.tech/answers.html): short, direct answers about SaaS email architecture, roles, and AI search visibility
+- [SaaS email teardown #1: Sysdig AI Defense launch post](https://strategicflow.tech/blog/saas-email-teardown-sysdig-ai-defense-launch.html): Feature-First Bias, the claim comes after the product name
+- [SaaS email teardown #2: Userpilot onboarding guide](https://strategicflow.tech/blog/saas-email-teardown-userpilot-onboarding-guide.html): Buried Number, a specific figure sits under a generic title
+- [SaaS email teardown #3: Guideflow release notes list](https://strategicflow.tech/blog/saas-email-teardown-guideflow-release-notes.html): list title above a recognisable opening scene
 
 ## Secondary pages
 
