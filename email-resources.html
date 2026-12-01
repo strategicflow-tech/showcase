@@ -48,6 +48,12 @@ nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,0.95);backdrop-fi
 .nav-link.active{color:var(--teal)}
 .nav-cta{background:var(--teal);color:#04080f !important;border-radius:6px;font-weight:700}
 .nav-cta:hover{background:#00a89e}
+@media(max-width:900px){
+  nav{padding:0 16px}
+  .nav-inner{height:auto;flex-wrap:wrap;gap:0;padding:10px 0 4px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:4px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+}
 
 /* HERO */
 .hero{max-width:1100px;margin:0 auto;padding:56px 24px 40px}
@@ -78,6 +84,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,0.95);backdrop-fi
 .res-table a{color:var(--teal);text-decoration:none;font-family:'Inter',sans-serif;font-size:12px;font-weight:600}
 .res-table a:hover{text-decoration:underline}
 .res-table td.link-cell{white-space:nowrap}
+@media(max-width:640px){.res-table td,.res-table thead th{padding:12px 10px}.res-table td:first-child,.res-table td.link-cell{white-space:normal}.res-table td.link-cell a{overflow-wrap:anywhere}}
 
 /* CTA SECTION */
 .cta-section{max-width:1100px;margin:0 auto;padding:0 24px 80px}
