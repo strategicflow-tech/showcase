@@ -122,6 +122,12 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
 .footer-links a:hover{color:#fff;}
 .footer-copy{font-family:var(--mono);font-size:11px;color:#1D9E75;}
 @media(max-width:600px){.article-header,.article-body{padding-left:20px;padding-right:20px;}footer{padding:28px 20px;}}
+.sfx-cta{background:rgba(0,212,200,0.04);border:1px solid rgba(0,212,200,0.28);border-radius:10px;padding:28px;margin:48px 0 0;display:flex;flex-direction:column;gap:12px;}
+.sfx-cta-label{font-family:'DM Mono',monospace;font-size:10px;color:#00d4c8;letter-spacing:.14em;text-transform:uppercase;}
+.sfx-cta-title{font-family:'DM Serif Display',serif;font-size:24px;line-height:1.2;color:#fff;margin:0;}
+.sfx-cta-sub{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.65;margin:0;}
+.sfx-cta a.sfx-btn{display:inline-flex;align-self:flex-start;background:#00d4c8;color:#07090f;padding:11px 22px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;}
+.sfx-cta a.sfx-btn:hover{opacity:.85;}
 </style>
 
 <script type="application/ld+json">
@@ -239,6 +245,12 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
 <p>Test across structural patterns, not within them. A/B testing two feature-first subject lines finds a word-level preference. Testing an outcome-first subject against a feature-first subject for the same email finds structural signal — data that tells you whether your pattern architecture is the failure point, not just which words perform marginally better inside a broken pattern.</p>
 <h3>What is the Decision Friction Model in the context of email subjects?</h3>
 <p>The Decision Friction Model identifies seven structural points where SaaS emails lose the reader before conversion. For subject lines, the relevant failure point is the first: whether the subject signals an outcome or describes a topic. A subject that describes a topic requires the reader to infer whether the email is relevant — an inference step that introduces friction before the email is even opened. Removing that inference step by stating the outcome directly is the structural fix the model prescribes.</p>
+  <div class="sfx-cta">
+    <div class="sfx-cta-label">Free tool</div>
+    <p class="sfx-cta-title">Score your last email.</p>
+    <p class="sfx-cta-sub">Paste any SaaS email. Get a structural score from 1 to 10, a named failure pattern, and a rebuilt version. Runs in 90 seconds.</p>
+    <a href="https://strategic-flow-audit.replit.app" class="sfx-btn" target="_blank" rel="noopener">Run the free audit →</a>
+  </div>
 </article>
 
 <footer>
