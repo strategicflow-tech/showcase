@@ -92,3 +92,7 @@ alex@strategicflow.tech
 
 - Email: strategicflow@proton.me
 - WhatsApp: +34 658 071 917
+
+## DMARC domain protection
+
+- [DMARC setup help for small US and UK firms](https://strategicflow.tech/dmarc-protection.html): free one-page diagnosis, $49 monitoring-mode Start package for one domain (sender list, prepared DMARC record, 14-day report summary), optional enforcement with a written quote. Does not stop lookalike domains or hacked mailboxes.
