@@ -1,158 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The 7 checkpoints, explained | Strategic Flow</title>
-<meta name="description" content="What each of the seven Decision Friction Model checkpoints measures and how to read its score. Explanation only.">
+<meta name="description" content="How a Strategic Flow teardown scores an email on 7 checkpoints, from 1 to 10, and what each checkpoint looks for.">
 <style>
-:root{--bg:#070b10;--panel:#0d1620;--panel2:#111e2b;--line:#1d2c3c;--cyan:#3ee6f0;--amber:#ffb547;--red:#ff6b5b;--text:#e6eef6;--muted:#93a6b8;--r:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.28;animation:grid 24s linear infinite;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
-@keyframes grid{to{background-position:44px 44px,44px 44px}}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.tag{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(62,230,240,.35);padding:5px 10px;border-radius:99px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,6.5vw,3.1rem);line-height:1.12;margin:18px 0 12px}
-h2{font-family:Georgia,serif;font-size:clamp(1.3rem,4.4vw,1.8rem);margin:46px 0 14px}
-.lead{color:var(--muted);font-size:1.05rem;max-width:58ch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;min-width:0}
-.note{margin-top:14px;padding:14px 16px;border-left:3px solid var(--amber);background:var(--panel);border-radius:0 var(--r) var(--r) 0;font-size:.95rem}
-.scale{display:grid;gap:10px;margin-top:14px}
-@media(min-width:720px){.scale{grid-template-columns:repeat(3,1fr)}}
-.scale .card h3{font-size:1rem;margin-bottom:4px}
-.scale .lo h3{color:var(--red)}.scale .mid h3{color:var(--amber)}.scale .hi h3{color:var(--cyan)}
-.meter{height:9px;border-radius:99px;margin:14px 0 4px;background:linear-gradient(90deg,var(--red) 0%,var(--amber) 50%,var(--cyan) 100%);position:relative}
-.meter::after{content:"";position:absolute;left:44.4%;top:-4px;bottom:-4px;width:2px;background:rgba(255,255,255,.7)}
-.mlabels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
-.list{display:grid;gap:14px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-.cp header{display:flex;gap:12px;align-items:baseline}
-.cp .n{font-family:ui-monospace,Menlo,monospace;color:var(--cyan);font-size:.85rem}
-.cp h3{font-size:1.1rem}
-.cp .one{margin:6px 0 12px;color:var(--text)}
-.rows{display:grid;gap:8px}
-@media(min-width:720px){.rows{grid-template-columns:1fr 1fr}}
-.row{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;min-width:0}
-.row b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.row.lo{border-color:rgba(255,107,91,.45)}.row.hi{border-color:rgba(62,230,240,.4)}
-.look{grid-column:1/-1}
-.small{color:var(--muted);font-size:.85rem;margin-top:12px}
-a{color:var(--cyan)}
-footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line);padding-top:16px}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}*{transition:none!important}.rv{opacity:1;transform:none}}
+:root{--bg:#f6f5f1;--card:#ffffff;--ink:#1a1a1a;--mute:#666;--line:#e4e1d8;--red:#c0392b;--redbg:#fbeceb;--grn:#1e7a4c;--grnbg:#e8f4ed;--amb:#a86a00;--ambbg:#fdf3df;--acc:#111;--hl:#fff2a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1c1c1c;--ink:#ececec;--mute:#a0a0a0;--line:#2e2e2e;--red:#ff7b6b;--redbg:#2b1815;--grn:#5fd394;--grnbg:#13261b;--amb:#f0b64a;--ambbg:#2a2110;--acc:#f2f2f2;--hl:#5a4d00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:24px 16px 64px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:28px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:40px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute);background:var(--card)}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.big{font-size:64px;font-weight:800;line-height:1;color:var(--red)}
+.big small{font-size:24px;color:var(--mute);font-weight:600}
+.bands{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:10px 0 4px;min-width:240px}
+.bands i{flex:1}
+.bands i:nth-child(1){background:var(--red)}.bands i:nth-child(2){background:var(--amb)}.bands i:nth-child(3){background:#c9b300}.bands i:nth-child(4){background:var(--grn)}
+.pin{position:relative;height:14px}
+.pin b{position:absolute;left:25%;top:0;transform:translateX(-50%);font-size:12px}
+.lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.mail{font:15px/1.6 Georgia,"Times New Roman",serif;white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mail mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.mail sup{font:700 11px sans-serif;color:var(--red);margin-left:2px}
+.meta{font:13px sans-serif;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.pat{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.pat:first-child{border-top:0}
+.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.st{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;display:inline-block;margin-left:6px;vertical-align:middle}
+.st.f{background:var(--redbg);color:var(--red)}.st.p{background:var(--ambbg);color:var(--amb)}.st.ok{background:var(--grnbg);color:var(--grn)}
+.pat p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.before{background:var(--redbg);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+.dir{background:var(--grnbg);border-left:4px solid var(--grn);padding:10px 12px;border-radius:6px;margin:10px 0;font-size:15px}
+.lock{background:var(--ambbg);border-left:4px solid var(--amb);padding:10px 12px;border-radius:6px;margin:10px 0;font-size:15px;color:var(--ink)}
+.k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:0}
+.cta{background:var(--acc);color:var(--bg);border-radius:14px;padding:20px;margin:36px 0 0;font-weight:600}
+.cta span{opacity:.75;font-weight:400;font-size:14px;display:block;margin-top:4px}
+.foot{color:var(--mute);font-size:13px;margin-top:20px}
+code{font-size:.92em}
+.bands i{transform-origin:left;}
+.pin b{transition:left 1.4s cubic-bezier(.2,.8,.2,1)}
+.cta a,.cta a:visited{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cta span{opacity:1;font-size:16px;margin-top:8px;line-height:2}
+.cta .word{display:inline-block;font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;background:var(--bg);color:var(--ink);padding:3px 10px;border-radius:6px;margin:0 2px}
+.footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:14px}
+.footer strong{color:var(--ink)}
+.footer .word{font:700 14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:2px 8px;border-radius:6px}
+@media (max-width:560px){
+  body{padding:16px 16px 48px}
+  h1{font-size:23px}
+  .big{font-size:54px}
+  .card{padding:14px}
+  .mail{font-size:14px;padding:14px}
+  table.up thead,table.up tr:first-child{display:none}
+  table.up tr{display:block;border-top:1px solid var(--line);padding:10px 0}
+  table.up td{display:block;border:0;padding:2px 0}
+  table.up td:first-child{display:inline-block;font-weight:700;margin-right:6px}
+  table.up td:nth-child(2){display:inline;font-weight:700}
+  table.up td:nth-child(4){color:var(--amb);font-weight:600}
+}
+
+.model{font-size:15px}
+.model p{margin:0 0 8px}
+.pc{padding:0;overflow:hidden}
+.pc-h{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pc-h h3{margin:0;font-size:17px;flex:1}
+.pc-b{padding:6px 16px 12px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:4px 14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-child{border-top:0}
+.row .l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.row.here{background:var(--redbg);margin:6px -16px 0;padding:10px 16px;border-top:0}
+.row.here .l{color:var(--red)}
+.chk{font-size:12px;color:var(--mute);margin-top:2px}
+@media (max-width:560px){.row{grid-template-columns:1fr}.row .l{padding-top:0}}
+/* animation: pure CSS, no JS needed. Content is visible by default; keyframes only add motion. */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes pinmove{from{left:0%}to{left:25%}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+h2,.card,.cta,.mail,.sub,.foot{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.bands i{animation:grow .7s ease both}
+.bands i:nth-child(2){animation-delay:.15s}.bands i:nth-child(3){animation-delay:.3s}.bands i:nth-child(4){animation-delay:.45s}
+.pin b{animation:pinmove 1.4s cubic-bezier(.2,.8,.2,1) .3s both}
+.mail mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat left center/100% 100%;animation:sweep .8s ease both;animation-delay:calc(.5s + var(--i,0)*.18s)}
+.st{animation:pop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:.4s}
+.cta{transition:transform .3s ease}
+.cta:hover{transform:translateY(-2px)}
+/* scroll-driven reveal where the browser supports it (Chrome and Android Chrome 115+, Safari 26+) */
+@supports (animation-timeline:view()){
+  h2,.card,.cta,.mail,.foot{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  .mail mark{animation:sweep linear both;animation-timeline:view();animation-range:entry 10% entry 80%;animation-delay:0s}
+  .st{animation:pop linear both;animation-timeline:view();animation-range:entry 10% entry 70%;animation-delay:0s}
+}
+/* reduced motion (also set by Android "remove animations" and battery saver): fade only, no movement */
+@media (prefers-reduced-motion:reduce){
+  h2,.card,.cta,.mail,.sub,.foot{animation:fade .6s ease both}
+  .bands i,.pin b,.st{animation:fade .6s ease both}
+  .mail mark{animation:none;background-size:100% 100%}
+  .cta{transition:none}.cta:hover{transform:none}
+  @supports (animation-timeline:view()){
+    h2,.card,.cta,.mail,.foot{animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .st{animation:none}
+  }
+}
+
+.lead{font-size:17px;color:var(--ink);margin:0 0 18px}
+.band{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.band:first-of-type{border-top:0}
+.band .r{flex:0 0 92px;font:700 18px ui-monospace,Menlo,Consolas,monospace}
+.band p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+@media (max-width:560px){.band{flex-direction:column;gap:2px}.band .r{flex:none}}
+table.map td:first-child{font-weight:700}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <span class="tag mono">Strategic Flow · Reading guide</span>
-  <h1>The 7 checkpoints, explained</h1>
-  <p class="lead">Each teardown scores one email on seven checkpoints. This page says what each checkpoint looks at and how to read its score. It explains what is measured. It does not say how to change an email.</p>
+<div class="wrap">
+<span class="tag">Strategic Flow</span>
+<h1>The 7 checkpoints, explained</h1>
+<p class="sub">How a Strategic Flow teardown scores an email, and what each of the seven checkpoints looks for.</p>
 
-  <h2 class="rv">How to read a score</h2>
-  <section class="card rv">
-    <p>Every checkpoint gets a score from 1 to 10. The overall score is the simple average of the seven, rounded.</p>
-    <div class="meter" role="img" aria-label="Scale from 1 to 10 with a mark at 5"></div>
-    <div class="mlabels"><span>1</span><span>5</span><span>10</span></div>
-    <div class="note">Below 5 on a single checkpoint is a structural failure in this model. The overall number matters less than how many checkpoints sit below 5.</div>
-    <div class="scale">
-      <div class="card lo"><h3>1 to 4</h3><p>The structure works against the reader at this checkpoint.</p></div>
-      <div class="card mid"><h3>5 to 6</h3><p>Mixed. Something works, something is missing or late.</p></div>
-      <div class="card hi"><h3>7 to 10</h3><p>The structure helps the reader at this checkpoint.</p></div>
-    </div>
-    <p class="small">Scores are my judgment of the email as written. They do not measure opens, clicks, replies or results.</p>
-  </section>
+<div class="card model">
+<p class="lead"><strong>Decision friction</strong> is any structural element of an email that interrupts, delays or removes the reader's decision to act.</p>
+<p>A checkpoint is one question asked of an email. When the answer is no, the failure has a name. Seven questions, seven named failures.</p>
+<p>These are structure problems, not tone problems. They are about the <em>order</em> information arrives in: what the reader sees first, what they are asked to do, and where the proof sits. Better wording does not fix a wrong order.</p>
+</div>
 
-  <h2 class="rv">The seven checkpoints</h2>
-  <section class="list">
+<h2>How to read a score</h2>
+<div class="card">
+<p style="margin:0 0 10px;color:var(--mute);font-size:15px">Every email gets one score from 1 to 10 for structural soundness. Deliverability and design polish are not scored. The score is a judgment of the email as written. It does not predict opens, clicks or replies.</p>
+<div class="band"><div class="r"><span class="sw" style="background:var(--red)"></span>1 to 3</div><div><strong>Structurally broken</strong><p>No reason to open, no clear action if they do. Can perform worse than not sending.</p></div></div>
+<div class="band"><div class="r"><span class="sw" style="background:var(--amb)"></span>3.5 to 5.5</div><div><strong>Competent but leaking</strong><p>Clear and professional, nothing embarrassing, but information arrives in the wrong order. A common and expensive band, because nothing looks wrong.</p></div></div>
+<div class="band"><div class="r"><span class="sw" style="background:#c9b300"></span>6 to 7.5</div><div><strong>Working, with one weak link</strong><p>Usually a strong opening let down by a vague CTA, or a sharp offer buried under a soft subject line.</p></div></div>
+<div class="band"><div class="r"><span class="sw" style="background:var(--grn)"></span>8 to 10</div><div><strong>Reader-ordered</strong><p>The subject earns the open, the first line names something the reader recognises, the strongest fact appears early, and the CTA states the reader's action.</p></div></div>
+</div>
 
-    <article class="card cp rv">
-      <header><span class="n">01</span><h3>Filing Label Subject</h3></header>
-      <p class="one">The subject names a topic category instead of the reader's consequence.</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>The subject line, and whether it says what changes for the reader or only what the email is about.</div>
-        <div class="row lo"><b>Low score</b>The subject reads like a folder tab: a topic, a product name or two company names.</div>
-        <div class="row hi"><b>High score</b>The subject names something the reader gains or avoids.</div>
-      </div>
-    </article>
+<h2>The seven checkpoints</h2>
+<p class="foot" style="margin-top:0">Each checkpoint is a question. The name under it is the failure pattern a teardown names when the answer is no.</p>
+<div class="card pc"><div class="pc-h"><div class="n">1</div><h3>Subject line</h3><span class="st p" style="margin-left:0">Filing Label Subject</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Does the subject name a consequence or open a curiosity gap, or does it only file the email under a topic?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>The subject announces the topic like a folder tab. No consequence, no reason to open.</div></div>
+<div class="row"><div class="l">High score looks like</div><div>The subject names something the reader gains or avoids, or opens a gap the reader wants closed.</div></div>
+<div class="row"><div class="l">Published rate</div><div>83% of SaaS emails.</div></div>
+</div></div>
+<div class="card pc"><div class="pc-h"><div class="n">2</div><h3>Lead construction</h3><span class="st p" style="margin-left:0">Consequence-After-Caveat</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Does line 1 name the reader's situation, or the company's news? Does the consequence come before the caveat?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>The outcome is buried behind qualifications, context or disclaimers. The caveat arrives first.</div></div>
+<div class="row"><div class="l">High score looks like</div><div>Line 1 names something the reader recognises, and the reason to care comes before any context.</div></div>
+<div class="row"><div class="l">Published rate</div><div>74% of SaaS lifecycle emails.</div></div>
+</div></div>
+<div class="card pc"><div class="pc-h"><div class="n">3</div><h3>Feature → Outcome</h3><span class="st p" style="margin-left:0">Feature-First Bias</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Is every feature claim translated into what changes for the reader?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>The email leads with what the product does, not with what changes for the reader.</div></div>
+<div class="row"><div class="l">High score looks like</div><div>Each feature is followed by the change the reader will see, in the reader's own situation.</div></div>
+<div class="row"><div class="l">Published rate</div><div>83% of audited SaaS emails.</div></div>
+</div></div>
+<div class="card pc"><div class="pc-h"><div class="n">4</div><h3>Visual hierarchy</h3><span class="st p" style="margin-left:0">Missing Visual Hierarchy</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Does the key item carry the heaviest visual weight, with secondary items below it?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>Everything carries equal weight. No single dominant update and no single clear next step.</div></div>
+<div class="row"><div class="l">High score looks like</div><div>One item leads, secondary items sit below it, and the main action is easy to find.</div></div>
+<div class="row"><div class="l">Published rate</div><div>71% of product update and changelog emails.</div></div>
+</div></div>
+<div class="card pc"><div class="pc-h"><div class="n">5</div><h3>Before/After contrast</h3><span class="st p" style="margin-left:0">Implied Transformation</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Is the reader's before state named, and the after state specific and verifiable?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>Improvement claims use adjectives such as "faster" or "better" instead of before/after numbers. No baseline, no measured result.</div></div>
+<div class="row"><div class="l">High score looks like</div><div>The before state is named and the after state is a specific number or result the reader can check.</div></div>
+<div class="row"><div class="l">Published rate</div><div>74% of audited SaaS emails.</div></div>
+</div></div>
+<div class="card pc"><div class="pc-h"><div class="n">6</div><h3>Social proof</h3><span class="st p" style="margin-left:0">Zero/Buried Social Proof</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Is there a third-party voice above the fold: a named customer, a sourced number or a verifiable result?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>No third-party voice, named result or sourced number, or the proof sits below the point where it would reduce hesitation.</div></div>
+<div class="row"><div class="l">High score looks like</div><div>A named customer, a sourced number or a verifiable result appears early, next to the claim it supports.</div></div>
+<div class="row"><div class="l">Published rate</div><div>69% of SaaS product update emails.</div></div>
+</div></div>
+<div class="card pc"><div class="pc-h"><div class="n">7</div><h3>CTA language</h3><span class="st p" style="margin-left:0">Guest Language CTA</span></div>
+<div class="pc-b">
+<div class="row"><div class="l">The question</div><div>Does the call to action use ownership language, or guest language?</div></div>
+<div class="row"><div class="l">Low score looks like</div><div>The verb puts the reader outside the action, as a visitor to the brand's offer. "Learn more", "Explore".</div></div>
+<div class="row"><div class="l">High score looks like</div><div>The verb puts the reader inside the action, as the person doing it. "Fix my reporting", "Start my free audit".</div></div>
+<div class="row"><div class="l">Published rate</div><div>96% of audited SaaS emails.</div></div>
+</div></div>
 
-    <article class="card cp rv">
-      <header><span class="n">02</span><h3>Feature-First Bias</h3></header>
-      <p class="one">The email leads with what the product does, not what changes for the reader.</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>The first full sentence after the greeting, and whose situation it describes.</div>
-        <div class="row lo"><b>Low score</b>The opening describes the company or the product. The reader's situation comes later.</div>
-        <div class="row hi"><b>High score</b>The opening describes the reader's situation or what changes for them.</div>
-      </div>
-    </article>
+<h2>The seven failure patterns, in glossary order</h2>
+<div class="card">
+<table class="map">
+<tr><th>#</th><th>Failure pattern</th><th>Checkpoint it fails</th><th>Published rate</th></tr>
+<tr><td>1</td><td>Guest Language CTA</td><td>7. CTA language</td><td>96% of audited SaaS emails</td></tr><tr><td>2</td><td>Feature-First Bias</td><td>3. Feature → Outcome</td><td>83% of audited SaaS emails</td></tr><tr><td>3</td><td>Filing Label Subject</td><td>1. Subject line</td><td>83% of SaaS emails</td></tr><tr><td>4</td><td>Missing Visual Hierarchy</td><td>4. Visual hierarchy</td><td>71% of product update and changelog emails</td></tr><tr><td>5</td><td>Implied Transformation</td><td>5. Before/After contrast</td><td>74% of audited SaaS emails</td></tr><tr><td>6</td><td>Consequence-After-Caveat</td><td>2. Lead construction</td><td>74% of SaaS lifecycle emails</td></tr><tr><td>7</td><td>Zero/Buried Social Proof</td><td>6. Social proof</td><td>69% of SaaS product update emails</td></tr>
+</table>
+<p class="foot" style="margin-bottom:0">Each rate has its own sample. They describe how common a pattern is in audited emails, not how a given email will perform.</p>
+</div>
 
-    <article class="card cp rv">
-      <header><span class="n">03</span><h3>Consequence-After-Caveat</h3></header>
-      <p class="one">The reason to care arrives after qualifications, context or disclaimers.</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>How far down the email the first real consequence for the reader appears, and what comes before it.</div>
-        <div class="row lo"><b>Low score</b>Context, mechanism and background come first. The consequence is at the end or never stated.</div>
-        <div class="row hi"><b>High score</b>The consequence comes first. Context follows for the reader who wants it.</div>
-      </div>
-    </article>
+<div class="card">
+<h3>Beyond the seven</h3>
+<p style="margin:0;color:var(--mute);font-size:15px"><strong style="color:var(--ink)">Generic Urgency Theatre</strong> means fake deadlines and vague scarcity with no stated consequence. It appears in 55% of promotional and re-engagement emails. A teardown can name it as an extra finding. It is never counted as an eighth pattern.</p>
+</div>
 
-    <article class="card cp rv">
-      <header><span class="n">04</span><h3>Zero/Buried Social Proof</h3></header>
-      <p class="one">The strongest proof is absent, or placed late.</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>Whether a customer, a number or a result is named, and where it sits in the email.</div>
-        <div class="row lo"><b>Low score</b>Every claim comes from the company about itself, or the proof is general and appears late.</div>
-        <div class="row hi"><b>High score</b>A named, checkable proof sits near the claim it supports.</div>
-      </div>
-    </article>
+<h2>What a teardown contains</h2>
+<div class="card model">
+<p><strong>The diagnosis.</strong> The failure patterns present, each with a direct quote from the email as evidence.</p>
+<p><strong>Three critical issues.</strong> Each one named, with why it costs conversion and the line it comes from.</p>
+<p><strong>Seven upgrades.</strong> One for each checkpoint, in the order above.</p>
+<p><strong>A score.</strong> One number from 1 to 10, placed in a band.</p>
+</div>
 
-    <article class="card cp rv">
-      <header><span class="n">05</span><h3>Implied Transformation</h3></header>
-      <p class="one">Benefits are described in adjectives instead of a concrete before and after.</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>Whether I can picture the reader's situation before and after, in concrete terms.</div>
-        <div class="row lo"><b>Low score</b>Words like "faster", "better" or "only what matters", with nothing shown.</div>
-        <div class="row hi"><b>High score</b>A specific before and after, with a sample, a number or a named task.</div>
-      </div>
-    </article>
-
-    <article class="card cp rv">
-      <header><span class="n">06</span><h3>Missing Visual Hierarchy</h3></header>
-      <p class="one">Several items get equal weight, so no priority is visible.</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>Whether one thing stands out, and whether the main action is easy to find at a glance.</div>
-        <div class="row lo"><b>Low score</b>Paragraphs, claims and links carry the same weight. The eye has no place to land.</div>
-        <div class="row hi"><b>High score</b>The order of importance is visible before reading a word.</div>
-      </div>
-    </article>
-
-    <article class="card cp rv">
-      <header><span class="n">07</span><h3>Guest Language CTA</h3></header>
-      <p class="one">The call to action makes the reader a spectator, as in "learn more".</p>
-      <div class="rows">
-        <div class="row look"><b>What I look at</b>The wording of the ask, who performs the action, and what the reader gets after the click.</div>
-        <div class="row lo"><b>Low score</b>The ask is "explore", "discover" or "see more", or there is no ask, only a link.</div>
-        <div class="row hi"><b>High score</b>The reader is the actor, the step is concrete and its cost is clear.</div>
-      </div>
-    </article>
-  </section>
-
-  <p class="small rv">Teardowns follow this order: subject, opening, consequence, proof, transformation, hierarchy, call to action. Diagnosis only. A rebuilt email is a separate piece of work.</p>
-
-  <footer>Alex Iliescu · Strategic Flow · <a href="https://strategicflow.tech">strategicflow.tech</a></footer>
-</main>
-<script>
-(function(){
-  var els=document.querySelectorAll('.rv');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-})();
-</script>
+<div class="cta">→ Want the full rebuild? DM Strategic Flow or visit strategicflow.tech</div>
+<p class="foot" style="text-align:center">Strategic Flow · strategicflow.tech</p>
+</div>
 </body>
 </html>
