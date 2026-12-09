@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your welcome email to me, read in two minutes | Strategic Flow teardown</title>
+<meta name="description" content="A Decision Friction Model teardown of a SaaS welcome email. Diagnosis only.">
+<style>
+:root{--bg:#070b10;--panel:#0d1620;--panel2:#111e2b;--line:#1d2c3c;--cyan:#3ee6f0;--amber:#ffb547;--red:#ff6b5b;--text:#e6eef6;--muted:#93a6b8;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.28;animation:grid 24s linear infinite;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+@keyframes grid{to{background-position:44px 44px,44px 44px}}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(62,230,240,.35);padding:5px 10px;border-radius:99px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.9rem,6.5vw,3.1rem);line-height:1.12;margin:18px 0 12px}
+h2{font-family:Georgia,serif;font-size:clamp(1.3rem,4.4vw,1.8rem);margin:46px 0 14px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:56ch}
+.hero{display:grid;gap:26px;align-items:center;margin-top:8px}
+@media(min-width:720px){.hero{grid-template-columns:1.25fr .75fr}}
+.ring{position:relative;width:min(230px,70vw);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--amber);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px rgba(255,181,71,.55))}
+.ring.in .fg{stroke-dashoffset:var(--off)}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .num b{font-family:Georgia,serif;font-size:3.6rem;line-height:1}
+.ring .num span{color:var(--muted);font-size:.85rem}
+.note{margin-top:14px;padding:14px 16px;border-left:3px solid var(--amber);background:var(--panel);border-radius:0 var(--r) var(--r) 0;color:var(--text);font-size:.95rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+.spec{display:grid;gap:10px}
+.subj{font-size:.78rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.subj q{display:block;font-size:1.15rem;color:var(--text);letter-spacing:0;text-transform:none;margin-top:4px;quotes:"\201C" "\201D";overflow-wrap:anywhere}
+.path{display:grid;gap:10px;margin-top:6px;counter-reset:s}
+@media(min-width:720px){.path{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;font-size:.9rem;counter-increment:s;min-width:0}
+.step::before{content:counter(s);font-family:ui-monospace,Menlo,monospace;color:var(--cyan);font-size:.75rem;display:block;margin-bottom:4px}
+.step small{display:block;color:var(--muted);margin-top:4px;font-size:.8rem}
+.step.hot{border-color:rgba(255,181,71,.6);box-shadow:0 0 0 1px rgba(255,181,71,.25) inset}
+.grid{display:grid;gap:14px}
+.cp{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.cp.in,.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.cp header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cp h3{font-size:1.02rem}
+.score{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem;color:var(--amber)}
+.score.ok{color:var(--cyan)}
+.def{color:var(--muted);font-size:.86rem;margin:4px 0 10px}
+.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--amber));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar i.ok{background:linear-gradient(90deg,#1fb7c2,var(--cyan))}
+.cp.in .bar i{width:var(--w)}
+.see{margin-top:11px;font-size:.93rem}
+.see b{color:var(--cyan);font-weight:600}
+.legend{font-size:.8rem;color:var(--muted);margin-top:8px}
+.good{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.good .card{border-color:rgba(62,230,240,.35)}
+.good h3{color:var(--cyan);font-size:1rem;margin-bottom:4px}
+.cta{margin-top:50px;text-align:center;padding:30px 20px;border-radius:18px;border:1px solid rgba(62,230,240,.4);background:radial-gradient(ellipse at 50% 0,rgba(62,230,240,.12),transparent 70%),var(--panel)}
+.cta h2{margin-top:0}
+.btn{display:inline-block;margin-top:16px;padding:14px 26px;border-radius:99px;background:var(--cyan);color:#041014;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 0 rgba(62,230,240,.5);animation:pulse 2.6s infinite}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,240,.45)}70%{box-shadow:0 0 0 16px rgba(62,230,240,0)}100%{box-shadow:0 0 0 0 rgba(62,230,240,0)}}
+.small{color:var(--muted);font-size:.85rem;margin-top:12px}
+a{color:var(--cyan)}
+footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){body::before,.btn{animation:none}*{transition:none!important}.cp,.rv{opacity:1;transform:none}.cp .bar i{width:var(--w)}.ring .fg{stroke-dashoffset:var(--off)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag mono">Strategic Flow · Teardown</span>
+  <h1>Your welcome email to me, read in two minutes</h1>
+  <p class="lead">A Decision Friction Model teardown of one welcome email. Seven checkpoints, each scored from 1 to 10. Diagnosis only.</p>
+
+  <section class="hero rv" style="margin-top:28px">
+    <div>
+      <div class="note">Below 5 on a single checkpoint is a structural failure in this model. <b>Three of the seven checkpoints sit below it.</b></div>
+      <p class="legend">Scores are my judgment on a 1 to 10 scale. The overall score is the simple average of the seven, rounded.</p>
+    </div>
+    <div class="ring" id="ring" role="img" aria-label="Overall score 5 out of 10" style="--off:169.7">
+      <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54"/></svg>
+      <div class="num"><b data-count="5">0</b><span>out of 10</span></div>
+    </div>
+  </section>
+
+  <h2 class="rv">The specimen</h2>
+  <section class="card spec rv">
+    <div class="subj">Subject line<q>You're set up. Now connect your graph to your AI</q></div>
+    <div class="path">
+      <div class="step">Status and greeting<small>Tools connected, graph building</small></div>
+      <div class="step">What you just unlocked<small>Three bullets: graph, answers, access</small></div>
+      <div class="step hot">The step that makes it click<small>Connect to Claude or ChatGPT, about a minute</small></div>
+      <div class="step">Trial and what happens next<small>14 days to 23 December, tips, Connectors, PS</small></div>
+    </div>
+    <p class="legend">The one action the email asks for arrives at step 3 of 4, about halfway down.</p>
+  </section>
+
+  <h2 class="rv">The scorecard</h2>
+  <section class="grid">
+    <article class="card cp" style="--w:70%"><header><h3>Filing Label Subject</h3><span class="score ok">7/10</span></header>
+      <p class="def">The subject names a topic category instead of the reader's consequence.</p>
+      <div class="bar" role="img" aria-label="7 out of 10"><i class="ok"></i></div>
+      <p class="see"><b>What I see:</b> the subject gives a status and the next action, not a topic label. "Graph" is the product's own word, and a new user may not have a picture of it yet.</p></article>
+
+    <article class="card cp" style="--w:40%"><header><h3>Feature-First Bias</h3><span class="score">4/10</span></header>
+      <p class="def">The email leads with what the product does, not what changes for the reader.</p>
+      <div class="bar" role="img" aria-label="4 out of 10"><i></i></div>
+      <p class="see"><b>What I see:</b> after the greeting, the first full sentence is about what Fivo is doing: building the company's graph. "What you just unlocked" then lists the graph, the answers and the access rules. What changes in my working day waits for the next section.</p></article>
+
+    <article class="card cp" style="--w:50%"><header><h3>Consequence-After-Caveat</h3><span class="score">5/10</span></header>
+    <p class="def">The reason to care arrives after qualifications, context or disclaimers.</p>
+      <div class="bar" role="img" aria-label="5 out of 10"><i></i></div>
+      <p class="see"><b>What I see:</b> the headline carries the consequence: "Now let your AI use it". The sentence that explains it, "instead of starting from zero", comes after the unlocked list, about halfway down. Trial dates and next steps follow the single action.</p></article>
+
+    <article class="card cp" style="--w:30%"><header><h3>Zero/Buried Social Proof</h3><span class="score">3/10</span></header>
+      <p class="def">The strongest proof is absent, or placed late.</p>
+      <div class="bar" role="img" aria-label="3 out of 10"><i></i></div>
+      <p class="see"><b>What I see:</b> no customer, number or sample answer in the screenshots. "Fivo never gives anyone access to more than they already have" is a promise about access with nothing shown beside it. For someone who has already signed up this matters less than in a cold email, so it is not scored lower.</p></article>
+
+    <article class="card cp" style="--w:40%"><header><h3>Implied Transformation</h3><span class="score">4/10</span></header>
+      <p class="def">Benefits are described in adjectives instead of a concrete before and after.</p>
+      <div class="bar" role="img" aria-label="4 out of 10"><i></i></div>
+      <p class="see"><b>What I see:</b> "answers with context" and "from what your company actually knows" describe the result in general words. There is no sample question and answer. "Instead of starting from zero" is the closest line to a before and after.</p></article>
+
+    <article class="card cp" style="--w:50%"><header><h3>Missing Visual Hierarchy</h3><span class="score">5/10</span></header>
+      <p class="def">Several items get equal weight, so no priority is visible.</p>
+      <div class="bar" role="img" aria-label="5 out of 10"><i></i></div>
+      <p class="see"><b>What I see:</b> logo, eyebrow, headline and bold section headings give a clear order. The action, "Connect Fivo to your AI", appears in my screenshots as a plain line of text with no visible button shape, at the weight of the body. The trial paragraph, three bullets and the PS then follow at equal weight. This may be how my phone renders dark mode; I did not check on desktop.</p></article>
+
+    <article class="card cp" style="--w:70%"><header><h3>Guest Language CTA</h3><span class="score ok">7/10</span></header>
+      <p class="def">The call to action makes the reader a spectator, as in "learn more".</p>
+      <div class="bar" role="img" aria-label="7 out of 10"><i class="ok"></i></div>
+      <p class="see"><b>What I see:</b> "Connect Fivo to your AI" puts me in the driver's seat, and "about a minute" gives its cost. A second link, "Connectors", sits lower and is a smaller step that competes a little.</p></article>
+    <p class="legend">The white mark on each bar is the 5 line.</p>
+  </section>
+
+  <h2 class="rv">What holds up</h2>
+  <section class="good rv">
+    <div class="card"><h3>One next step, with its cost</h3><p>The email asks for one thing and says it takes about a minute. Many welcome emails list five.</p></div>
+    <div class="card"><h3>An honest trial note</h3><p>The end date is stated (23 December) and a reminder is promised before it. Nothing is hidden.</p></div>
+    <div class="card"><h3>A person behind it</h3><p>It is signed by the CEO, and the PS invites a reply for personal onboarding.</p></div>
+  </section>
+  <p class="small rv">The roast is on the email, not on the person. Welcome emails are hard to write well.</p>
+  <p class="small rv">Method: screenshots of the email as received on 9 December 2026, 17:50, on a phone in dark mode. Images, link targets, the preview line and the desktop layout were not reviewed.</p>
+
+  <section class="cta rv">
+    <h2>Want the rebuilt version?</h2>
+    <p class="lead" style="margin:0 auto">This page is the diagnosis. The rebuilt email, scored on the same seven checkpoints, is a separate piece of work, and everything stays in writing by email.</p>
+    <a class="btn" href="mailto:strategicflow@proton.me?subject=Rebuild%20of%20the%20Fivo%20welcome%20email">Reply by email</a>
+    <p class="small"><a href="https://strategicflow.tech/decision-friction-model.html">See how the Decision Friction Model works</a>.</p>
+  </section>
+
+  <footer>Alex Iliescu · Strategic Flow · <a href="https://strategicflow.tech">strategicflow.tech</a></footer>
+</main>
+<script>
+(function(){
+  var els=document.querySelectorAll('.cp,.rv,.ring');
+  function countUp(n){var t=+n.dataset.count,s=null;function f(ts){if(s===null)s=ts;var p=Math.min((ts-s)/1400,1);n.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});document.querySelectorAll('[data-count]').forEach(function(n){n.textContent=n.dataset.count});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var c=e.target.querySelector('[data-count]');if(c)countUp(c);io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
