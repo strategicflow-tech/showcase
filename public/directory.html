@@ -9,6 +9,8 @@
 <link rel="canonical" href="https://strategic-flow-audit.replit.app/directory" />
 <link rel="alternate" hreflang="en-us" href="https://strategic-flow-audit.replit.app/directory" />
 <link rel="alternate" hreflang="x-default" href="https://strategic-flow-audit.replit.app/directory" />
+<link rel="alternate" hreflang="en" href="https://audit.strategicflow.tech/directory?lang=en" />
+<link rel="alternate" hreflang="es" href="https://audit.strategicflow.tech/directory?lang=es" />
 <meta property="og:title" content="ToolIndex — U.S. SaaS &amp; Tool Directory | {{PRODUCT_COUNT}} Free Listings" />
 <meta property="og:description" content="Browse {{PRODUCT_COUNT}} SaaS tools in a clean, low-spam U.S. directory. Submit your product free, claim your listing, and collect upvotes." />
 <meta property="og:url" content="https://strategic-flow-audit.replit.app/directory" />
@@ -953,6 +955,49 @@ details[open] .dir-faq-q::after{transform:rotate(45deg);}
   .dir-fomo-row{flex-direction:column;align-items:flex-start;gap:4px;padding:6px 4px;min-height:64px;}
   .dir-fomo-desc-wrap{width:100%;flex:none;}
 }
+
+/* Keep the ToolIndex header on one line at desktop widths. */
+.dir-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,1.8vw,24px);width:100%;max-width:1440px;margin:0 auto;padding:14px clamp(20px,2.8vw,40px);box-sizing:border-box;}
+.dir-nav-logo{white-space:nowrap;flex:0 0 auto;min-width:max-content;}
+.dir-nav-links{min-width:0;justify-content:space-between;gap:clamp(8px,1vw,16px);flex-wrap:nowrap;}
+.dir-nav-links a{font-size:clamp(10px,.95vw,12px);white-space:nowrap;flex:0 0 auto;}
+.dir-nav-cta{font-size:clamp(10px,.9vw,12px);padding:8px clamp(10px,1vw,18px);white-space:nowrap;}
+.dir-nav .toolindex-language-toggle{margin-left:0;}
+/* Center the directory columns and prevent long category labels from widening them. */
+.dir-body-wrap{width:100%;max-width:1280px;margin:0 auto;box-sizing:border-box;}
+.dir-body-wrap,.dir-body-main,.dir-body-sidebar,.dir-collections-widget,#dirCollections,.dir-collection-item{min-width:0;}
+.dir-collections-widget:not(.expanded) #dirCollections .dir-collection-item:nth-child(n+13){display:none;}
+.dir-collections-widget.expanded #dirCollections .dir-collection-item{display:flex;}
+.dir-collection-item{gap:8px;overflow:hidden;}
+.dir-collection-name{min-width:0;overflow-wrap:anywhere;}
+.dir-collection-count{flex:0 0 auto;}
+.dir-collections-toggle{display:flex;align-items:center;justify-content:flex-start;width:100%;margin-top:8px;padding:8px 0;border:0;background:transparent;color:var(--teal);font:700 11px/1.4 var(--mono);text-align:left;cursor:pointer;}
+.dir-collections-toggle:hover{text-decoration:underline;text-underline-offset:3px;}
+.dir-collections-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+.dir-collections-toggle[hidden]{display:none;}
+.dir-collections-toggle-label-es{display:none;}
+html[lang="es"] .dir-collections-toggle-label-en{display:none;}
+html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
+@media(min-width:961px) and (max-width:1199px){
+  .dir-nav{padding:12px 20px;gap:12px;}
+  .dir-nav-logo{font-size:11px;gap:7px;}
+  .dir-nav-links{gap:10px;}
+  .dir-nav-links a{font-size:11px;}
+  .dir-nav-cta{font-size:11px;padding:8px 10px;}
+  .dir-nav .toolindex-language-toggle{height:44px;min-height:44px;padding:0 10px;font-size:12px;}
+}
+@media(max-width:960px){
+  .dir-nav{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;}
+  .dir-nav-links{display:none;}
+  .dir-hamburger{display:flex;margin-left:auto;}
+  .dir-nav .toolindex-language-toggle{margin-left:0;}
+}
+@media(max-width:600px){
+  .dir-body-wrap{padding-left:16px;padding-right:16px;}
+  .dir-collections-widget #dirCollections{overflow-x:hidden;}
+  .dir-lb-tabs{min-width:0;max-width:100%;flex-wrap:wrap;}
+  .dir-lb-tab{min-width:0;white-space:normal;}
+}
 </style>
 <script src="/reviews-carousel.js" defer></script>
 </head>
@@ -1324,6 +1369,10 @@ details[open] .dir-faq-q::after{transform:rotate(45deg);}
   <div class="dir-collections-widget">
     <div class="dir-collections-title">Browse by category</div>
     <div id="dirCollections"><div class="dir-sponsor-empty">Loading…</div></div>
+    <button class="dir-collections-toggle" id="dirCollectionsToggle" type="button" aria-expanded="false" hidden>
+      <span class="dir-collections-toggle-label-en">Show all categories</span>
+      <span class="dir-collections-toggle-label-es">Ver todas las categorías</span>
+    </button>
   </div>
 </aside>
 </div><!-- /.dir-body-wrap -->
@@ -3534,15 +3583,38 @@ function filterByCategory(cat){
 function loadCollections(){
   const el=document.getElementById('dirCollections');
   if(!el) return;
+  const widget=el.closest('.dir-collections-widget');
+  const toggle=widget?.querySelector('#dirCollectionsToggle');
+  const syncToggleLabel=()=>{
+    if(!toggle) return;
+    const spanish=document.documentElement.lang==='es';
+    const expanded=widget.classList.contains('expanded');
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.setAttribute('aria-label',expanded
+      ? (spanish?'Mostrar menos categorías':'Show fewer categories')
+      : (spanish?'Ver todas las categorías':'Show all categories'));
+  };
+  if(toggle&&!toggle.dataset.bound){
+    toggle.dataset.bound='true';
+    toggle.addEventListener('click',()=>{
+      widget.classList.toggle('expanded');
+      syncToggleLabel();
+    });
+    new MutationObserver(syncToggleLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    syncToggleLabel();
+  }
   fetch('/api/directory/category-counts')
     .then(r=>r.json())
     .then(rows=>{
-      if(!rows.length){el.innerHTML='';return;}
-      el.innerHTML=rows.map(({category:cat,cnt})=>
+      if(!rows.length){el.innerHTML='';if(toggle)toggle.hidden=true;return;}
+      const orderedRows=rows.slice().sort((a,b)=>
+        (Number(b.cnt)||0)-(Number(a.cnt)||0)||String(a.category||'').localeCompare(String(b.category||'')));
+      el.innerHTML=orderedRows.map(({category:cat,cnt})=>
         `<a class="dir-collection-item" href="#dirGrid" data-filter-cat="${escHtml(cat)}">
           <span class="dir-collection-name">${escHtml(cat)}</span>
           <span class="dir-collection-count">${cnt}</span>
         </a>`).join('');
+      if(toggle)toggle.hidden=orderedRows.length<=12;
       // Attach click handlers after rendering (avoids any inline-JS escaping issues)
       el.querySelectorAll('.dir-collection-item[data-filter-cat]').forEach(a=>{
         a.addEventListener('click', e=>{
@@ -5006,5 +5078,6 @@ loadClickCounts();
   });
 })();
 </script>
+<script src="/toolindex-language.js?v=es-7" defer></script>
 </body>
 </html>
