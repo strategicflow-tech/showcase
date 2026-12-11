@@ -2,6 +2,14 @@
   'use strict';
 
   var directoryTranslations = {
+    'Put your tool in front of founders': 'Pon tu herramienta delante de los fundadores',
+    'Daily Boost': 'Impulso diario',
+    'Weekly Feature': 'Destacado semanal',
+    '1 Month Sponsor': 'Patrocinio de 1 mes',
+    '24 hours at #1': '24 horas en el puesto n.º 1',
+    '14-day Featured Spotlight': 'Destacado durante 14 días',
+    'Sidebar placement for 30 days': 'Espacio en la barra lateral durante 30 días',
+    'Choose my placement': 'Quiero elegir mi espacio',
     'How it Works': 'Cómo funciona',
     'Submit': 'Enviar',
     'Leaderboard': 'Clasificación',
