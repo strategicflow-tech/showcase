@@ -26,3 +26,13 @@ test('an unrelated small company remains eligible for outreach', () => {
     { blocked: false }
   );
 });
+
+test('owner-requested do-not-contact domains are blocked', () => {
+  assert.deepEqual(
+    isBlockedOutreachTarget('Live Face Swap AI', 'Founder@LiveFaceSwapAI.com'),
+    {
+      blocked: true,
+      reason: 'permanent do-not-contact restriction (blocked domain)',
+    }
+  );
+});

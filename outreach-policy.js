@@ -105,7 +105,7 @@ const LARGE_COMPANY_BLOCKLIST = new Set([
 ]);
 
 const DIRECTORY_BLOCKED_EMAILS = new Set(['jonathan@datafreak.net']);
-const DIRECTORY_BLOCKED_DOMAINS = new Set(['datafreak.net']);
+const DIRECTORY_BLOCKED_DOMAINS = new Set(['datafreak.net', 'livefaceswapai.com']);
 const DIRECTORY_BLOCKED_LISTING_NAMES = new Set(['stackscope']);
 
 function isJunkEmail(email) {
@@ -135,7 +135,7 @@ function isBlockedOutreachTarget(listingName, email) {
     return { blocked: true, reason: 'permanent listing restriction (StackScope)' };
   }
   if (isBlockedDirectoryEmail(e)) {
-    return { blocked: true, reason: 'permanent do-not-contact restriction (datafreak.net)' };
+    return { blocked: true, reason: 'permanent do-not-contact restriction (blocked domain)' };
   }
   if (PERMANENT_OUTREACH_EXCLUSIONS.has(e)) {
     return { blocked: true, reason: 'permanent do-not-contact restriction' };
