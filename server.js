@@ -2645,10 +2645,19 @@ app.get('/directory/:slug', async (req, res) => {
               (SELECT COUNT(*)::int FROM dir_listing_clicks WHERE listing_id=dl.id
                AND clicked_at >= NOW()-INTERVAL '30 days') AS clicks_30d
        FROM directory_listings dl
-       WHERE dl.id=$1 AND dl.status IN ('active','draft')`,
+       WHERE dl.id=$1 AND dl.status IN ('active','draft','unpublished')`,
       [id]
     );
     if (!mainR.rows.length) return res.redirect('/directory');
+
+    if (mainR.rows[0].status === 'unpublished') {
+      return res
+        .status(404)
+        .set('Cache-Control', 'no-store')
+        .set('X-Robots-Tag', 'noindex, nofollow')
+        .type('text/plain')
+        .send('This listing has been unpublished.');
+    }
 
     // ── Draft: show pre-claim page (not indexed, not yet published) ─────────
     if (mainR.rows[0].status === 'draft') {
@@ -9769,12 +9778,12 @@ app.post('/admin/run-toolindex-ph-campaign', async (req, res) => {
   }
 });
 
-// POST /admin/batch-update?key=… — bulk update url + email for listings (admin only).
+// POST /admin/batch-update — bulk update listing fields (admin/job token only).
 // Body: array of { id, url (string|null), email (string|null) }
 // url=null → SET url=NULL (clear); url omitted/undefined → skip url field
 // email=null → skip; email=string → SET submitter_email
 app.post('/admin/batch-update', express.json({ limit: '1mb' }), async (req, res) => {
-  if (req.query.key !== process.env.WHY_ADMIN_KEY) return res.status(403).json({ error: 'forbidden' });
+  if (!hasMatchingAdminJobToken(req)) return res.status(403).json({ error: 'forbidden' });
   const items = Array.isArray(req.body) ? req.body : [];
   if (!items.length) return res.status(400).json({ error: 'empty array' });
   const results = [];
@@ -9825,7 +9834,7 @@ app.post('/admin/batch-update', express.json({ limit: '1mb' }), async (req, res)
       setParts.push(`category = $${pi++}`);
       vals.push(item.category ? item.category.toString().trim().slice(0, 40) : null);
     }
-    if ('status' in item && ['active','draft','inactive'].includes(item.status)) {
+    if ('status' in item && ['active','draft','inactive','unpublished'].includes(item.status)) {
       setParts.push(`status = $${pi++}`);
       vals.push(item.status);
     }
@@ -17629,7 +17638,10 @@ app.get('/api/directory/badge/:id/:variant.svg', async (req, res) => {
   const isFeat = v.startsWith('featured');
   let title = isFeat ? 'Featured on ToolIndex' : 'Listed on ToolIndex';
   try {
-    const r = await pool.query('SELECT name FROM directory_listings WHERE id=$1', [parseInt(req.params.id, 10)]);
+    const r = await pool.query('SELECT name, status FROM directory_listings WHERE id=$1', [parseInt(req.params.id, 10)]);
+    if (r.rows[0]?.status === 'unpublished') {
+      return res.status(404).set('Cache-Control', 'no-store').end();
+    }
     if (r.rows[0]?.name) title = `${r.rows[0].name} — ${isFeat ? 'Featured on ToolIndex' : 'Listed on ToolIndex'}`;
   } catch {}
   res.setHeader('Content-Type', 'image/svg+xml');
