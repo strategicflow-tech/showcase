@@ -1,13 +1,31 @@
-# Strategic Flow Tech
+# Strategic Flow
+
+> Strategic Flow shows SaaS companies what AI assistants (Claude, GPT-4o mini, Gemini, Perplexity) say about their product when buyers ask for the best tool in a category, which alternatives get named instead, and what to fix first. Operated by Alex Iliescu, Adeje, Tenerife, Spain. Free scan, public AI Visibility Index and a free Agent-Ready Check. No one can guarantee that AI systems will cite or recommend a company; every result reflects its scan date.
+
+## Primary offer: AI Visibility
+- [Free AI visibility scan](https://audit.strategicflow.tech/ai-visibility): one free scan per IP or email.
+- [Agent-Ready Check](https://audit.strategicflow.tech/agent-ready): free check of public signals AI assistants read (robots.txt AI crawler access, llms.txt, sitemap.xml, JSON-LD, plain-text prices, HTTPS and meta tags).
+- [Public AI Visibility Index](https://audit.strategicflow.tech/ai-visibility-index): 73 saved company records with scan dates, model results and the published scoring method.
+- [Offers and founder prices](https://audit.strategicflow.tech/ai-visibility-offer) and [pricing](https://strategicflow.tech/pricing).
+
+## AI Visibility pricing (founder price for the first 10 clients per offer, VAT included where applicable)
+- AI Visibility Readout: $99 (regular $149). A written report by email: buyer questions used, each model response and score, competitors named instead of you, technical accessibility check, five prioritized problems.
+- Fix Plan: $129 (regular $490). Everything in the Readout plus exact pages and structured data to address, recommended wording, third-party mentions to pursue, actions ordered by impact.
+- Sprint: $399 (regular $1,500). Alex implements the Fix Plan: up to five pages, structured data, and a rescan after 30 days. Scope agreed in writing first.
+- AI Visibility Pro: $29/month.
+
+## Founder
+Alex Iliescu, founder of Strategic Flow, Adeje, Tenerife, Canary Islands, Spain. Contact: alex@strategicflow.tech
+
 
 > Automatización de procesos para empresas y pequeños negocios (Tenerife, España): bandeja única de mensajes, fichas de cliente, presupuestos, pedidos, citas, facturación y avisos, con un asistente de IA supervisado por el cliente. Operado por Alex Iliescu, autónomo. Business process automation for small companies. Automatizarea proceselor pentru firme mici.
 
-## Oferta / Offer / Ofertă
+## Other service: business process automation (Spain) / Oferta / Offer / Ofertă
 - [Español](https://strategicflow-tech.github.io/showcase/automatizacion-procesos.html): módulos A–I, ejemplos, precios "desde" (verificación inicial 150 €; módulos 300–600 €; plataforma ~60 €/mes; consumo de IA y WhatsApp a coste real con tope), RGPD, 43 preguntas.
 - [English](https://strategicflow-tech.github.io/showcase/business-process-automation.html): modules A–I, examples, "from" prices, GDPR, 43 FAQs.
 - [Română](https://strategicflow-tech.github.io/showcase/automatizarea-proceselor.html): module A–I, exemple, prețuri „de la”, GDPR, 43 de întrebări.
 
-## Strategic Flow: Email Architecture
+## Other service: Email Architecture
 
 > Strategic Flow is a behavioral email architecture diagnostic service for B2B SaaS teams whose emails get opened but do not get clicked. It is not an email deliverability audit and not a lifecycle marketing agency. It diagnoses the structural failures inside a single email message: subject line construction, lead framing, proof placement, visual hierarchy, and CTA language.
 
