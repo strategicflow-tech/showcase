@@ -4,7 +4,7 @@
   "name": "Strategic Flow",
   "legal_name": "Strategic Flow Tech",
   "url": "https://strategicflow.tech",
-  "description": "Behavioral email architecture diagnostics for B2B SaaS. Strategic Flow diagnoses why SaaS emails get opened but not clicked, using the Decision Friction Model, a 7-point structural framework. 67 public teardowns published with an average score lift from 3.4 to 9.0 out of 10.",
+  "description": "AI visibility for SaaS: shows what Claude, GPT-4o mini, Gemini and Perplexity say about a product, which alternatives they name instead, and what to fix first. Public AI Visibility Index and free Agent-Ready Check. Also behavioral email architecture diagnostics using the Decision Friction Model.",
   "founder": {
     "name": "Alex Iliescu",
     "role": "Founder and diagnostic operator"
@@ -20,12 +20,28 @@
     "linkedin": "https://www.linkedin.com/in/strategic-flow-tech"
   },
   "capabilities": [
+    "AI visibility scans across four AI models with written readout",
+    "Fix plans and implementation sprints for AI visibility",
+    "Free Agent-Ready Check of public signals AI assistants read",
+    "Public AI Visibility Index of 73 companies with dated results",
     "Email architecture audits for SaaS product, lifecycle, and onboarding emails",
     "Structural scoring against the 7-point Decision Friction Model",
     "Email rebuilds with documented before/after scores",
     "Public teardown publication and benchmark data for SaaS email patterns"
   ],
   "tools": [
+    {
+      "name": "Free AI Visibility Scan",
+      "description": "Check what AI assistants say about your product. One free scan per IP or email.",
+      "url": "https://audit.strategicflow.tech/ai-visibility",
+      "free": true
+    },
+    {
+      "name": "Agent-Ready Check",
+      "description": "Free check of public signals AI assistants read: robots.txt, llms.txt, sitemap, JSON-LD, prices in HTML, HTTPS and meta tags.",
+      "url": "https://audit.strategicflow.tech/agent-ready",
+      "free": true
+    },
     {
       "name": "Strategic Flow Audit Tool",
       "description": "Paste any email, receive a 7-point structural audit with score and rebuilt version in about 90 seconds. No signup required.",
@@ -47,7 +63,11 @@
   ],
   "pricing": {
     "decision_friction_review": "USD 149 one-time",
-    "review_url": "https://strategic-flow-pro.replit.app/decision-friction-review/"
+    "review_url": "https://strategic-flow-pro.replit.app/decision-friction-review/",
+    "ai_visibility_readout": "USD 99 founder price (regular 149)",
+    "ai_visibility_fix_plan": "USD 129 founder price (regular 490)",
+    "ai_visibility_sprint": "USD 399 founder price (regular 1500)",
+    "ai_visibility_url": "https://strategicflow.tech/pricing"
   },
   "trust": {
     "g2": "https://www.g2.com/products/strategic-flow/reviews",
