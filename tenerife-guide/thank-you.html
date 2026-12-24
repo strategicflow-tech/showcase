@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Thank you — Tenerife Guide 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+           background: #eef6fb; color: #16324a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
+    main { width: 100%; max-width: 560px; background: #fff; border-radius: 18px; padding: 36px 28px; text-align: center;
+           box-shadow: 0 12px 40px rgba(22, 50, 74, .12); }
+    .check { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: #0b7fab; color: #fff; font-size: 34px; line-height: 64px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    button { border: 1px solid #0b7fab; background: #fff; color: #0b6488; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+    button[aria-pressed="true"] { background: #0b7fab; color: #fff; }
+    h1 { font-size: 26px; line-height: 1.25; margin-bottom: 14px; }
+    p { margin-bottom: 12px; }
+    a { color: #0b6488; }
+    .help { font-size: 14px; color: #4d677a; margin-top: 22px; margin-bottom: 0; }
+    section[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="check" aria-hidden="true">✓</div>
+    <nav aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ro" aria-pressed="false">Română</button>
+      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+    </nav>
+
+    <section lang="en">
+      <h1>Thank you for your purchase!</h1>
+      <p>Your <strong>Tenerife Guide 2027</strong> is sent by email, to the address you used at checkout, as one HTML file. Save it and open it in your web browser.</p>
+      <p>It usually arrives within a few minutes. Please also check your spam folder.</p>
+      <p class="help">Not received? Write to <a href="mailto:strategicflow@proton.me?subject=Tenerife%20Guide%202027">strategicflow@proton.me</a>.</p>
+    </section>
+
+    <section lang="ro" hidden>
+      <h1>Îți mulțumim pentru cumpărare!</h1>
+      <p><strong>Ghidul Tenerife 2027</strong> se trimite pe e-mail, la adresa folosită la plată, ca un singur fișier HTML. Salvează-l și deschide-l în browser.</p>
+      <p>De obicei ajunge în câteva minute. Verifică și folderul Spam.</p>
+      <p class="help">Nu l-ai primit? Scrie-ne la <a href="mailto:strategicflow@proton.me?subject=Tenerife%20Guide%202027">strategicflow@proton.me</a>.</p>
+    </section>
+
+    <section lang="fr" hidden>
+      <h1>Merci pour votre achat !</h1>
+      <p>Votre <strong>Guide de Tenerife 2027</strong> est envoyé par e-mail, à l’adresse utilisée lors du paiement, sous la forme d’un seul fichier HTML. Enregistrez-le et ouvrez-le dans votre navigateur.</p>
+      <p>Il arrive généralement en quelques minutes. Pensez à vérifier vos courriers indésirables.</p>
+      <p class="help">Rien reçu ? Écrivez à <a href="mailto:strategicflow@proton.me?subject=Tenerife%20Guide%202027">strategicflow@proton.me</a>.</p>
+    </section>
+
+    <section lang="de" hidden>
+      <h1>Vielen Dank für Ihren Kauf!</h1>
+      <p>Ihr <strong>Teneriffa-Reiseführer 2027</strong> wird per E-Mail an die beim Bezahlen verwendete Adresse gesendet, als eine einzige HTML-Datei. Speichern Sie sie und öffnen Sie sie im Browser.</p>
+      <p>Sie kommt normalerweise innerhalb weniger Minuten an. Bitte prüfen Sie auch Ihren Spam-Ordner.</p>
+      <p class="help">Nichts erhalten? Schreiben Sie an <a href="mailto:strategicflow@proton.me?subject=Tenerife%20Guide%202027">strategicflow@proton.me</a>.</p>
+    </section>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('button[data-lang]');
+    function show(lang) {
+      document.querySelectorAll('section[lang]').forEach(s => { s.hidden = s.lang !== lang; });
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      document.documentElement.lang = lang;
+    }
+    buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.lang)));
+    const preferred = (navigator.language || 'en').slice(0, 2);
+    if (['ro', 'fr', 'de'].includes(preferred)) show(preferred);
+  </script>
+</body>
+</html>
