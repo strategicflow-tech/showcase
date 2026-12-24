@@ -114,3 +114,6 @@ alex@strategicflow.tech
 ## DMARC domain protection
 
 - [DMARC setup help for small US and UK firms](https://strategicflow.tech/dmarc-protection.html): free one-page diagnosis, $49 monitoring-mode Start package for one domain (sender list, prepared DMARC record, 14-day report summary), optional enforcement with a written quote. Does not stop lookalike domains or hacked mailboxes.
+
+## Tenerife Property Guide 2027
+- [Your Home in Paradise: Tenerife Guide 2027](https://strategicflow.tech/tenerife-guide/): paid interactive guide (one HTML file, 9.99 EUR) in English, Romanian, French and German on buying, renting out and relocating to Tenerife: costs and taxes, holiday rental Law 6/2025, areas with a map, residency, mortgages, checklists and templates. Sales pages: /tenerife-guide/ (EN), /tenerife-guide/ro.html, /tenerife-guide/fr.html, /tenerife-guide/de.html.
