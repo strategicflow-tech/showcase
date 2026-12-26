@@ -117,3 +117,4 @@ alex@strategicflow.tech
 
 ## Tenerife Property Guide 2027
 - [Your Home in Paradise: Tenerife Guide 2027](https://strategicflow.tech/tenerife-guide/): paid interactive guide (one HTML file, 9.99 EUR) in English, Romanian, French and German on buying, renting out and relocating to Tenerife: costs and taxes, holiday rental Law 6/2025, areas with a map, residency, mortgages, checklists and templates. Sales pages: /tenerife-guide/ (EN), /tenerife-guide/ro.html, /tenerife-guide/fr.html, /tenerife-guide/de.html.
+- [Legal notice, privacy and cookies](https://strategicflow.tech/tenerife-guide/privacy.html) and [Terms of Sale](https://strategicflow.tech/tenerife-guide/terms.html): seller identity, licence, data use. The guide pages set no cookies.
