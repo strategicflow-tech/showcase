@@ -1046,7 +1046,7 @@ var UI={
 app_title:L('Strategic Flow Numerologie și NLP','Strategic Flow Numerology & NLP','Strategic Flow Numerología y PNL'),
 skip:L('Sari la conținut','Skip to content','Saltar al contenido'),
 nav_main:L('Navigare principală','Main navigation','Navegación principal'),
-tab_home:L('Acasă','Home','Inicio'),tab_num:L('Numerologie','Numerology','Numerología'),tab_nlp:L('NLP','NLP','PNL'),tab_cross:L('Profil încrucișat','Cross profile','Perfil cruzado'),tab_packs:L('Pachete','Packages','Paquetes'),
+tab_home:L('Acasă','Home','Inicio'),tab_busola:{ro:'Busola 2027',en:'2027 Compass',es:'Brújula 2027',pt:'Bússola 2027'},tab_num:L('Numerologie','Numerology','Numerología'),tab_nlp:L('NLP','NLP','PNL'),tab_cross:L('Profil încrucișat','Cross profile','Perfil cruzado'),tab_packs:L('Pachete','Packages','Paquetes'),
 theme:L('Schimbă tema','Switch theme','Cambiar tema'),
 by:L('Creat de Strategic Flow Tech','Created by Strategic Flow Tech','Creado por Strategic Flow Tech'),
 ft_disc:L('Instrument educațional pentru reflecție personală. Nu este sfat medical, psihologic, juridic sau financiar.','Educational tool for personal reflection. Not medical, psychological, legal or financial advice.','Herramienta educativa para la reflexión personal. No es asesoramiento médico, psicológico, jurídico ni financiero.'),
@@ -3443,9 +3443,74 @@ function bindHome(root){
  drawLetters(true);drawLP();drawNLP();
 }
 
+/* ===== Busola 2027: preview, payment, unlock ===== */
+var BS_PAY='https://buy.stripe.com/4gMcN54jK0kV9lr6ld7wA0T';
+var BS_API='https://audit.strategicflow.tech/api/numerologie/busola/unlock';
+/* public numerology core (also used by the free preview) */
+function bsRed(n){while(n>9&&n!==11&&n!==22&&n!==33)n=String(n).split('').reduce(function(a,b){return a+ +b},0);return n}
+function bsDg(n){return String(n).split('').reduce(function(a,b){return a+ +b},0)}
+function bsNums(name,dob){
+ var p=dob.split('-').map(Number),y=p[0],m=p[1],d=p[2];
+ var L=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'').split('');
+ var val=function(c){return (c.charCodeAt(0)-65)%9+1},sum=function(a){return a.reduce(function(s,c){return s+val(c)},0)};
+ var v=L.filter(function(c){return 'AEIOU'.indexOf(c)>=0}),c=L.filter(function(c){return 'AEIOU'.indexOf(c)<0});
+ var py=bsRed(bsDg(d)+bsDg(m)+11);
+ return {y:y,m:m,d:d,lp:bsRed(bsDg(y)+bsDg(m)+bsDg(d)),bd:bsRed(d),ex:bsRed(sum(L)),su:bsRed(sum(v))||9,pe:bsRed(sum(c))||9,py:py,pm:Array.from({length:12},function(_,i){return bsRed(py+i+1)})};
+}
+
+var BSUI={
+ro:{t:'Busola 2027',lead:'Anul tău, lună de lună: numerologie și astrologie calculate din numele și data ta.',inc:['34 de pagini colorate, personalizate','Harta în cifre și harta natală','Cele 12 luni: cer, dragoste, bani, energie, sfat','Calendar zilnic cu zile favorabile','Se salvează ca PDF'],sample:'Exemplu din raport (persoană fictivă)',name:'Nume și prenume',dob:'Data nașterii',calc:'Calculează',bad:'Completează numele (litere latine) și data nașterii.',prev:'Previzualizarea ta',months:'Lunile tale personale',locked:'În raportul complet: ce aduce fiecare lună, zilele bune, zilele de atenție și marile tranzite din harta ta.',pay:'Deblochează raportul complet · 19 €',paynote:'Plată unică prin Stripe. După plată revii aici și raportul se deschide pentru datele introduse mai sus.',wait:'Verific plata și pregătesc raportul…',ready:'Raportul tău este gata',open:'Deschide și salvează PDF',dl:'Descarcă fișierul',how:'În raport apasă „Salvează ca PDF”.',fail:'Nu am putut deschide raportul acum. Plata ta este salvată: reîncearcă peste câteva minute sau scrie la strategicflow@proton.me.',retry:'Reîncearcă',another:'Raport pentru altă persoană',disc:'Interpretare simbolică, pentru reflecție.'},
+en:{t:'2027 Compass',lead:'Your year, month by month: numerology and astrology calculated from your name and birth date.',inc:['34 colourful personalised pages','Your numbers and birth chart','All 12 months: sky, love, money, energy, advice','Daily calendar with good days','Saves as PDF'],sample:'Sample from the report (fictional person)',name:'Full name',dob:'Date of birth',calc:'Calculate',bad:'Enter your name (Latin letters) and date of birth.',prev:'Your preview',months:'Your personal months',locked:'In the full report: what each month brings, good days, days to take care, and the big transits in your chart.',pay:'Unlock the full report · €19',paynote:'One-time payment through Stripe. After paying you come back here and the report opens for the details above.',wait:'Checking your payment and preparing the report…',ready:'Your report is ready',open:'Open and save PDF',dl:'Download file',how:'Inside the report press “Save as PDF”.',fail:'The report could not be opened right now. Your payment is saved: try again in a few minutes or write to strategicflow@proton.me.',retry:'Try again',another:'Report for another person',disc:'A symbolic reading for reflection.'},
+es:{t:'Brújula 2027',lead:'Tu año, mes a mes: numerología y astrología calculadas con tu nombre y tu fecha de nacimiento.',inc:['34 páginas en color, personalizadas','Tus números y tu carta natal','Los 12 meses: cielo, amor, dinero, energía, consejo','Calendario diario con días favorables','Se guarda como PDF'],sample:'Ejemplo del informe (persona ficticia)',name:'Nombre y apellidos',dob:'Fecha de nacimiento',calc:'Calcular',bad:'Escribe tu nombre (letras latinas) y tu fecha de nacimiento.',prev:'Tu vista previa',months:'Tus meses personales',locked:'En el informe completo: qué trae cada mes, días favorables, días de atención y los grandes tránsitos de tu carta.',pay:'Desbloquear el informe completo · 19 €',paynote:'Pago único con Stripe. Después vuelves aquí y el informe se abre para los datos de arriba.',wait:'Comprobando el pago y preparando el informe…',ready:'Tu informe está listo',open:'Abrir y guardar PDF',dl:'Descargar archivo',how:'Dentro del informe pulsa «Guardar como PDF».',fail:'No se pudo abrir el informe ahora. Tu pago está guardado: inténtalo en unos minutos o escribe a strategicflow@proton.me.',retry:'Reintentar',another:'Informe para otra persona',disc:'Lectura simbólica para reflexionar.'},
+pt:{t:'Bússola 2027',lead:'O seu ano, mês a mês: numerologia e astrologia calculadas com o seu nome e data de nascimento.',inc:['34 páginas coloridas e personalizadas','Os seus números e mapa natal','Os 12 meses: céu, amor, dinheiro, energia, conselho','Calendário diário com dias favoráveis','Salva como PDF'],sample:'Exemplo do relatório (pessoa fictícia)',name:'Nome completo',dob:'Data de nascimento',calc:'Calcular',bad:'Escreva o nome (letras latinas) e a data de nascimento.',prev:'A sua prévia',months:'Os seus meses pessoais',locked:'No relatório completo: o que traz cada mês, dias favoráveis, dias de atenção e os grandes trânsitos do seu mapa.',pay:'Liberar o relatório completo · 19 €',paynote:'Pagamento único pela Stripe. Depois você volta aqui e o relatório abre para os dados acima.',wait:'Conferindo o pagamento e preparando o relatório…',ready:'O seu relatório está pronto',open:'Abrir e salvar PDF',dl:'Baixar arquivo',how:'Dentro do relatório toque em “Salvar como PDF”.',fail:'Não foi possível abrir o relatório agora. O pagamento está salvo: tente em alguns minutos ou escreva para strategicflow@proton.me.',retry:'Tentar de novo',another:'Relatório para outra pessoa',disc:'Leitura simbólica para reflexão.'}};
+function bsU(){return BSUI[lang]||BSUI.en}
+function bsEnc(d,n){return btoa(unescape(encodeURIComponent(d+'|'+n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function bsDec(s){try{var x=decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))),i=x.indexOf('|');return /^\d{4}-\d\d-\d\d$/.test(x.slice(0,i))?{dob:x.slice(0,i),name:x.slice(i+1)}:null}catch(e){return null}}
+function bsValid(n,d){return /[A-Za-z]/.test(String(n).normalize('NFD'))&&/^(19|20)\d\d-\d\d-\d\d$/.test(d)&&d<='2027-12-31'}
+var BS_SIGN=[[1,20,10],[2,19,11],[3,21,0],[4,20,1],[5,21,2],[6,21,3],[7,23,4],[8,23,5],[9,23,6],[10,23,7],[11,22,8],[12,22,9]];
+var BS_SN={ro:['Berbec','Taur','Gemeni','Rac','Leu','Fecioară','Balanță','Scorpion','Săgetător','Capricorn','Vărsător','Pești'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],pt:['Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra','Escorpião','Sagitário','Capricórnio','Aquário','Peixes']};
+var BS_M={ro:'Ian Feb Mar Apr Mai Iun Iul Aug Sep Oct Noi Dec',en:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',es:'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic',pt:'Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'};
+var BS_LB={ro:['Calea vieții','Expresie','Dorința inimii','Personalitate','An personal','Soare în'],en:['Life path','Expression',"Heart's desire",'Personality','Personal year','Sun in'],es:['Camino de vida','Expresión','Deseo del alma','Personalidad','Año personal','Sol en'],pt:['Caminho de vida','Expressão','Desejo da alma','Personalidade','Ano pessoal','Sol em']};
+var BS_C=['#1e3a8a','#6d28d9','#047857','#b91c1c','#15803d','#a16207','#0e7490','#c2410c','#4d7c0f','#be185d','#7f1d1d','#312e81'];
+function bsSun(d){var m=+d.slice(5,7),day=+d.slice(8,10),c=BS_SIGN[m-1];return day>=c[1]?c[2]:(c[2]+11)%12}
+function bsSid(){var q=(location.search.match(/[?&]bs=(cs_[A-Za-z0-9_]+)/)||[])[1];if(q){sset('bs_sid',q);try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}return q}return sget('bs_sid',null)}
+function busolaHTML(){
+ var u=bsU(),f=sget('bs_form',{name:'',dob:''}),l=BSUI[lang]?lang:'en';
+ return '<style>.bs{max-width:760px;margin:0 auto;padding:18px 16px 40px}.bs h1{font-size:2.2rem;margin:.2em 0}.bs ul{padding-left:20px}.bs-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}.bs-s{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.bs-s img{width:min(62vw,240px);border-radius:12px;scroll-snap-align:start;box-shadow:0 8px 22px #0006;flex:none}.bs input{display:block;width:100%;margin-top:6px}.bs label{display:block;margin-bottom:12px;font-weight:600}.bs .btn{display:inline-flex;margin:6px 6px 0 0;cursor:pointer;text-align:center;justify-content:center}.bs-hero{background:linear-gradient(135deg,#4c1d95,#be185d);color:#fff;border-radius:16px;padding:20px;text-align:center}.bs-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.bs-n{border-radius:12px;color:#fff;text-align:center;padding:10px 4px}.bs-n b{display:block;font-size:1.7rem}.bs-n span{font-size:.75rem}.bs-lock{filter:blur(6px);user-select:none;opacity:.7}.bs-price{font-size:1.6rem;font-weight:800}</style>'+
+ '<div class="bs"><h1>🧭 '+u.t+'</h1><p class="lead">'+u.lead+'</p><ul>'+u.inc.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="bs-price">19 €</p><div id="bs-paid"></div>'+
+ '<p class="muted">'+u.sample+'</p><div class="bs-s">'+[1,2,3,4].map(function(i){return '<img loading="lazy" alt="'+u.sample+' '+i+'" src="busola/s-'+l+'-'+i+'.jpg">'}).join('')+'</div>'+
+ '<form class="bs-card" id="bs-form" novalidate><label>'+u.name+'<input type="text" id="bs-name" maxlength="60" autocomplete="off" value="'+esc(f.name)+'"></label><label>'+u.dob+'<input type="date" id="bs-dob" min="1900-01-01" max="2027-12-31" value="'+esc(f.dob)+'"></label><button type="submit" class="btn dark">'+u.calc+'</button><p id="bs-err" role="alert"></p></form><div id="bs-prev" aria-live="polite"></div><p class="muted small">'+u.disc+' <a href="#/terms">'+ui('ft_terms')+'</a></p></div>';
+}
+function bsPreview(box,name,dob){
+ var u=bsU(),l=BSUI[lang]?lang:'en',n=bsNums(name,dob),lb=BS_LB[l],m=BS_M[l].split(' ');
+ var card=function(v,t,i){return '<div class="bs-n" style="background:'+BS_C[i]+'"><b>'+v+'</b><span>'+t+'</span></div>'};
+ box.innerHTML='<div class="bs-card"><h2>'+u.prev+'</h2><div class="bs-hero"><h3>'+esc(name)+' · 2027</h3><p>'+lb[5]+' '+BS_SN[l][bsSun(dob)]+'</p></div><div class="bs-g">'+card(n.lp,lb[0],0)+card(n.ex,lb[1],2)+card(n.su,lb[2],3)+card(n.pe,lb[3],4)+card(n.py,lb[4],5)+card(n.bd,u.dob,1)+'</div><h3>'+u.months+'</h3><div class="bs-g">'+n.pm.map(function(v,i){return card(v,m[i],i)}).join('')+'</div><p>'+u.locked+'</p><p class="bs-lock" aria-hidden="true">████ ██████ ███ ████████ ██ █████ ███████ ████ ██ ██████ ███ █████████ ████ ███ ██████</p><a class="btn dark" id="bs-pay" href="'+BS_PAY+'?client_reference_id='+bsEnc(dob,name)+'&locale='+(l==='pt'?'pt-BR':l)+'">'+u.pay+'</a><p class="muted small">'+u.paynote+'</p></div>';
+}
+function bsUnlock(box,sid){
+ var u=bsU();box.innerHTML='<div class="bs-card"><p>'+u.wait+'</p></div>';
+ var fail=function(){box.innerHTML='<div class="bs-card"><p>'+u.fail+'</p><button type="button" class="btn dark" id="bs-re">'+u.retry+'</button> <button type="button" class="btn" id="bs-new">'+u.another+'</button></div>';$('#bs-re',box).onclick=function(){bsUnlock(box,sid)};$('#bs-new',box).onclick=function(){sset('bs_sid',null);box.innerHTML=''}};
+ fetch(BS_API+'?session_id='+encodeURIComponent(sid),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  if(window.SFBusolaFull)return j;
+  return fetch('busola/busola.enc',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('file');return r.arrayBuffer()}).then(function(buf){
+   var raw=Uint8Array.from(atob(j.key),function(c){return c.charCodeAt(0)}),a=new Uint8Array(buf);
+   return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))});
+  }).then(function(pt){var s=document.createElement('script');s.textContent=new TextDecoder().decode(pt);document.head.appendChild(s);if(!window.SFBusolaFull)throw new Error('run');return j});
+ }).then(function(j){
+  var d=j.ref&&bsDec(j.ref)||sget('bs_form',null);if(!d||!bsValid(d.name,d.dob))throw new Error('data');
+  var l=BSUI[lang]?lang:'en',html=window.SFBusolaFull.build(d.name,d.dob,l),url=URL.createObjectURL(new Blob([html],{type:'text/html'})),file=u.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-')+'.html';
+  box.innerHTML='<div class="bs-card"><h2>✓ '+u.ready+'</h2><p>'+esc(d.name)+'</p><a class="btn dark" href="'+url+'" target="_blank">'+u.open+'</a><a class="btn" href="'+url+'" download="'+file+'">'+u.dl+'</a><p class="muted small">'+u.how+'</p><button type="button" class="btn" id="bs-new">'+u.another+'</button></div>';
+  $('#bs-new',box).onclick=function(){sset('bs_sid',null);sset('bs_form',{name:'',dob:''});show(true)};
+ }).catch(fail);
+}
+function bindBusola(root){
+ var form=$('#bs-form',root),nm=$('#bs-name',root),dob=$('#bs-dob',root),err=$('#bs-err',root),box=$('#bs-prev',root),paid=$('#bs-paid',root),sid=bsSid();
+ form.addEventListener('submit',function(e){e.preventDefault();var n=nm.value.trim(),d=dob.value;if(!bsValid(n,d)){err.textContent=bsU().bad;return}err.textContent='';sset('bs_form',{name:n,dob:d});bsPreview(box,n,d);box.scrollIntoView({behavior:'smooth',block:'start'})});
+ if(sid)bsUnlock(paid,sid);
+}
+
 /* ===== layout, views, router ===== */
-var VIEWS=['home','start','num','nlp','cross','me','packs','about','gloss','terms'];
-var TABS=['home','num','nlp','cross','me','packs'];
+var VIEWS=['home','start','num','nlp','cross','me','packs','busola','about','gloss','terms'];
+var TABS=['home','num','nlp','cross','me','packs','busola'];
 var AREA_COLOR={num:'num',nlp:'nlp',cross:'cross',start:'cross',me:'cross',terms:'cross'};
 var spy=null;
 
@@ -3504,6 +3569,7 @@ function show(forceRender){
  if(r.view==='home'){main.innerHTML=homeHTML();bindHome(main);}
  else if(r.view==='about')main.innerHTML=aboutHTML();
  else if(r.view==='packs'){main.innerHTML=packsViewHTML();bindPacksView(main,function(){show(true);});hydrate(main);}
+ else if(r.view==='busola'){main.innerHTML=busolaHTML();bindBusola(main);}
  else if(r.view==='gloss'){main.innerHTML=glossHTML();bindGloss(main,r.ch);}
  else{main.innerHTML=areaHTML(r.view);hydrate(main);initSpy();if(['num','nlp','cross','start'].indexOf(r.view)>=0)linkGlossary(main);}
  if(r.view==='about'){var cb=$('#clr',main);if(cb)cb.addEventListener('click',function(){if(confirm(ui('ab_clear_q'))){try{Object.keys(localStorage).filter(function(k){return k.indexOf('sfnn_')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}mem={};S.packs={};S.profile={name:'',dob:'',text:''};Object.keys(CL).forEach(function(k){delete CL[k];});CL.created=0;CL.name=CL.dob=CL.email='';CL.mail=false;CL.checkins=[];CL.numlog=[];show(true);}});}
@@ -3526,6 +3592,7 @@ function bindGlobal(){
 }
 function bindShell(){}
 function boot(){
+ if(/[?&]bs=cs_/.test(location.search)&&location.hash.indexOf('busola')<0)location.hash='#/busola';
  (window.SF_PRELOAD||[]).forEach(function(p){try{installPack(JSON.parse(JSON.stringify(p)));}catch(e){}});applyTheme();shell();bindGlobal();show(true);
 }
 
