@@ -3510,7 +3510,7 @@ function bindBusola(root){
 
 /* ===== layout, views, router ===== */
 var VIEWS=['home','start','num','nlp','cross','me','packs','busola','about','gloss','terms'];
-var TABS=['home','num','nlp','cross','me','packs','busola'];
+var TABS=['home','num','nlp','cross','me','packs'];
 var AREA_COLOR={num:'num',nlp:'nlp',cross:'cross',start:'cross',me:'cross',terms:'cross'};
 var spy=null;
 
@@ -3520,12 +3520,17 @@ function parseRoute(){var h=(location.hash||'').replace(/^#\/?/,'');var p=h.spli
 function chaptersFor(area){return CHAPTERS.filter(function(c){return c.area===area;}).concat(packChapters(area));}
 
 function faqHTML(){return '<section class="faq" id="faq"><h2>'+ui('faq_t')+'</h2><p class="muted">'+ui('faq_p')+'</p><div class="faq-l">'+FAQ.map(function(f){return '<details><summary>'+esc(tr(f.q))+'</summary><p>'+esc(tr(f.a))+'</p></details>';}).join('')+'</div></section>';}
+function bsBigTab(){
+ var x={ro:['NOU','Busola 2027','Anul tău, lună de lună','Deschide'],en:['NEW','2027 Compass','Your year, month by month','Open'],es:['NUEVO','Brújula 2027','Tu año, mes a mes','Abrir'],pt:['NOVO','Bússola 2027','O seu ano, mês a mês','Abrir']}[lang]||['NEW','2027 Compass','Your year, month by month','Open'];
+ return '<style>.bsbig{display:flex;align-items:center;gap:14px;max-width:760px;margin:14px auto 6px;width:calc(100% - 24px);box-sizing:border-box;padding:18px 16px;border-radius:20px;text-decoration:none;color:#fff!important;background:linear-gradient(120deg,#6d28d9,#be185d 55%,#f59e0b);border:2px solid #fde68a;box-shadow:0 8px 26px #be185d66;position:relative}.bsbig em{position:absolute;top:-11px;left:16px;font-style:normal;font-weight:900;font-size:.82rem;letter-spacing:.12em;background:#fde047;color:#3b0764;border-radius:20px;padding:3px 12px;animation:bsp 1.6s ease-in-out infinite}.bsbig .ic{font-size:2.4rem;line-height:1}.bsbig span.tx{flex:1;min-width:0}.bsbig b{display:block;font-size:1.55rem;line-height:1.15}.bsbig small{display:block;font-size:.92rem;opacity:.95}.bsbig .go{background:#fff;color:#4c1d95;font-weight:800;border-radius:30px;padding:9px 14px;white-space:nowrap}.bsbig[aria-current]{box-shadow:0 0 0 3px #fde047}@keyframes bsp{50%{transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){.bsbig em{animation:none}}@media (max-width:420px){.bsbig .go{padding:8px 11px;font-size:.85rem}.bsbig b{font-size:1.3rem}}@media print{.bsbig{display:none}}</style><a class="bsbig" href="#/busola"><em>'+x[0]+'</em><span class="ic" aria-hidden="true">🧭</span><span class="tx"><b>'+x[1]+'</b><small>'+x[2]+' · '+'19 €'+'</small></span><span class="go">'+x[3]+' →</span></a>';
+}
 function shell(){
  document.documentElement.lang=lang;document.title=ui('app_title');
  var h='<a class="skip" href="#main">'+ui('skip')+'</a>';
  h+='<header class="hd"><a class="brand" href="#/home">'+brandMark()+'<span class="bt"><b>'+ui('brand_t')+'</b><small>'+ui('brand_s')+'</small></span></a>';
  h+='<nav class="tabs" aria-label="'+ui('nav_main')+'">'+TABS.map(function(v){return '<a href="#/'+v+'" data-view="'+v+'"><span>'+ui('tab_'+v)+'</span></a>';}).join('')+'</nav>';
  h+='<div class="ctl"><div class="langs" role="group" aria-label="Language">'+['ro','en','es','pt'].map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('')+'</div><button type="button" class="thbtn" id="thbtn" aria-label="'+esc(ui('theme'))+'" title="'+esc(ui('theme'))+'">◐</button></div></header>';
+ h+=bsBigTab();
  h+='<main id="main" tabindex="-1"></main>';
  h+=faqHTML();
  var fl=[['#/start',ui('ft_start')],['#/gloss',ui('ft_gloss')],['#/terms',ui('ft_terms')],['#/about',ui('ft_about')]];
@@ -3534,7 +3539,7 @@ function shell(){
  h+='<footer class="ft"><div class="by">'+brandMark()+'<b>'+ui('by')+'</b></div><nav class="ft-grid" aria-label="Links">'+fl.map(function(x){return '<a class="ft-tile" href="'+esc(x[0])+'"'+(x[2]&&x[0].indexOf('http')===0?' target="_blank" rel="noopener"':'')+'><span>'+esc(x[1])+'</span><i aria-hidden="true">\u2192</i></a>';}).join('')+'</nav><p class="muted small">'+ui('ft_disc')+' \u00b7 v'+VERSION+'</p></footer>';
  document.getElementById('app').innerHTML=h;
 }
-function setActive(view){$$('.tabs a').forEach(function(a){var on=a.getAttribute('data-view')===view;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function setActive(view){var bb=$('.bsbig');if(bb){if(view==='busola')bb.setAttribute('aria-current','page');else bb.removeAttribute('aria-current');}$$('.tabs a').forEach(function(a){var on=a.getAttribute('data-view')===view;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 
 function aboutHTML(){
  var h='<section class="ch"><h2>'+ui('ab_t')+'</h2>';
