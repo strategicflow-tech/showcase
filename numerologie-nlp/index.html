@@ -610,7 +610,15 @@ html{overflow-x:hidden}
 .nz-tech summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .nz-after{margin-top:18px}.nz-foot{margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
 @media (max-width:600px){.nz-chip{padding:7px 11px;font-size:.86rem}.nd-pri li{padding-left:50px}}
-</style></head><body><div id="app"></div><noscript><p style="padding:24px;font-family:sans-serif">This tool needs JavaScript.</p></noscript><script>
+.mbtn{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-size:20px;line-height:1;border-radius:8px}
+.mmenu{position:fixed;top:56px;right:clamp(10px,3vw,28px);z-index:60;width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 140px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35);padding:8px;border-radius:10px}
+.mmenu[hidden]{display:none}
+.mmenu a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:8px 12px;color:inherit;text-decoration:none;border-radius:8px;font-weight:600}
+.mmenu a:hover,.mmenu a:focus-visible{background:var(--tint)}
+.mmenu a.hl{background:var(--tint);border:1px solid var(--accent-ink);color:var(--accent-ink)}
+.mmenu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.mmenu a.sm{font-weight:400;min-height:38px;font-size:.93rem;color:var(--muted)}
+.ctl .mbtn{flex:none}</style></head><body><div id="app"></div><noscript><p style="padding:24px;font-family:sans-serif">This tool needs JavaScript.</p></noscript><script>
 /* couple report: content is encrypted; the key opens only with the full-package activation code */
 var SFLock=(function(){
  var TXT={heading:{ro:'Compatibilitate de cuplu',en:'Couple compatibility',es:'Compatibilidad de pareja',pt:'Compatibilidade de casal'},
@@ -3591,9 +3599,12 @@ function shell(){
  var h='<a class="skip" href="#main">'+ui('skip')+'</a>';
  h+='<header class="hd"><a class="brand" href="#/home">'+brandMark()+'<span class="bt"><b>'+ui('brand_t')+'</b><small>'+ui('brand_s')+'</small></span></a>';
  h+='<nav class="tabs" aria-label="'+ui('nav_main')+'">'+TABS.map(function(v){return '<a href="#/'+v+'" data-view="'+v+'"><span>'+ui('tab_'+v)+'</span></a>';}).join('')+'</nav>';
- h+='<div class="ctl"><div class="langs" role="group" aria-label="Language">'+['ro','en','es','pt'].map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('')+'</div><button type="button" class="thbtn" id="thbtn" aria-label="'+esc(ui('theme'))+'" title="'+esc(ui('theme'))+'">◐</button></div></header>';
+ h+='<div class="ctl"><button type="button" class="mbtn" id="mbtn" aria-label="'+{ro:'Meniu',en:'Menu',es:'Menú',pt:'Menu'}[lang]+'" aria-expanded="false" aria-controls="mmenu">\u2630</button><div class="langs" role="group" aria-label="Language">'+['ro','en','es','pt'].map(function(l){return '<button type="button" data-lang="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>';}).join('')+'</div><button type="button" class="thbtn" id="thbtn" aria-label="'+esc(ui('theme'))+'" title="'+esc(ui('theme'))+'">◐</button></div></header>';
  h+=bsBigTab();
  h+='<main id="main" tabindex="-1"></main>';
+ (function(){var it=TABS.map(function(v){return ['#/'+v,ui('tab_'+v)]});it.splice(1,0,['#/busola','🧭 '+bsU().t,'hl']);
+  var ft=[['#/start',ui('ft_start')],['#/gloss',ui('ft_gloss')],['#/terms',ui('ft_terms')],['#/about',ui('ft_about')]];
+  h+='<nav class="mmenu" id="mmenu" hidden aria-label="'+{ro:'Meniu',en:'Menu',es:'Menú',pt:'Menu'}[lang]+'">'+it.map(function(x){return '<a href="'+x[0]+'"'+(x[2]?' class="'+x[2]+'"':'')+'>'+esc(x[1])+'</a>';}).join('')+'<hr>'+ft.map(function(x){return '<a class="sm" href="'+x[0]+'">'+esc(x[1])+'</a>';}).join('')+'</nav>';})();
  h+=faqHTML();
  var fl=[['#/start',ui('ft_start')],['#/gloss',ui('ft_gloss')],['#/terms',ui('ft_terms')],['#/about',ui('ft_about')]];
  if(CFG.site)fl.push([CFG.site,CFG.site.replace(/^https?:\/\//,''),1]);
@@ -3651,7 +3662,12 @@ function scrollToCh(ch,initial){
 }
 
 function bindGlobal(){
+ var shut=function(){var m=document.getElementById('mmenu'),b=document.getElementById('mbtn');if(m&&!m.hidden){m.hidden=true;if(b)b.setAttribute('aria-expanded','false');return true}return false};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&shut()){var b=document.getElementById('mbtn');if(b)b.focus();}});
  document.addEventListener('click',function(e){
+  var mb=e.target.closest('#mbtn'),mm=document.getElementById('mmenu');
+  if(mb&&mm){var op=mm.hidden;mm.hidden=!op;mb.setAttribute('aria-expanded',String(op));if(op){var t=Math.max(8,mb.getBoundingClientRect().bottom+6);mm.style.top=t+'px';mm.style.maxHeight='calc(100vh - '+(t+16)+'px)';}return;}
+  shut();
   if(glClick(e))return;
   var lb=e.target.closest('[data-lang]');if(lb){lang=lb.getAttribute('data-lang');sset('lang',lang);shell();bindShell();show(true);return;}
   if(e.target.closest('#thbtn')){sset('theme',isDark()?'light':'dark');applyTheme();return;}
