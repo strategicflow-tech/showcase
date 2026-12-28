@@ -3517,6 +3517,59 @@ function bindBusola(root){
  if(sid)bsUnlock(paid,sid);
 }
 
+/* ===== Compatibility: free preview, payment, unlock for one couple ===== */
+var CP_PAY='https://buy.stripe.com/dRm5kD4jK0kV1SZ5h97wA0U';
+var CP_API='https://audit.strategicflow.tech/api/numerologie/compat/unlock';
+var CPUI={
+ro:{p1:'Persoana 1',p2:'Persoana 2',name:'Prenume',dob:'Data nașterii',go:'Vezi previzualizarea gratuită',need:'Completează ambele prenume (litere latine) și ambele date de naștere.',prev:'Previzualizarea voastră',couple:'Numărul cuplului',lp:'Calea vieții',els:['Foc','Pământ','Aer','Apă'],more:'În raportul complet',locked:['Potențialul cuplului și cele 8 dimensiuni','Cine sunteți fiecare: Soare, Lună, Venus, Marte','Harta cerului și aspectele dintre voi','Cele 12 luni din 2027 și ce ajută relația'],pay:'Deblochează raportul vostru · 9,99 €',paynote:'Plată unică prin Stripe. După plată revii aici, raportul se deschide pentru aceste două date de naștere și poți adăuga ora și locul nașterii (opțional).',wait:'Verific plata…',ready:'Raportul vostru este deblocat',hint:'Poți adăuga ora și locul nașterii (opțional), apoi apasă butonul de calcul. În raport, apasă „Descarcă” ca să îl salvezi.',fail:'Nu am putut deschide raportul acum. Plata ta este salvată: reîncearcă peste câteva minute sau scrie la strategicflow@proton.me.',retry:'Reîncearcă',another:'Alt cuplu (cumpărare nouă)',disc:'Interpretare simbolică, pentru reflecție. Introdu datele altei persoane doar cu acordul ei.'},
+en:{p1:'Person 1',p2:'Person 2',name:'First name',dob:'Date of birth',go:'See the free preview',need:'Fill in both first names (Latin letters) and both birth dates.',prev:'Your preview',couple:'Couple number',lp:'Life path',els:['Fire','Earth','Air','Water'],more:'In the full report',locked:['The couple potential and the 8 dimensions','Who each of you is: Sun, Moon, Venus, Mars','The sky chart and the aspects between you','The 12 months of 2027 and what helps the relationship'],pay:'Unlock your report · €9.99',paynote:'One-off payment through Stripe. After paying you come back here, the report opens for these two birth dates and you can add birth time and place (optional).',wait:'Checking the payment…',ready:'Your report is unlocked',hint:'You can add birth time and place (optional), then press the calculate button. Inside the report, press download to save it.',fail:'We could not open the report right now. Your payment is saved: try again in a few minutes or write to strategicflow@proton.me.',retry:'Try again',another:'Another couple (new purchase)',disc:'Symbolic interpretation, for reflection. Enter another person\u2019s details only with their permission.'},
+es:{p1:'Persona 1',p2:'Persona 2',name:'Nombre',dob:'Fecha de nacimiento',go:'Ver la vista previa gratis',need:'Completa los dos nombres (letras latinas) y las dos fechas de nacimiento.',prev:'Vuestra vista previa',couple:'Número de la pareja',lp:'Camino de vida',els:['Fuego','Tierra','Aire','Agua'],more:'En el informe completo',locked:['El potencial de la pareja y las 8 dimensiones','Quién es cada uno: Sol, Luna, Venus, Marte','La carta del cielo y los aspectos entre vosotros','Los 12 meses de 2027 y qué ayuda a la relación'],pay:'Desbloquear vuestro informe · 9,99 €',paynote:'Pago único con Stripe. Después de pagar vuelves aquí, el informe se abre para estas dos fechas y puedes añadir hora y lugar de nacimiento (opcional).',wait:'Comprobando el pago…',ready:'Vuestro informe está desbloqueado',hint:'Puedes añadir hora y lugar de nacimiento (opcional) y pulsar el botón de calcular. Dentro del informe, pulsa descargar para guardarlo.',fail:'No hemos podido abrir el informe ahora. Tu pago está guardado: reintenta en unos minutos o escribe a strategicflow@proton.me.',retry:'Reintentar',another:'Otra pareja (nueva compra)',disc:'Interpretación simbólica, para reflexionar. Introduce datos de otra persona solo con su permiso.'},
+pt:{p1:'Pessoa 1',p2:'Pessoa 2',name:'Nome',dob:'Data de nascimento',go:'Ver a prévia grátis',need:'Preencha os dois nomes (letras latinas) e as duas datas de nascimento.',prev:'A prévia de vocês',couple:'Número do casal',lp:'Caminho de vida',els:['Fogo','Terra','Ar','Água'],more:'No relatório completo',locked:['O potencial do casal e as 8 dimensões','Quem é cada um: Sol, Lua, Vênus, Marte','O mapa do céu e os aspectos entre vocês','Os 12 meses de 2027 e o que ajuda a relação'],pay:'Desbloquear o relatório · 9,99 €',paynote:'Pagamento único pelo Stripe. Depois de pagar você volta aqui, o relatório abre para essas duas datas e você pode adicionar hora e local de nascimento (opcional).',wait:'Verificando o pagamento…',ready:'O relatório de vocês está desbloqueado',hint:'Você pode adicionar hora e local de nascimento (opcional) e tocar no botão de calcular. Dentro do relatório, toque em baixar para salvar.',fail:'Não foi possível abrir o relatório agora. Seu pagamento está salvo: tente de novo em alguns minutos ou escreva para strategicflow@proton.me.',retry:'Tentar de novo',another:'Outro casal (nova compra)',disc:'Interpretação simbólica, para reflexão. Insira dados de outra pessoa apenas com a permissão dela.'}};
+var CP_CSS='<style>.cpv .cpf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.cpv fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0;min-width:0}.cpv label{display:block;margin-bottom:10px;font-weight:600}.cpv input{display:block;box-sizing:border-box;width:100%;margin-top:6px;min-height:48px}.cpv .btn{display:flex;width:100%;justify-content:center;text-align:center;margin-top:12px;cursor:pointer}.cpv-cov{border-radius:18px;padding:20px 14px;margin:16px 0 10px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#8b2a6b 0%,#2a1650 55%,#0d0b22 100%);border:1px solid #ff9ac855}.cpv-duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:start}.cpv-duo>div{min-width:0;overflow-wrap:anywhere}.cpv-duo i{display:block;font-style:normal;font-size:2.2rem;color:#ffd27a}.cpv-duo b{display:block;font-size:1.15rem}.cpv-duo small{display:block;opacity:.8}.cpv-heart{font-size:1.6rem;color:#ff9ac8;padding-top:14px}.cpv-num{width:104px;height:104px;margin:14px auto 6px;border-radius:50%;border:2px solid #ffd27a;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;color:#ffd27a}.cpv-t{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.cpv-t h4{margin:0 0 6px;padding-right:28px}.cpv-t:after{content:"🔒";position:absolute;right:10px;top:8px}.cpv-t u{display:block;height:9px;margin:7px 0;border-radius:5px;background:currentColor;opacity:.2;filter:blur(3px)}</style>';
+function cpU(){return CPUI[lang]||CPUI.en}
+function cpSid(){var q=(location.search.match(/[?&]cp=(cs_[A-Za-z0-9_]+)/)||[])[1];if(q){sset('cp_sid',q);try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}return q}return sget('cp_sid',null)}
+function cpRef(a,b){return a.replace(/-/g,'')+'_'+b.replace(/-/g,'')}
+function cpDates(r){var m=/^(\d{4})(\d\d)(\d\d)_(\d{4})(\d\d)(\d\d)$/.exec(r||'');return m?[m[1]+'-'+m[2]+'-'+m[3],m[4]+'-'+m[5]+'-'+m[6]]:null}
+function cpOk(f){return f&&bsValid(f.an,f.ad)&&bsValid(f.bn,f.bd)}
+function cpPreview(box,f){
+ var u=cpU(),l=BSUI[lang]?lang:'en',pe=[[f.an,f.ad],[f.bn,f.bd]].map(function(p){return {n:p[0],s:bsSun(p[1]),lp:bsNums(p[0],p[1]).lp}}),cn=bsRed(pe[0].lp+pe[1].lp);
+ var side=function(p){return '<div><i aria-hidden="true">'+'♈♉♊♋♌♍♎♏♐♑♒♓'.charAt(p.s)+'\uFE0E</i><b>'+esc(p.n)+'</b><small>'+BS_SN[l][p.s]+' · '+u.els[p.s%4]+'</small><small>'+u.lp+' '+p.lp+'</small></div>'};
+ var bar=function(w){return '<u style="width:'+w+'%"></u>'};
+ box.innerHTML='<h2>'+u.prev+'</h2><div class="cpv-cov"><div class="cpv-duo">'+side(pe[0])+'<span class="cpv-heart">♥\uFE0E</span>'+side(pe[1])+'</div><div class="cpv-num">'+cn+'</div><b>'+u.couple+' '+cn+' · '+(BS_KW[l][cn]||'')+'</b></div><h3>'+u.more+'</h3>'+u.locked.map(function(t){return '<div class="cpv-t"><h4>'+t+'</h4><div aria-hidden="true">'+bar(92)+bar(74)+bar(58)+'</div></div>'}).join('')+'<a class="btn primary" id="cp-pay" href="'+CP_PAY+'?client_reference_id='+cpRef(f.ad,f.bd)+'&locale='+(l==='pt'?'pt-BR':l)+'">'+u.pay+'</a><p class="muted small">'+u.paynote+'</p>';
+}
+function cpUnlock(box,sid){
+ var u=cpU(),lg=lang;box.innerHTML='<p>'+u.wait+'</p>';
+ var drop=function(){sset('cp_sid',null);show(true)};
+ var fail=function(){box.innerHTML='<p>'+u.fail+'</p><button type="button" class="btn primary" id="cp-re">'+u.retry+'</button><button type="button" class="btn" id="cp-new">'+u.another+'</button>';$('#cp-re',box).onclick=function(){cpUnlock(box,sid)};$('#cp-new',box).onclick=drop};
+ var b=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+ fetch(CP_API+'?session_id='+encodeURIComponent(sid),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  return fetch('packs/couple.enc',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('file');return r.json()}).then(function(e){
+   return crypto.subtle.importKey('raw',b(j.key),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},k,b(e.ct))});
+  }).then(function(pt){
+   /* keep the module private: a single purchase must not open the unlimited form elsewhere */
+   var had=window.SFCouple,s=document.createElement('script');s.textContent=new TextDecoder().decode(pt);document.head.appendChild(s);var C=window.SFCouple;window.SFCouple=had;if(!C)throw new Error('run');
+   var f=sget('cp_form',{}),d=cpDates(j.ref)||(cpOk(f)?[f.ad,f.bd]:null);if(!d)throw new Error('data');
+   box.innerHTML='<h2>✓ '+u.ready+'</h2><p class="muted">'+u.hint+'</p><div class="cp-full"></div><button type="button" class="btn" id="cp-new">'+u.another+'</button>';
+   var full=$('.cp-full',box);C.mount(full,lg,{});
+   var set=function(k,v){var i=full.querySelector('[data-c="'+k+'"]');if(i){i.value=v;if(k==='ad'||k==='bd')i.readOnly=true}};
+   set('an',f.an||'');set('bn',f.bn||'');set('ad',d[0]);set('bd',d[1]);
+   $('#cp-new',box).onclick=drop;
+  });
+ }).catch(fail);
+}
+function compatView(box){
+ var full={entitled:has('numdeep')&&has('nlpdeep')&&has('crosspro'),buy:(CFG.bundle||{}).buy,price:(CFG.bundle||{}).price},u=cpU(),sid=cpSid(),key=null;
+ try{key=localStorage.getItem('sfnn_ck')}catch(e){}
+ if(full.entitled||key){SFLock.mount(box,lang,full);return}
+ box.className='cpv';
+ if(sid){box.innerHTML=CP_CSS+'<div id="cp-paid"></div>';cpUnlock($('#cp-paid',box),sid);return}
+ var f=sget('cp_form',{an:'',ad:'',bn:'',bd:''});
+ var fs=function(t,a,d){return '<fieldset><legend>'+t+'</legend><label>'+u.name+'<input type="text" id="cp-'+a+'" maxlength="40" autocomplete="off" value="'+esc(f[a]||'')+'"></label><label>'+u.dob+'<input type="date" id="cp-'+d+'" min="1900-01-01" max="2027-12-31" value="'+esc(f[d]||'')+'"></label></fieldset>'};
+ box.innerHTML=CP_CSS+'<form id="cp-form" novalidate><div class="cpf">'+fs(u.p1,'an','ad')+fs(u.p2,'bn','bd')+'</div><button type="submit" class="btn primary">'+u.go+'</button><p id="cp-err" role="alert"></p></form><div id="cp-prev" aria-live="polite"></div><p class="muted small">'+u.disc+' <a href="#/terms">'+ui('ft_terms')+'</a></p><div id="cp-code"></div>';
+ $('#cp-form',box).addEventListener('submit',function(e){e.preventDefault();var o={};['an','ad','bn','bd'].forEach(function(k){o[k]=$('#cp-'+k,box).value.trim()});var er=$('#cp-err',box);if(!cpOk(o)){er.textContent=u.need;return}er.textContent='';sset('cp_form',o);var p=$('#cp-prev',box);cpPreview(p,o);p.scrollIntoView({behavior:'smooth',block:'start'})});
+ SFLock.mount($('#cp-code',box),lang,full);
+}
+
 /* ===== layout, views, router ===== */
 var VIEWS=['home','start','num','nlp','cross','me','packs','busola','compat','about','gloss','terms'];
 var TABS=['home','compat','num','nlp','cross','me','packs'];
@@ -3584,8 +3637,8 @@ function show(forceRender){
  else if(r.view==='about')main.innerHTML=aboutHTML();
  else if(r.view==='packs'){main.innerHTML=packsViewHTML();bindPacksView(main,function(){show(true);});hydrate(main);}
  else if(r.view==='busola'){main.innerHTML=busolaHTML();bindBusola(main);}
- else if(r.view==='compat'){main.innerHTML='<section style="max-width:760px;margin:0 auto;padding:18px 16px 40px"><h1>'+{ro:'Compatibilitate numerologică',en:'Numerology compatibility',es:'Compatibilidad numerológica',pt:'Compatibilidade numerológica'}[lang]+'</h1><div></div></section>';var box=$('section div',main);SFLock.mount(box,lang,{entitled:has('numdeep')&&has('nlpdeep')&&has('crosspro'),buy:(CFG.bundle||{}).buy,price:(CFG.bundle||{}).price});}
- else if(r.view==='gloss'){main.innerHTML=glossHTML();bindGloss(main,r.ch);}
+ else if(r.view==='compat'){main.innerHTML='<section style="max-width:760px;margin:0 auto;padding:18px 16px 40px"><h1>'+{ro:'Compatibilitate numerologică',en:'Numerology compatibility',es:'Compatibilidad numerológica',pt:'Compatibilidade numerológica'}[lang]+'</h1><div></div></section>';var box=$('section div',main);compatView(box);}
+  else if(r.view==='gloss'){main.innerHTML=glossHTML();bindGloss(main,r.ch);}
  else{main.innerHTML=areaHTML(r.view);hydrate(main);initSpy();if(['num','nlp','cross','start'].indexOf(r.view)>=0)linkGlossary(main);}
  if(r.view==='about'){var cb=$('#clr',main);if(cb)cb.addEventListener('click',function(){if(confirm(ui('ab_clear_q'))){try{Object.keys(localStorage).filter(function(k){return k.indexOf('sfnn_')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}mem={};S.packs={};S.profile={name:'',dob:'',text:''};Object.keys(CL).forEach(function(k){delete CL[k];});CL.created=0;CL.name=CL.dob=CL.email='';CL.mail=false;CL.checkins=[];CL.numlog=[];show(true);}});}
  scrollToCh(r.ch,true);
