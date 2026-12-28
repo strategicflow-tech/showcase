@@ -3451,7 +3451,7 @@ function bindHome(root){
  var C={};
  function colors(){C={gold:css('--gold','#e6cb8e'),ame:css('--ame','#b9a3ff'),ice:css('--ice','#a9d8ff'),fg:css('--fg','#eee'),mono:css('--f-mono','monospace'),dis:css('--f-display','serif')};}
  function size(){var r=cv.getBoundingClientRect(),k=Math.min(2,window.devicePixelRatio||1);if(!r.width)return false;if(cv.width!==Math.round(r.width*k)){cv.width=cv.height=Math.round(r.width*k);}W=cv.width;g.setTransform(W/400,0,0,W/400,0,0);return true;}
- function card(own){var p=PY[cur.v];info.innerHTML='<p class="nx-tag">'+esc(tr(own?TX.you:TX.ex))+' · '+YEAR+'</p><p class="nx-sum">'+cur.d+'.'+(cur.m<10?'0':'')+cur.m+' → '+cur.a+' + '+cur.b+' + '+cur.c+' = '+cur.s+(cur.s>9?' → <b>'+cur.v+'</b>':'')+'</p><p class="nx-kw">'+cur.v+' · '+esc(tr(p.kw))+'</p><p class="nx-tx">'+esc(tr(p.txt))+'</p>';info.classList.add('in');}
+ function card(own){var p=PY[cur.v];info.innerHTML='<p class="nx-tag">'+esc(tr(own?TX.you:TX.ex))+' · '+YEAR+'</p><p class="nx-sum">'+(cur.d<10?'0':'')+cur.d+'.'+(cur.m<10?'0':'')+cur.m+' → '+cur.a+' + '+cur.b+' + '+cur.c+' = '+cur.s+(cur.s>9?' → <b>'+cur.v+'</b>':'')+'</p><p class="nx-kw">'+cur.v+' · '+esc(tr(p.kw))+'</p><p class="nx-tx">'+esc(tr(p.txt))+'</p>';info.classList.add('in');}
  function start(o){cur=o;T0=performance.now();parts=[];fired={};shown=false;info.classList.remove('in');if(REDUCED){T0-=6000;frame(performance.now());}else run();}
  function ease(t){return t<0?0:t>1?1:t*t*(3-2*t);}
  function burst(x,y,col,n,sp){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=(0.3+Math.random())*sp;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col:col});}}
