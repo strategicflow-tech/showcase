@@ -432,6 +432,8 @@ a.gl{text-decoration-color:var(--gold)}
 .blk-txt h2::before{content:"";display:block;width:44px;height:1px;background:var(--mod);margin-bottom:22px}
 .blk-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px!important}
 .nx{width:100%;max-width:470px;margin-inline:auto;display:flex;flex-direction:column;gap:14px;text-align:center;min-width:0}
+.hero2 .nx{position:relative;z-index:1;margin-top:8px}.nx-cta{justify-content:center;margin-top:0!important}
+@media (min-width:900px){.hero2{display:grid;grid-template-columns:1.1fr .9fr;column-gap:40px;align-items:center}.hero2 h1{grid-column:1;grid-row:1;align-self:end;font-size:clamp(2.7rem,5.4vw,5rem)}.hero2 .lead2{grid-column:1;grid-row:2;align-self:start}.hero2 .nx{grid-column:2;grid-row:1/span 2}}
 .nx-cv{width:100%;aspect-ratio:1;display:block;cursor:pointer;touch-action:manipulation}
 .nx-in label{display:block;font-family:var(--f-mono);font-size:.78rem;color:var(--muted);margin-bottom:6px}
 .nx-in>div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -3347,7 +3349,7 @@ function vennLines(){var w=ui('vn_x').split(' '),m=Math.ceil(w.length/2);return 
 function homeHTML(){
  var h='<div class="home">';
  /* hero */
- h+='<section class="hero2"><div class="rings" aria-hidden="true"><svg viewBox="0 0 400 400"><g class="r1"><circle cx="200" cy="200" r="190" fill="none" style="stroke:var(--gold)" stroke-width=".8" stroke-dasharray="1 8"/><circle cx="200" cy="200" r="160" fill="none" style="stroke:var(--gold)" stroke-width=".8" opacity=".6"/></g><g class="r2"><circle cx="200" cy="200" r="130" fill="none" style="stroke:var(--ice)" stroke-width=".8" stroke-dasharray="3 6"/><polygon points="200,70 288,96 330,176 316,270 244,330 156,330 84,270 70,176 112,96" fill="none" style="stroke:var(--ice)" stroke-width=".7" opacity=".5"/></g><circle cx="200" cy="200" r="96" fill="none" style="stroke:var(--ame)" stroke-width=".8" opacity=".6"/><circle cx="200" cy="200" r="3" style="fill:var(--gold)"/></svg></div><h1><span class="h-a">'+ui('h_a')+'</span> <span class="h-b">'+ui('h_b')+'</span></h1><p class="lead2">'+ui('h_sub')+'</p></section>';
+ h+='<section class="hero2"><h1><span class="h-a">'+ui('h_a')+'</span> <span class="h-b">'+ui('h_b')+'</span></h1><div class="nx"><canvas id="nx-cv" class="nx-cv" role="img" aria-label="'+esc(ui('wh_t'))+'"></canvas><div class="nx-in"><label for="nx-d">'+esc(tr({ro:'Data ta de naștere',en:'Your birth date',es:'Tu fecha de nacimiento',pt:'Sua data de nascimento'}))+'</label><div><input type="date" id="nx-d" min="1900-01-01" max="2026-12-31"><button type="button" class="btn primary" id="nx-go">'+esc(tr({ro:'Arată-mi anul',en:'Show my year',es:'Mostrar mi año',pt:'Mostrar meu ano'}))+'</button></div></div><div class="nx-info" id="nx-info" aria-live="polite"></div><p class="blk-cta nx-cta"><a class="btn dark" href="#/me/m-num">'+ui('wh_cta')+' <span class="badge-pro">PRO</span></a> <a class="btn" href="#/num">'+ui('wh_free')+'</a></p></div><p class="lead2">'+ui('h_sub')+'</p></section>';
  h+='<section class="duo" aria-label="'+esc(ui('h_sub'))+'">';
  h+='<div class="pane pane-n"><h2><span class="tag">'+ui('pn_t')+'</span>'+ui('pn_h')+'</h2>'+
   '<label class="fld">'+ui('pn_name')+'<input type="text" id="hn-name" maxlength="60" autocomplete="off" placeholder="'+esc(ui('pn_name_ph'))+'" value="'+esc(S.profile.name||'')+'"></label>'+
@@ -3363,9 +3365,6 @@ function homeHTML(){
  /* ribbon */
  var w=tr(UI.rib_w),rb='';for(var i=0;i<18;i++){rb+='<span class="rn">'+((i%9)+1)+'</span><span class="rw">“'+esc(w[i%w.length])+'”</span>';}
  h+='<div class="ribbon" aria-hidden="true"><div class="rtrack">'+rb+rb+'</div></div>';
- /* numerology: wheel */
- h+='<section class="blk blk-n" id="blk-n"><div class="blk-in"><div class="blk-txt"><h2>'+ui('wh_t')+'</h2><p>'+esc(tr({ro:'Ziua și luna ta de naștere, plus anul 2027, se adună într-un singur număr. Scrie data și privește cum apare.',en:'Your birth day and month, plus the year 2027, add up to a single number. Type your date and watch it appear.',es:'Tu día y mes de nacimiento, más el año 2027, se suman en un solo número. Escribe tu fecha y mira cómo aparece.',pt:'Seu dia e mês de nascimento, mais o ano 2027, somam um único número. Digite sua data e veja aparecer.'}))+'</p><p class="blk-cta"><a class="btn dark" href="#/me/m-num">'+ui('wh_cta')+' <span class="badge-pro">PRO</span></a> <a class="btn" href="#/num">'+ui('wh_free')+'</a></p></div>'+
-  '<div class="nx"><canvas id="nx-cv" class="nx-cv" role="img" aria-label="'+esc(ui('wh_t'))+'"></canvas><div class="nx-in"><label for="nx-d">'+esc(tr({ro:'Data ta de naștere',en:'Your birth date',es:'Tu fecha de nacimiento',pt:'Sua data de nascimento'}))+'</label><div><input type="date" id="nx-d" min="1900-01-01" max="2026-12-31"><button type="button" class="btn primary" id="nx-go">'+esc(tr({ro:'Arată-mi anul',en:'Show my year',es:'Mostrar mi año',pt:'Mostrar meu ano'}))+'</button></div></div><div class="nx-info" id="nx-info" aria-live="polite"></div></div></div></section>';
  /* nlp: pattern demo */
  var mm=tr(UI.mm_s),parts=mm.split(/\[|\]/),sent='',k=0;
  parts.forEach(function(p,i){if(i%2){k++;sent+='<button type="button" class="pw" data-k="'+k+'">'+esc(p)+'</button>';}else sent+=esc(p);});
