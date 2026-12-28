@@ -3624,14 +3624,17 @@ function cpUnlock(box,sid){
 function compatView(box){
  var full={entitled:has('numdeep')&&has('nlpdeep')&&has('crosspro'),buy:(CFG.bundle||{}).buy,price:(CFG.bundle||{}).price},u=cpU(),sid=cpSid(),key=null;
  try{key=localStorage.getItem('sfnn_ck')}catch(e){}
- if(full.entitled||key){SFLock.mount(box,lang,full);return}
+ var own=!!(full.entitled||key);if(own&&sid){SFLock.mount(box,lang,full);return}
  box.className='cpv';
  if(sid){box.innerHTML=CP_CSS+'<div id="cp-paid"></div>';cpUnlock($('#cp-paid',box),sid);return}
  var f=sget('cp_form',{an:'',ad:'',bn:'',bd:''});
  var fs=function(t,a,d){return '<fieldset><legend>'+t+'</legend><label>'+u.name+'<input type="text" id="cp-'+a+'" maxlength="40" autocomplete="off" value="'+esc(f[a]||'')+'"></label><label>'+u.dob+'<input type="date" id="cp-'+d+'" min="1900-01-01" max="2027-12-31" value="'+esc(f[d]||'')+'"></label></fieldset>'};
  box.innerHTML=CP_CSS+'<form id="cp-form" novalidate><div class="cpf">'+fs(u.p1,'an','ad')+fs(u.p2,'bn','bd')+'</div><button type="submit" class="btn primary">'+u.go+'</button><p id="cp-err" role="alert"></p></form><div id="cp-prev" aria-live="polite"></div><p class="muted small">'+u.disc+' <a href="#/terms">'+ui('ft_terms')+'</a></p><div id="cp-code"></div>';
  $('#cp-form',box).addEventListener('submit',function(e){e.preventDefault();var o={};['an','ad','bn','bd'].forEach(function(k){o[k]=$('#cp-'+k,box).value.trim()});var er=$('#cp-err',box);if(!cpOk(o)){er.textContent=u.need;return}er.textContent='';sset('cp_form',o);var p=$('#cp-prev',box);cpPreview(p,o);p.scrollIntoView({behavior:'smooth',block:'start'})});
- SFLock.mount($('#cp-code',box),lang,full);
+ if(!own){SFLock.mount($('#cp-code',box),lang,full);return}
+ /* codul e activat pe acest dispozitiv: pagina arată ca pentru clienți, cu un buton separat spre formularul complet */
+ var ob=document.createElement('p');ob.className='cp-own';ob.innerHTML='<button type="button" class="btn" id="cp-own">'+esc(tr({ro:'🔓 Ai codul activat: deschide formularul complet',en:'🔓 Your code is active: open the full form',es:'🔓 Tienes el código activado: abrir el formulario completo',pt:'🔓 Seu código está ativo: abrir o formulário completo'}))+'</button>';box.insertBefore(ob,$('#cp-form',box));
+ $('#cp-own',box).addEventListener('click',function(){box.className='';SFLock.mount(box,lang,{entitled:true,buy:full.buy,price:full.price})});
 }
 
 /* ===== layout, views, router ===== */
