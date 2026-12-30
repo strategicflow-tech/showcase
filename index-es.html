@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TV731EJTB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // Consent Mode v2, default to denied until the user chooses
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+
+  gtag('js', new Date());
+  gtag('config', 'G-7TV731EJTB');
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Strategic Flow diagnostica por qué los emails de SaaS B2B se abren y nadie hace clic. 67 teardowns estructurales. Mejora de 3 a 9. Herramienta de diagnóstico de arquitectura conductual del email.">
+<meta name="keywords" content="Strategic Flow, Alex Iliescu, email architecture audit, SaaS email teardown, Feature-First Bias, Guest Language CTA, Decision Friction Model, B2B SaaS email conversion">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Alex Iliescu, Strategic Flow">
+<link rel="canonical" href="https://strategicflow.tech/index-es.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strategic Flow: diagnostica por qué los emails de SaaS se abren y nadie hace clic">
+<meta property="og:description" content="67 teardowns estructurales. Mejora de 3 a 9. Alex Iliescu diagnostica los fallos de arquitectura que impiden que los emails de SaaS conviertan.">
+<meta property="og:url" content="https://strategicflow.tech/index-es.html">
+<meta property="og:site_name" content="Strategic Flow">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://strategicflow.tech/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://strategicflow.tech/og-home.png">
+<meta name="twitter:title" content="Strategic Flow: diagnóstico de arquitectura de emails de SaaS">
+<meta name="twitter:description" content="67 teardowns. Mejora de 3 a 9. Strategic Flow diagnostica los fallos estructurales que impiden que los emails de SaaS conviertan.">
+<title>Strategic Flow: diagnostica por qué tus emails de SaaS no convierten</title>
+
+<!-- Live Chat Widget -->
+<div id="sf-chat-widget">
+  <button id="sf-chat-toggle" aria-label="Abrir chat">💬</button>
+  <div id="sf-chat-window" style="display:none;">
+    <div id="sf-chat-header">
+      <span>Pregunta sobre Strategic Flow</span>
+      <button id="sf-chat-close" aria-label="Cerrar chat">×</button>
+    </div>
+    <div id="sf-chat-messages"></div>
+    <div id="sf-chat-input-row">
+      <input id="sf-chat-input" type="text" placeholder="Haz una pregunta..." />
+      <button id="sf-chat-send">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<style>
+#sf-chat-widget{position:fixed;bottom:24px;right:24px;z-index:9999;font-family:inherit}
+#sf-chat-toggle{width:56px;height:56px;border-radius:50%;background:#0a0f1e;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#sf-chat-window{position:absolute;bottom:70px;right:0;width:320px;max-height:440px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
+#sf-chat-header{background:#0a0f1e;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+#sf-chat-header button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+#sf-chat-messages{flex:1;overflow-y:auto;padding:12px;font-size:14px}
+#sf-chat-messages .msg{margin-bottom:10px;padding:8px 12px;border-radius:8px;max-width:85%}
+#sf-chat-messages .bot{background:#f0f0f0;color:#111;align-self:flex-start}
+#sf-chat-messages .user{background:#0a0f1e;color:#fff;margin-left:auto}
+#sf-chat-input-row{display:flex;border-top:1px solid #eee}
+#sf-chat-input{flex:1;border:none;padding:10px;font-size:14px}
+#sf-chat-send{background:#0a0f1e;color:#fff;border:none;padding:0 16px;cursor:pointer}
+</style>
+
+<script>
+(function(){
+  function initChat(){
+    const toggle = document.getElementById('sf-chat-toggle');
+    const win = document.getElementById('sf-chat-window');
+    const close = document.getElementById('sf-chat-close');
+    const messages = document.getElementById('sf-chat-messages');
+    const input = document.getElementById('sf-chat-input');
+    const send = document.getElementById('sf-chat-send');
+    if (!toggle || !win || !close || !messages || !input || !send) return;
+
+    toggle.addEventListener('click', () => {
+      win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+    });
+    close.addEventListener('click', () => { win.style.display = 'none'; });
+
+    function addMsg(text, cls){
+      const d = document.createElement('div');
+      d.className = 'msg ' + cls;
+      d.textContent = text;
+      messages.appendChild(d);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    addMsg("¡Hola! Pregúntame lo que quieras sobre Strategic Flow, el Decision Friction Model, los precios o cómo funciona la auditoría.", 'bot');
+    const CHAT_API = 'https://strategic-flow-audit.replit.app/api/widget-chat';
+
+    async function handleSend(){
+      const q = input.value.trim();
+      if(!q) return;
+      addMsg(q, 'user');
+      input.value = '';
+      send.disabled = true;
+      try {
+        const res = await fetch(CHAT_API, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ question: q })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `Chat API request failed (${res.status})`);
+        const answer = typeof data.answer === 'string' ? data.answer.trim() : '';
+        if (!answer) throw new Error('No chat answer returned');
+        if(answer.includes("I'll connect you with Alex directly")){
+          addMsg("I'll connect you with Alex directly for this — you can reach him at alex@strategicflow.tech, or leave your question here and he'll follow up.", 'bot');
+        } else {
+          addMsg(answer, 'bot');
+        }
+      } catch(e) {
+        addMsg('Chat is temporarily unavailable. Please try again shortly.', 'bot');
+      } finally {
+        send.disabled = false;
+      }
+    }
+
+    send.addEventListener('click', handleSend);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') handleSend(); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChat);
+  } else {
+    initChat();
+  }
+})();
+</script>
+  
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://strategicflow.tech/#organization",
+  "name": "Strategic Flow",
+  "alternateName": "Strategic Flow Tech",
+  "url": "https://strategicflow.tech",
+  "description": "Behavioral email architecture diagnostics for B2B SaaS. 67 public teardowns, average structural score lift from 3.4 to 9.0 out of 10, using the 7-point Decision Friction Model.",
+  "disambiguatingDescription": "Strategic Flow (strategicflow.tech) is not affiliated with Strategic Flow Limited, a separate UK-based consulting company at strategicflow.io. The Decision Friction Model is also unrelated to organizational decision-friction frameworks used in leadership and operations consulting, which address company-level decision-making rather than email and content architecture.",
+  "founder": {
+    "@id": "https://strategicflow.tech/#alex-iliescu"
+  },
+  "knowsAbout": [
+    "SaaS email architecture",
+    "email conversion diagnostics",
+    "Decision Friction Model",
+    "email teardowns",
+    "CTA language",
+    "subject line structure"
+  ],
+  "email": "alex@strategicflow.tech",
+  "sameAs": [
+    "https://www.crunchbase.com/organization/strategic-flow-tech",
+    "https://www.producthunt.com/products/strategic-flow-audit-app",
+    "https://www.linkedin.com/in/strategic-flow-tech",
+    "https://strategicflow.substack.com",
+    "https://strategicflowtech.gumroad.com",
+    "https://github.com/strategicflow-tech",
+    "https://www.g2.com/products/strategic-flow/reviews",
+    "https://launchbuff.com/products/strategic-flow-audit-app-lmtvry",
+    "https://www.capterra.com/p/10050131/Strategic-Flow/"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Single Email Architecture Audit",
+      "price": "49",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "SaaS Email Architecture Pack",
+      "price": "47",
+      "priceCurrency": "USD",
+      "url": "https://strategicflowtech.gumroad.com/l/koczgh"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@type": "Person",
+  "name": "Alex Iliescu",
+  "jobTitle": "Email Architecture Diagnostician",
+  "sameAs": [
+    "https://www.linkedin.com/in/strategic-flow-tech"
+  ],
+  "@id": "https://strategicflow.tech/#alex-iliescu",
+  "worksFor": {
+    "@id": "https://strategicflow.tech/#organization"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Strategic Flow",
+  "url": "https://strategicflow.tech",
+  "dateModified": "2026-12-01",
+  "description": "Strategic Flow diagnoses structural email conversion failures in B2B SaaS. 67 teardowns published. Decision Friction Model, a 7-point diagnostic framework.",
+  "publisher": {
+    "@id": "https://strategicflow.tech/#organization"
+  },
+  "@id": "https://strategicflow.tech/#website"
+}
+</script>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Strategic Flow","item":"https://strategicflow.tech"},
+    {"@type":"ListItem","position":2,"name":"Teardowns","item":"https://strategicflow.tech/teardowns.html"},
+    {"@type":"ListItem","position":3,"name":"Methodology","item":"https://strategicflow.tech/email-architecture-audit.html"},
+    {"@type":"ListItem","position":4,"name":"Field Notes","item":"https://strategicflow.tech/notes.html"}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "dateModified": "2026-12-01",
+  "name": "Strategic Flow, Alex Iliescu",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [".hero h1", ".hero-sub", ".hero-one-liner"]
+  },
+  "url": "https://strategicflow.tech"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "https://strategicflow.tech/#decision-friction-model",
+  "name": "Decision Friction Model",
+  "description": "A proprietary 7-point behavioral diagnostic framework for B2B SaaS email architecture. The 7 friction points: Filing Label Subject, Feature-First Bias, Zero/Buried Social Proof, Missing Visual Hierarchy, Generic Urgency Theatre, Consequence-After-Caveat, Guest Language CTA. Each scored pass or fail. Built from 67 real teardowns. Average score before rebuild: 3.4 out of 10. Average after rebuild: 9 out of 10.",
+  "creator": {
+    "@type": "Organization",
+    "@id": "https://strategicflow.tech/#organization"
+  },
+  "mainEntityOfPage": "https://strategicflow.tech/email-architecture-audit.html"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a1628;--bg2:#0f2035;--bg3:#122440;
+  --green:#00E5FF;--green-mid:#00B8D4;--green-pale:#80F0FF;
+  --green-dark:#003a38;--border2:rgba(0,229,255,0.28);
+  --text:#ffffff;--text2:#ffffff;--text3:#7a9ab8;
+  --red:#f87171;--border:#1a3050;
+  --sans:'Figtree',sans-serif;--serif:'DM Serif Display',serif;--mono:'DM Mono',monospace;
+}
+html,body{width:100%;background:var(--bg);color:var(--text);font-family:var(--sans);}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,22,40,0.96);backdrop-filter:blur(14px);z-index:100;}
+.nav-logo{font-family:var(--serif);font-size:19px;color:#fff;letter-spacing:-.01em;}
+.nav-logo em{color:var(--green);font-style:italic;}
+.nav-links{display:flex;gap:24px;align-items:center;}
+.nav-link{font-size:12px;color:var(--text2);text-decoration:none;font-family:var(--mono);letter-spacing:.04em;transition:color .2s;}
+.nav-link:hover{color:var(--green);}
+.nav-cta{background:var(--green);color:#041214;font-weight:700;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;transition:opacity .2s;}
+.nav-cta:hover{opacity:.85;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text2);transition:.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(10,22,40,0.98);z-index:99;overflow-y:auto;padding:24px 20px;}
+.mobile-menu.open{display:block;}
+.mm-section{margin-bottom:24px;}
+.mm-label{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;}
+.mm-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);color:var(--text2);text-decoration:none;font-size:14px;}
+.mm-item span{font-family:var(--mono);font-size:11px;color:var(--green);}
+.mm-cta{display:block;background:var(--green);color:#041214;font-weight:700;text-align:center;padding:13px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;margin-top:20px;}
+
+/* HERO */
+.hero{padding:80px 48px 72px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 280px;gap:60px;align-items:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-180px;right:-180px;width:560px;height:560px;background:radial-gradient(circle,rgba(0,212,200,0.09) 0%,transparent 70%);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid var(--border2);padding:5px 13px;border-radius:20px;margin-bottom:24px;}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,4.5vw,58px);line-height:1.1;letter-spacing:-.02em;max-width:640px;margin-bottom:16px;}
+.hero h1 em{font-style:italic;color:var(--green);}
+.hero-one-liner{font-size:19px;color:var(--green);font-family:var(--mono);letter-spacing:.01em;margin-bottom:20px;max-width:580px;}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.7;max-width:520px;margin-bottom:32px;}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+.stat{border-left:2px solid var(--green);padding-left:14px;}
+.stat-num{font-family:var(--serif);font-size:30px;color:var(--green);}
+.stat-label{font-size:10px;color:var(--text3);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.alex-wrap{position:relative;flex-shrink:0;}
+.alex-img{width:260px;height:280px;border-radius:14px;object-fit:cover;object-position:center top;border:1px solid var(--border2);display:block;}
+.alex-badge{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:7px 14px;white-space:nowrap;font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.06em;text-transform:uppercase;}
+
+/* BUTTONS */
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#041214;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;transition:opacity .2s;box-shadow:0 0 18px rgba(0,229,255,.35);}
+.btn-p:hover{opacity:.85;}
+.btn-g{display:inline-flex;align-items:center;color:var(--green);font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--green);padding:11px 19px;border-radius:8px;transition:background .2s,box-shadow .2s;}
+.btn-g:hover{background:rgba(0,229,255,0.1);box-shadow:0 0 12px rgba(0,229,255,0.2);}
+
+
+/* SECTION */
+.section{padding:64px 48px;}
+.sec-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
+.sec-title{font-family:var(--serif);font-size:clamp(26px,3vw,36px);margin-bottom:8px;line-height:1.15;}
+.sec-title em{font-style:italic;color:var(--green);}
+.sec-sub{font-size:14px;color:var(--text2);margin-bottom:36px;max-width:520px;line-height:1.65;}
+
+/* TEARDOWN CARDS */
+.td-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);margin-bottom:24px;}
+.td-card{background:var(--bg);padding:28px 32px;transition:background .2s;cursor:pointer;text-decoration:none;display:block;}
+.td-grid > .td-card:last-child:nth-child(odd){grid-column:1 / -1;}
+.td-card:hover{background:var(--bg2);}
+.td-company{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.td-logo-box{width:32px;height:32px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--green);font-weight:500;flex-shrink:0;text-transform:uppercase;letter-spacing:.04em;}
+.td-meta{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;}
+.td-broke{font-size:14px;color:var(--red);font-family:var(--mono);margin-bottom:6px;line-height:1.4;}
+.td-broke-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.td-why{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.td-scores{display:flex;align-items:center;gap:10px;}
+.td-before{font-family:var(--mono);font-size:12px;color:var(--text3);text-decoration:line-through;}
+.td-arrow{color:var(--text3);font-size:14px;}
+.td-after{font-family:var(--serif);font-size:26px;color:var(--green);line-height:1;}
+.td-score-label{font-family:var(--mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-left:4px;}
+
+/* FAILURE PATTERNS */
+.pat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.pat-card{background:var(--bg2);padding:24px;}
+.pat-n{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.pat-name{font-family:var(--mono);font-size:13px;color:var(--red);font-weight:500;margin-bottom:5px;}
+.pat-freq{display:inline-block;background:rgba(248,113,113,0.1);color:var(--red);font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;margin-bottom:9px;}
+.pat-ex{font-size:13px;color:var(--text3);font-family:var(--mono);margin-bottom:8px;line-height:1.5;}
+.pat-fix{font-size:13px;color:var(--text2);line-height:1.6;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr;max-width:720px;margin:0 auto;align-items:start;}
+.about-name{font-family:var(--serif);font-size:26px;margin-bottom:4px;}
+.about-name em{font-style:italic;color:var(--green);}
+.about-role{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;}
+.about-p{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:14px;}
+.about-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
+.about-link{font-size:12px;color:var(--green);text-decoration:none;border:1px solid var(--border2);padding:7px 14px;border-radius:6px;font-family:var(--mono);transition:background .2s;}
+.about-link:hover{background:rgba(0,212,200,0.1);}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.tool-card{background:var(--bg);padding:28px;transition:background .2s;}
+.tool-card:hover{background:var(--bg2);}
+.tool-badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,212,200,0.12);color:var(--green);padding:3px 9px;border-radius:3px;margin-bottom:12px;}
+.tool-name{font-family:var(--serif);font-size:18px;margin-bottom:7px;line-height:1.2;}
+.tool-desc{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:18px;}
+.tool-link{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#041214;padding:9px 18px;border-radius:5px;font-size:12px;font-weight:600;text-decoration:none;transition:opacity .2s;}
+.tool-link:hover{opacity:.85;}
+
+/* PRICING, 3 cards */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.price2-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);}
+.price-card{background:var(--bg2);padding:28px 24px;display:flex;flex-direction:column;gap:10px;}
+.price-card.pop{background:var(--bg3);border-top:2px solid var(--green);}
+.price-tier{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);}
+.price-card.pop .price-tier{color:var(--green);}
+.price-amt{font-family:var(--serif);font-size:34px;color:#fff;line-height:1;}
+.price-amt span{font-size:13px;color:var(--text3);font-family:var(--sans);font-weight:400;}
+.price-desc{font-size:12px;color:var(--text2);line-height:1.55;flex:1;}
+.price-link{display:block;text-align:center;padding:9px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--border2);color:var(--green);border-radius:5px;font-family:var(--mono);transition:background .2s;}
+.price-link:hover{background:rgba(0,212,200,0.1);}
+.price-card.pop .price-link{background:var(--green);color:#041214;border-color:var(--green);}
+.price-note{font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:20px;}
+
+/* DEEP DIVES */
+.deep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);}
+.deep-card{background:var(--bg);padding:28px 32px;text-decoration:none;display:block;transition:background .2s;}
+.deep-card:hover{background:var(--bg2);}
+.deep-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+.deep-title{font-family:var(--serif);font-size:19px;color:#fff;margin-bottom:10px;line-height:1.2;}
+.deep-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.deep-cta{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.04em;}
+
+/* FAQ */
+#faq > .sec-label,#faq > .sec-title{text-align:center;}
+.faq-content{max-width:640px;margin:28px auto 0;text-align:left;}
+.faq-item{border-bottom:1px solid var(--border);padding:20px 0;}
+.faq-q{font-family:var(--serif);font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;}
+.faq-icon{font-family:var(--mono);font-size:18px;color:var(--green);flex-shrink:0;transition:transform .2s;}
+details[open] .faq-icon{transform:rotate(45deg);}
+.faq-a{font-size:13px;color:var(--text2);line-height:1.75;margin-top:12px;display:none;}
+details[open] .faq-a{display:block;}
+
+/* FOOTER */
+footer{padding:40px 48px;border-top:1px solid var(--border);display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;}
+.footer-logo{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:4px;}
+.footer-logo em{color:var(--green);font-style:italic;}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px 24px;max-width:600px;}
+.footer-link{font-size:12px;color:var(--text3);text-decoration:none;font-family:var(--mono);transition:color .2s;}
+.footer-link:hover{color:var(--green);}
+
+/* PRICING 2-COL RESPONSIVE */
+@media(max-width:640px){
+  .pricing2-wrap{grid-template-columns:1fr !important;}
+}
+
+/* GLOBAL READABILITY BOOST */
+.td-why{font-size:15px !important;line-height:1.7 !important;color:#ddddd8 !important;}
+.td-broke{font-size:15px !important;line-height:1.5 !important;}
+.td-broke-label{font-size:11px !important;letter-spacing:.12em !important;color:#909088 !important;}
+.td-meta{font-size:12px !important;color:#909088 !important;}
+.pat-name{font-size:15px !important;}
+.pat-freq{font-size:11px !important;}
+.pat-ex{font-size:14px !important;color:#c0c0b8 !important;line-height:1.55 !important;}
+.pat-fix{font-size:14px !important;color:#ddddd8 !important;line-height:1.65 !important;}
+.pat-desc{font-size:14px !important;color:#ddddd8 !important;line-height:1.6 !important;}
+.about-p{font-size:15px !important;line-height:1.8 !important;color:#ddddd8 !important;}
+.tool-desc{font-size:14px !important;color:#ddddd8 !important;}
+.sec-sub{font-size:15px !important;color:#ddddd8 !important;line-height:1.7 !important;}
+.faq-a{font-size:14px !important;color:#ddddd8 !important;line-height:1.8 !important;}
+.deep-desc{font-size:13px !important;color:#c8c8c0 !important;line-height:1.65 !important;}
+.price-desc{font-size:13px !important;color:#ddddd8 !important;line-height:1.65 !important;}
+.td-score-label{font-size:11px !important;color:#909088 !important;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:36px;}
+  .alex-wrap{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:20px;}
+  .price-grid{grid-template-columns:1fr;}
+  .pat-grid{grid-template-columns:1fr 1fr;}
+  .deep-grid{grid-template-columns:1fr !important;}
+  .tools-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:14px 18px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero,.section{padding:44px 18px;}
+  footer{padding:28px 18px;flex-direction:column;gap:24px;}
+  .td-grid{grid-template-columns:1fr;}
+  .pat-grid{grid-template-columns:1fr;}
+  .price-grid{grid-template-columns:1fr;}
+  .deep-grid{grid-template-columns:1fr !important;}
+  .tools-grid{grid-template-columns:1fr;}
+}
+
+/* COOKIE CONSENT */
+#cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:var(--bg3);border-top:1px solid var(--border);padding:18px 48px;display:none;}
+#cookie-banner.visible{display:flex;}
+.cookie-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1100px;margin:0 auto;width:100%;flex-wrap:wrap;}
+.cookie-text{font-size:13px;color:var(--text2);line-height:1.6;max-width:680px;}
+.cookie-text a{color:var(--green);text-decoration:underline;}
+.cookie-actions{display:flex;gap:10px;flex-shrink:0;}
+.cookie-btn{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:10px 18px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);transition:all .2s;}
+.cookie-btn:hover{border-color:var(--green);color:var(--green);}
+.cookie-btn.accept{background:var(--green);color:#041214;border-color:var(--green);}
+.cookie-btn.accept:hover{background:var(--green-mid);}
+@media(max-width:640px){
+  #cookie-banner{padding:16px 18px;}
+  .cookie-inner{flex-direction:column;align-items:stretch;gap:14px;}
+  .cookie-actions{justify-content:flex-end;}
+}
+</style>
+  <script src="/site-config.js" defer></script>
+<script src="/reviews-carousel.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://strategicflow.tech/">
+<link rel="alternate" hreflang="es" href="https://strategicflow.tech/index-es.html">
+<link rel="alternate" hreflang="x-default" href="https://strategicflow.tech/">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Strategic<em>Flow</em></div>
+  <div class="nav-links">
+    <a class="nav-link" href="https://strategicflow.tech/method.html">El método</a>
+    <a href="#teardowns" class="nav-link">Teardowns</a>
+    <a href="#about" class="nav-link">Quién soy</a>
+    <a href="https://strategicflow.tech/pricing-es.html" class="nav-link">Precios</a>
+    <a href="https://strategicflow.tech/notes.html" class="nav-link">Notas</a>
+    <a href="https://strategicflow.tech/free-pre-send-check.html" class="nav-link">Revisión previa gratuita</a>
+    <a href="https://strategicflow.tech/answers.html" class="nav-link">Respuestas</a>
+    <a href="https://strategicflow.tech/addons.html" class="nav-link">Extras</a>
+    <a href="https://strategic-flow-audit.replit.app/" class="nav-cta" target="_blank">Diagnosticar mis emails →</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="https://strategicflow.tech/method.html" class="mm-item">El método <span>→</span></a>
+  <div class="mm-section">
+    <div class="mm-label">Trabajo</div>
+    <a href="https://strategicflow.tech/teardowns.html" class="mm-item">67 teardowns <span>En vivo →</span></a>
+    <a href="https://strategicflow.tech/notes.html" class="mm-item">Notas de campo <span>→</span></a>
+  </div>
+  <div class="mm-section">
+    <div class="mm-label">Auditorías gratuitas</div>
+    <a href="https://strategic-flow-audit.replit.app/onboarding-audit-page" class="mm-item">Auditoría de onboarding <span>Gratis →</span></a>
+    <a href="https://strategic-flow-audit.replit.app/changelog-audit-page" class="mm-item">Auditoría de changelog <span>Gratis →</span></a>
+    <a href="https://strategic-flow-audit.replit.app/blink-test" class="mm-item">Blink Test <span>Gratis →</span></a>
+    <a href="https://strategicflow.tech/free-pre-send-check.html" class="mm-item">Revisión previa de email gratuita <span>Gratis →</span></a>
+    <a href="https://strategic-flow-audit.replit.app/" class="mm-item">Diagnóstico completo <span>Gratis →</span></a>
+  </div>
+  <div class="mm-section">
+    <div class="mm-label">Info</div>
+    <a href="https://strategic-flow-pro.replit.app/packages/" class="mm-item" target="_blank">Ver precios <span>→</span></a>
+    <a href="https://strategicflow.tech/glossary.html" class="mm-item">Glosario <span>→</span></a>
+    <a href="mailto:alex@strategicflow.tech" class="mm-item">Escribir a Alex <span>→</span></a>
+  </div>
+  <a href="https://strategic-flow-audit.replit.app/" class="mm-cta" target="_blank">Diagnosticar mis emails →</a>
+</div>
+
+<script>
+const hb=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+hb.addEventListener('click',()=>{hb.classList.toggle('open');mm.classList.toggle('open');document.body.style.overflow=mm.classList.contains('open')?'hidden':'';});
+mm.querySelectorAll('.mm-item,.mm-cta').forEach(l=>l.addEventListener('click',()=>{hb.classList.remove('open');mm.classList.remove('open');document.body.style.overflow='';}));
+</script>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">Arquitectura de email · <a href="https://strategicflow.tech/tenerife-guide/" style="color:inherit;text-decoration:underline">Tenerife</a>, España</div>
+    <h1>Tus emails de SaaS se abren.<br><em>Nadie hace clic.</em></h1>
+    <div class="hero-one-liner">Tasa de apertura superior al 20 %. Clics por debajo del 2 %. Ese hueco le cuesta pipeline a un equipo de SaaS en cada envío.</div>
+
+    <div style="margin:16px 0;padding:14px 20px;border:1px solid rgba(0,229,255,0.20);border-radius:8px;background:rgba(0,229,255,0.04);font-size:15px;color:rgba(255,255,255,0.82);line-height:1.75;max-width:580px;">Los emails de SaaS dejan de convertir cuando la estructura abre con novedades del producto en lugar del resultado del lector. El lenguaje centrado en las funciones, los asuntos tipo etiqueta de archivo y los botones en lenguaje de invitado añaden cada uno un punto de fricción por el que el lector se va. Estos tres patrones aparecen en el 83 a 96 % de los emails de SaaS B2B. Todos se pueden diagnosticar y corregir.</div>
+    <p style="font-size:13px;color:var(--text3);font-family:var(--mono);letter-spacing:.03em;margin-bottom:20px;">67 teardowns reales. Puntuación media de 3,4/10 antes y 9/10 después.</p>
+    <p class="hero-sub">El Decision Friction Model es un marco propio de 7 puntos, construido a partir de 67 teardowns reales. Encuentra el fallo estructural, lo nombra con precisión y devuelve el email reconstruido el mismo día.</p>
+    <div class="hero-ctas">
+      <a href="https://strategic-flow-audit.replit.app/" class="btn-p" target="_blank">Diagnosticar mis emails gratis →</a>
+    </div>
+    <a href="#teardowns" style="font-size:13px;color:var(--text3);text-decoration:none;display:block;margin-bottom:36px;">o ver primero los 67 teardowns →</a>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">67</div><div class="stat-label">Teardowns</div></div>
+      <div class="stat"><div class="stat-num">3→9</div><div class="stat-label">Mejora de puntuación</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Comprobaciones</div></div>
+      <div class="stat"><div class="stat-num">90 s</div><div class="stat-label">Duración de la auditoría</div></div>
+    </div>
+  </div>
+  <div class="alex-wrap">
+    <img src="https://strategicflow.tech/alex-iliescu.jpg" width="400" height="400" loading="lazy" alt="Alex Iliescu, Strategic Flow" class="alex-img"/>
+    <div class="alex-badge">Alex Iliescu · Strategic Flow</div>
+  </div>
+</section>
+
+<!-- FREE TOOL CTA — above the fold, before proof sections -->
+<div style="background:var(--bg3);border-bottom:1px solid var(--border);padding:32px 48px;text-align:center;" id="free-tool-cta">
+  <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;">Gratis · 90 segundos · Sin tarjeta</div>
+  <div style="font-family:var(--serif);font-size:clamp(20px,2.5vw,28px);color:#fff;margin-bottom:8px;line-height:1.2;">Descubre por qué tu último email no convirtió.</div>
+  <p style="font-size:14px;color:rgba(255,255,255,0.6);max-width:480px;margin:0 auto 14px;line-height:1.65;">Pega el email completo, con asunto y cuerpo. Por ejemplo: <em style="color:rgba(255,255,255,.75);">"ElevenLabs v3 is here / Your AI voice just got 3× more expressive..."</em> Vale texto plano. No hace falta HTML ni formato.</p>
+  <a href="https://strategic-flow-audit.replit.app/" class="btn-p" target="_blank" style="font-size:15px;padding:14px 28px;">Diagnosticar mi primer email gratis →</a>
+  <div style="margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text3);">¿No tienes uno a mano? <a href="https://strategic-flow-audit.replit.app/?sample=1" target="_blank" style="color:var(--green);text-decoration:none;border-bottom:1px solid var(--border2);">Prueba con nuestro email de ejemplo →</a></div>
+  <p style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.35);margin-top:12px;letter-spacing:.03em;">✓ Sin suscripción &nbsp;·&nbsp; Sin llamadas &nbsp;·&nbsp; Resultado en 90 segundos</p>
+</div>
+
+
+<!-- LISTED ON — animated tickers (replaces static pill row) -->
+<style>
+.gt-ticker-wrap{display:flex;align-items:stretch;overflow:hidden;border-top:1px solid rgba(0,229,255,0.10);border-bottom:1px solid rgba(0,229,255,0.10);background:rgba(0,229,255,0.025);}
+.gt-ticker-wrap+.gt-ticker-wrap{border-top:none;}
+.gt-ticker-lbl{flex-shrink:0;display:flex;align-items:center;padding:0 14px 0 20px;border-right:1px solid rgba(0,229,255,0.12);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,229,255,0.55);white-space:nowrap;min-height:40px;}
+.gt-ticker-vp{flex:1;overflow:hidden;min-width:0;position:relative;}
+.gt-ticker-vp::before,.gt-ticker-vp::after{content:'';position:absolute;top:0;bottom:0;width:32px;z-index:2;pointer-events:none;}
+.gt-ticker-vp::before{left:0;background:linear-gradient(to right,rgba(10,22,40,1),transparent);}
+.gt-ticker-vp::after{right:0;background:linear-gradient(to left,rgba(10,22,40,1),transparent);}
+.gt-ticker-track{display:flex;gap:6px;padding:9px 6px;width:max-content;will-change:transform;animation:gt-scroll 62s linear infinite;}
+.gt-ticker-wrap.gt-fast .gt-ticker-track{animation-duration:32s;}
+.gt-ticker-wrap:hover .gt-ticker-track,.gt-ticker-wrap:focus-within .gt-ticker-track{animation-play-state:paused;}
+.gt-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-family:var(--mono);color:rgba(255,255,255,0.6);background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.14);border-radius:20px;padding:4px 12px;white-space:nowrap;text-decoration:none;transition:border-color .2s,color .2s;}
+a.gt-pill:hover{border-color:rgba(0,229,255,0.5);color:#fff;}
+.gt-pill-dot{width:5px;height:5px;border-radius:50%;background:rgba(0,229,255,0.55);flex-shrink:0;}
+@keyframes gt-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+<div class="gt-ticker-wrap" aria-label="Marcas revisadas de forma independiente">
+  <span class="gt-ticker-lbl">Revisado de forma independiente</span>
+  <div class="gt-ticker-vp">
+    <div class="gt-ticker-track" id="gtTickerBrands"></div>
+  </div>
+</div>
+<div class="gt-ticker-wrap gt-fast" aria-label="Presentes en plataformas">
+  <span class="gt-ticker-lbl">Presentes en</span>
+  <div class="gt-ticker-vp">
+    <div class="gt-ticker-track" id="gtTickerListings"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var br=document.getElementById('gtTickerBrands');
+  var li=document.getElementById('gtTickerListings');
+  var brands=['Semrush','HeyGen','Optimizely','Revolut','Medallia','Wrike','Zoho','ElevenLabs','Cato Networks','Userpilot','Xelix','Intercom','HubSpot','Pitch','Miro','Clay','Zapier','ClickUp','Airtable','Calendly','Circle','Webflow','Linear','Perplexity','Booking.com','Figma','Gamma','Landbot','Neon','Spreedly','Lodgify','Weaviate','Seamless','Sequel AI','LeadPages','Limelight','dotCompliance','EasyLlama','SplitMetrics','TripleDart','Confluence','dbt Labs','Qonto','Alt21','Wizzair','Tilled','Rize','SoFi'];
+  var platforms=[
+    {n:'G2',u:'https://www.g2.com/products/strategic-flow/reviews'},
+    {n:'Capterra',u:'https://www.capterra.com/p/10050131/Strategic-Flow/'},
+    {n:'LaunchBuff',u:'https://launchbuff.com/products/strategic-flow-audit-app-lmtvry'},
+    {n:'Product Hunt',u:'https://www.producthunt.com/products/strategic-flow-audit-app'},
+    {n:'LaunchKiwi',u:'https://launchkiwi.com/p/strategic-flow-email-audit'},
+    {n:'LaunchNest',u:'https://launchnest.io/p/strategic-flow-audit-app'},
+    {n:'Fazier',u:'https://fazier.com'}
+  ];
+  if(br){var b=brands.concat(brands);br.innerHTML=b.map(function(n){return'<span class="gt-pill" aria-hidden="true"><span class="gt-pill-dot"></span>'+n+'</span>';}).join('');}
+  if(li){var p=platforms.concat(platforms).concat(platforms).concat(platforms);li.innerHTML=p.map(function(x){return'<a class="gt-pill" href="'+x.u+'" target="_blank" rel="noopener"><span class="gt-pill-dot"></span>'+x.n+'</a>';}).join('');}
+  /* Touch pause: tap label/background area to freeze; auto-resumes after 4s */
+  document.querySelectorAll('.gt-ticker-wrap').forEach(function(wrap){
+    var track=wrap.querySelector('.gt-ticker-track');if(!track)return;
+    var tmr;
+    wrap.addEventListener('touchstart',function(e){
+      if(e.target.closest('a[href]'))return;
+      var running=track.style.animationPlayState!=='paused';
+      track.style.animationPlayState=running?'paused':'running';
+      clearTimeout(tmr);
+      if(running)tmr=setTimeout(function(){track.style.animationPlayState='running';},4000);
+    },{passive:true});
+  });
+})();
+</script>
+
+<!-- WHAT STRATEGIC FLOW IS NOT, GEO clarity block -->
+<div style="max-width:720px;margin:40px auto;padding:24px 32px;background:rgba(74,143,231,0.04);border:1px solid rgba(74,143,231,0.18);border-left:3px solid #00d4c8;">
+  <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#00d4c8;margin-bottom:12px;">Qué no es Strategic Flow</div>
+  <p style="font-size:14px;color:rgba(255,255,255,0.62);line-height:1.8;margin:0;">Strategic Flow no es una herramienta de entregabilidad. No arregla rebotes, spam ni reputación del remitente. Strategic Flow es un servicio de diagnóstico de arquitectura conductual del email. Diagnostica los fallos estructurales que impiden hacer clic cuando el email ya está abierto: construcción del asunto, planteamiento del arranque, traducción de función a resultado, jerarquía visual, colocación de la prueba y lenguaje del botón. Si tu tasa de apertura supera el 20 % pero tu CTR está por debajo del 2 %, ese es el problema que resuelve Strategic Flow.</p>
+</div>
+
+<!-- SECOND TRY-IT ENTRY POINT -->
+<div style="background:var(--bg3);border-bottom:1px solid var(--border);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+  <div style="flex:1;min-width:220px;">
+    <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">¿Ya lo tienes claro? Hazlo ahora</div>
+    <div style="font-size:16px;color:#fff;font-weight:600;line-height:1.35;">Pega tu último email.<br>Sabrás qué falló en 90 segundos.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;">
+    <a href="https://strategic-flow-audit.replit.app/" class="btn-p" target="_blank" style="white-space:nowrap;">Diagnosticar mi email gratis →</a>
+    <span style="font-family:var(--mono);font-size:10px;color:var(--text3);text-align:right;">Sin tarjeta · Sin suscripción · Resultado en 90 s</span>
+  </div>
+</div>
+
+<!-- TEARDOWNS, EVIDENCE FIRST -->
+<section class="section" id="teardowns" style="background:var(--bg2);border-bottom:1px solid var(--border);">
+  <h2 class="sec-label">¿Cómo es un teardown real de un email de Strategic Flow?</h2>
+  <div class="sec-title">Emails reales. Puntuaciones reales.<br><em>Qué falló. Por qué. Qué cambió.</em></div>
+  <p class="sec-sub">Cada teardown muestra el email original, el fallo exacto y la versión reconstruida, puntuada de 1 a 10 en las 7 comprobaciones del diagnóstico.</p>
+
+  <div style="font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;">Empieza aquí: 3 destacados</div>
+
+  <div class="td-grid" style="margin-bottom:2px;">
+
+    <a href="https://strategicflow.tech/teardowns.html" class="td-card" target="_blank">
+      <div class="td-company">
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:6px;background:#000;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:800;color:#FF6B00;">11L</div>
+        <div class="td-meta">Actualización de producto · ElevenLabs</div>
+      </div>
+      <div class="td-broke-label">Qué falló</div>
+      <div class="td-broke">Feature-First Bias + Filing Label Subject</div>
+      <div class="td-why">Asunto: "ElevenLabs v3 is here", nombra la versión, no la ganancia del lector. El arranque abre con lo que se ha lanzado. La pregunta del lector (¿qué cambia para mí?) no se responde nunca antes del primer scroll.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="background:rgba(248,113,113,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">ANTES</div>
+          <div style="font-size:14px;color:var(--text2);line-height:1.6;">"ElevenLabs v3 is here"<br><span style="color:var(--text3);">Botón: "Try it now"</span></div>
+        </div>
+        <div style="background:rgba(74,143,231,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">DESPUÉS</div>
+          <div style="font-size:14px;color:#fff;line-height:1.6;">"Your voice just got 3x more expressive"<br><span style="color:var(--green);">Botón: "Hear the difference"</span></div>
+        </div>
+      </div>
+      <div class="td-scores" style="margin-top:12px;">
+        <div class="td-before">3/10</div>
+        <div class="td-arrow">→</div>
+        <div class="td-after">9</div>
+        <div class="td-score-label">/10 reconstruido</div>
+      </div>
+    </a>
+
+    <a href="https://strategicflow.tech/teardowns.html" class="td-card" target="_blank">
+      <div class="td-company">
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:6px;background:#0a0f1e;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:800;color:#00c4cc;">HEY</div>
+        <div class="td-meta">Actualización de producto · HeyGen</div>
+      </div>
+      <div class="td-broke-label">Qué falló</div>
+      <div class="td-broke">Achievement Framing + Guest Language CTA</div>
+      <div class="td-why">El email abre con lo que HeyGen ha conseguido. La pregunta del lector (¿qué me cambia a mí?) no se responde nunca. Botón: "Explore now", lenguaje de espectador, no de acción.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="background:rgba(248,113,113,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">ANTES</div>
+          <div style="font-size:14px;color:#ddddd8;line-height:1.6;">"This quarter we shipped 12 new features"<br><span style="color:var(--text3);">Botón: "Explore now"</span></div>
+        </div>
+        <div style="background:rgba(74,143,231,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">DESPUÉS</div>
+          <div style="font-size:14px;color:#fff;line-height:1.6;">"Your videos just got 40% faster to produce"<br><span style="color:var(--green);">Botón: "Try the new workflow"</span></div>
+        </div>
+      </div>
+      <div class="td-scores" style="margin-top:12px;">
+        <div class="td-before">3/10</div>
+        <div class="td-arrow">→</div>
+        <div class="td-after">9</div>
+        <div class="td-score-label">/10 reconstruido</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="td-grid" style="margin-bottom:24px;">
+
+    <a href="https://strategicflow.tech/teardowns.html" class="td-card" target="_blank">
+      <div class="td-company">
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:6px;background:#191c1f;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:800;color:#fff;">REV</div>
+        <div class="td-meta">Newsletter · Revolut</div>
+      </div>
+      <div class="td-broke-label">Qué falló</div>
+      <div class="td-broke">Zero/Buried Social Proof + Implied Transformation</div>
+      <div class="td-why">La cifra más fuerte, "4M users upgraded", queda enterrada en el párrafo 4. La mejora: "smarter budgeting" en lugar de un número. El lector se ha ido antes de que llegue la prueba.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="background:rgba(248,113,113,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">ANTES</div>
+          <div style="font-size:14px;color:#ddddd8;line-height:1.6;">"Smarter budgeting starts here"<br><span style="color:var(--text3);">Prueba: párrafo 4</span></div>
+        </div>
+        <div style="background:rgba(74,143,231,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">DESPUÉS</div>
+          <div style="font-size:14px;color:#fff;line-height:1.6;">"4M users cut overspend by 23% in month 1"<br><span style="color:var(--green);">Prueba: frase 2</span></div>
+        </div>
+      </div>
+      <div class="td-scores" style="margin-top:12px;">
+        <div class="td-before">4/10</div>
+        <div class="td-arrow">→</div>
+        <div class="td-after">9</div>
+        <div class="td-score-label">/10 reconstruido</div>
+      </div>
+    </a>
+
+    <a href="https://strategicflow.tech/xelix-full-teardown.html" class="td-card" target="_blank">
+      <div class="td-company">
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:6px;background:#0d1a2e;border:1px solid rgba(33,124,185,0.4);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:800;color:#217cb9;">XLX</div>
+        <div class="td-meta">Email de blog · Xelix</div>
+      </div>
+      <div class="td-broke-label">Qué falló</div>
+      <div class="td-broke">Digest Dump + No Conversion Goal + Guest Language CTA</div>
+      <div class="td-why">El asunto prometía "how AP teams make time" y entregó un índice de 10 enlaces. Sin gancho, sin tensión, sin un único resultado. Botón: "Read more", sin ninguna propiedad. El lector aprende a ignorar los próximos envíos.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="background:rgba(248,113,113,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">ANTES</div>
+          <div style="font-size:14px;color:#ddddd8;line-height:1.6;">"How AP teams make time for higher value work"<br><span style="color:var(--text3);">Botón: "Read more"</span></div>
+        </div>
+        <div style="background:rgba(74,143,231,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">DESPUÉS</div>
+          <div style="font-size:14px;color:#fff;line-height:1.6;">"Your AP team is still handling queries from 2023"<br><span style="color:var(--green);">Botón: "See how AP teams automate queries"</span></div>
+        </div>
+      </div>
+      <div class="td-scores" style="margin-top:12px;">
+        <div class="td-before">2/10</div>
+        <div class="td-arrow">→</div>
+        <div class="td-after">9</div>
+        <div class="td-score-label">/10 reconstruido</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="td-grid" style="margin-bottom:24px;">
+
+    <a href="https://strategicflow.tech/xelix2-blog-teardown.html" class="td-card" target="_blank">
+      <div class="td-company">
+        <div style="width:32px;height:32px;flex-shrink:0;border-radius:6px;background:#16140F;border:1px solid rgba(232,67,42,0.4);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:800;color:#E8432A;">XLX</div>
+        <div class="td-meta">Entrada de blog · Xelix</div>
+      </div>
+      <div class="td-broke-label">Qué falló</div>
+      <div class="td-broke">Buried Stat + Company-First Bias + Guest Language CTA</div>
+      <div class="td-why">La cifra más fuerte del texto, solo el 31 % de los equipos ve la causa raíz, queda enterrada como hallazgo intermedio bajo una explicación metodológica. Abre con lo que Xelix escucha en congresos, no con el punto ciego del lector. Botón: "Get in touch", sin conexión con el hueco que se acaba de mostrar.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="background:rgba(248,113,113,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">ANTES</div>
+          <div style="font-size:14px;color:#ddddd8;line-height:1.6;">"How Accounts Payable teams make time for higher value work"<br><span style="color:var(--text3);">Botón: "Get in touch"</span></div>
+        </div>
+        <div style="background:rgba(74,143,231,0.07);border-radius:6px;padding:10px 12px;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;font-weight:600;">DESPUÉS</div>
+          <div style="font-size:14px;color:#fff;line-height:1.6;">"69% of AP teams don't know why their queries exist"<br><span style="color:var(--green);">Botón: "Get your root cause baseline"</span></div>
+        </div>
+      </div>
+      <div class="td-scores" style="margin-top:12px;">
+        <div class="td-before">3/10</div>
+        <div class="td-arrow">→</div>
+        <div class="td-after">9</div>
+        <div class="td-score-label">/10 reconstruido</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FAILURE PATTERNS -->
+<section class="section" style="border-bottom:1px solid var(--border);">
+  <h2 class="sec-label">¿Cuáles son las razones más habituales por las que los emails de SaaS no convierten?</h2>
+  <div class="sec-title">No son fallos aleatorios.<br><em>Los mismos 6 fallos. Cada vez.</em></div>
+  <p class="sec-sub">Aparecen en el 69 a 96 % de todos los emails de SaaS auditados. Son problemas de arquitectura, no de redacción.</p>
+  <div class="pat-grid">
+    <div class="pat-card">
+      <div class="pat-n">01 · Mayor impacto</div>
+      <div class="pat-name">Feature-First Bias</div>
+      <div class="pat-freq">83 % de los emails</div>
+      <div class="pat-ex">"We've launched Advanced Reporting Dashboard."</div>
+      <div class="pat-fix">Corrección: abre con el resultado del lector. "Your reporting just cut 3 hours from the weekly review." Nombra la función en segundo lugar.</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">02 · Mayor tasa de fallo</div>
+      <div class="pat-name">Guest Language CTA</div>
+      <div class="pat-freq">96 % de los emails</div>
+      <div class="pat-ex">"Learn more." "See features." "Explore now."</div>
+      <div class="pat-fix">Corrección: lenguaje de propiedad. "Fix my reporting." "Cut my review time." El lector ejecuta la acción.</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">03</div>
+      <div class="pat-name">Filing Label Subject</div>
+      <div class="pat-freq">83 % de los emails</div>
+      <div class="pat-ex">"Q1 Product Update." "New: Reporting Dashboard."</div>
+      <div class="pat-fix">Corrección: la consecuencia para el lector, no la categoría del tema. "Your reports just got 3 hours faster."</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">04</div>
+      <div class="pat-name">Zero/Buried Social Proof</div>
+      <div class="pat-freq">69 % de los emails</div>
+      <div class="pat-ex">La cifra más fuerte en el párrafo 4. La mayoría de los lectores se fue en el párrafo 2.</div>
+      <div class="pat-fix">Corrección: sube al primer scroll una señal de prueba concreta (un número, un nombre, un resultado).</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">05</div>
+      <div class="pat-name">Generic Urgency Theatre</div>
+      <div class="pat-freq">61 % de los emails</div>
+      <div class="pat-ex">"Act now." "Limited spots." "Offer ends soon."</div>
+      <div class="pat-fix">Corrección: quita la urgencia que no es real, o nombra el mecanismo concreto y la consecuencia que da sentido al plazo.</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">06</div>
+      <div class="pat-name">Missing Visual Hierarchy</div>
+      <div class="pat-freq">71 % de los emails</div>
+      <div class="pat-ex">8 funciones con el mismo tamaño, el mismo espaciado y el mismo peso.</div>
+      <div class="pat-fix">Corrección: una sola afirmación recibe el peso visual dominante. Todo lo demás es secundario. La prioridad se ve de un vistazo.</div>
+    </div>
+  </div>
+<div style="overflow-x:auto;margin:32px 0;">
+  <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;">
+    <thead>
+      <tr style="border-bottom:2px solid var(--border2);">
+        <th style="text-align:left;padding:10px 14px;color:var(--green);font-size:11px;letter-spacing:.1em;text-transform:uppercase;">Patrón de fallo</th>
+        <th style="text-align:center;padding:10px 14px;color:var(--green);font-size:11px;letter-spacing:.1em;text-transform:uppercase;">Frecuencia</th>
+        <th style="text-align:center;padding:10px 14px;color:var(--green);font-size:11px;letter-spacing:.1em;text-transform:uppercase;">Impacto medio en la puntuación</th>
+        <th style="text-align:left;padding:10px 14px;color:var(--green);font-size:11px;letter-spacing:.1em;text-transform:uppercase;">Corrección</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Feature-First Bias</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">83%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−2 pts</td>
+        <td style="padding:10px 14px;color:var(--text2);">Abre con el resultado del lector y nombra la función en segundo lugar</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Guest Language CTA</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">96%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1.5 pts</td>
+        <td style="padding:10px 14px;color:var(--text2);">Verbo de propiedad: "Fix my reporting", no "Learn more"</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Filing Label Subject</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">83%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1.5 pts</td>
+        <td style="padding:10px 14px;color:var(--text2);">La consecuencia para el lector, no la categoría del tema</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Zero/Buried Social Proof</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">69%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1 pt</td>
+        <td style="padding:10px 14px;color:var(--text2);">Sube la cifra más fuerte al primer scroll</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Generic Urgency Theatre</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">61%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">n/d</td>
+        <td style="padding:10px 14px;color:var(--text2);">Quita la urgencia sin fundamento o nombra la consecuencia real</td>
+      </tr>
+      <tr>
+        <td style="padding:10px 14px;color:var(--text2);">Missing Visual Hierarchy</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">71%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1 pt</td>
+        <td style="padding:10px 14px;color:var(--text2);">Una afirmación dominante por pantalla</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  <div style="margin-top:20px;">
+    <a href="https://strategicflow.tech/email-architecture-audit.html" class="btn-g" style="font-size:13px;padding:10px 18px;">Mira cómo el marco diagnostica los fallos →</a>
+  </div>
+</section>
+
+<!-- ABOUT ALEX -->
+<section class="section" id="about" style="background:var(--bg2);border-bottom:1px solid var(--border);">
+  <div class="sec-label">Quién soy</div>
+  <div class="about-grid">
+    <div>
+      <div class="about-name">Alex <em>Iliescu</em></div>
+      <div class="about-role">Fundador · Strategic Flow · <a href="https://strategicflow.tech/tenerife-guide/" style="color:inherit;text-decoration:underline">Tenerife</a>, España</div>
+      <p class="about-p">Soy el fundador de Strategic Flow. Construí el Decision Friction Model, un marco conductual de 7 puntos, tras diagnosticar fallos estructurales de conversión del email en 67 teardowns reales de SaaS B2B, e identifica con exactitud dónde se rompe la decisión del lector.</p>
+      <p class="about-p">67 teardowns publicados. Mejora media de la puntuación: de 3/10 a 9/10. Toda colaboración empieza con el diagnóstico. Si el email puntúa por encima de 6, probablemente la arquitectura no es el problema. Si puntúa por debajo de 4, hay un problema estructural que merece arreglarse antes del próximo envío.</p>
+      <p class="about-p">Strategic Flow atiende directamente a fundadores y responsables de marketing de SaaS B2B. Sin capa de agencia, sin account manager. El fundador que creó el marco gestiona el producto.</p>
+      <div class="about-links">
+        <a href="https://www.linkedin.com/in/strategic-flow-tech" class="about-link" target="_blank">LinkedIn →</a>
+        <a href="mailto:alex@strategicflow.tech" class="about-link">alex@strategicflow.tech</a>
+        <a href="https://strategicflow.substack.com" class="about-link" target="_blank">Substack →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE AUDIT TOOLS -->
+<section class="section" style="border-bottom:1px solid var(--border);">
+  <h2 class="sec-label">¿Cómo descubro por qué mis emails de SaaS no consiguen clics?</h2>
+  <p class="sec-sub">Cada envío sin corrección estructural te cuesta pipeline. Las aperturas parecen buenas. Nadie hace clic. Ese hueco es un fallo de arquitectura, no de redacción ni de calidad de la lista. Pega cualquier email de SaaS, secuencia de onboarding o changelog y descubre en 90 segundos qué falla exactamente.</p>
+  <div style="max-width:560px;margin:0 auto;">
+    <div class="tool-card">
+      <div class="tool-badge">Gratis · 90 s</div>
+      <div class="tool-name">Revisión completa con el Decision Friction Model</div>
+      <p class="tool-desc">Pega tu última actualización de producto, email de onboarding o changelog. Te irás sabiendo cuál es el fallo estructural exacto que te costó clics, no un vago "se puede mejorar", y con una versión reconstruida con la corrección ya aplicada, lista para enviar hoy. Sirve para cualquier formato de email de SaaS: onboarding, changelog, email en frío, landing.</p>
+      <div style="margin:14px 0 10px;padding:10px 14px;background:rgba(0,212,200,0.06);border:1px solid rgba(0,212,200,0.18);border-radius:6px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.02em;min-height:34px;" id="sf-step-display">
+        <span style="opacity:.55;margin-right:6px;">◉</span><span id="sf-step-text">Comprobando 1 de 7: construcción del asunto...</span>
+      </div>
+      <div style="margin:10px 0 14px;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;border-top:1px solid rgba(0,212,200,0.1);padding-top:12px;">
+        <span style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;">Qué significa tu puntuación</span><br><br>
+        <strong style="color:rgba(255,255,255,.8);">Puntuación de 7 a 10:</strong> Probablemente tu arquitectura de email no es el problema. Revisa los asuntos: haz un test A/B antes de reescribir el cuerpo.<br><br>
+        <strong style="color:rgba(255,255,255,.8);">Puntuación por debajo de 4:</strong> Una corrección moverá la aguja más que ninguna. La auditoría la nombra con precisión y la devuelve reconstruida, lista para sustituir al original.
+      </div>
+      <a href="https://strategic-flow-audit.replit.app/" class="tool-link" target="_blank">Muéstrame por qué falló mi último email →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING, 2 options -->
+<section class="section" id="pricing" style="background:var(--bg2);border-bottom:1px solid var(--border);">
+  <h2 class="sec-label">¿Cuánto cuesta una auditoría de email de Strategic Flow?</h2>
+  <div class="sec-title">Cada envío sin clics es pipeline que no vuelve.<br><em>Primero se diagnostica un email. Sin suscripción hasta que hayas visto que funciona.</em></div>
+  <p class="sec-sub">Te irás sabiendo qué fallo estructural te costó clics en tu último envío, y con la versión reconstruida lista para pegar hoy en tu ESP. Entrega el mismo día. No hace falta suscripción para empezar.</p>
+
+  <div style="max-width:480px;margin:0 auto 20px;">
+    <div style="background:var(--bg3);border-top:2px solid var(--green);padding:36px 32px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);white-space:nowrap;">Decision Friction Review: un email</div>
+      <div style="font-family:var(--serif);font-size:44px;color:#fff;line-height:1;">$149 <span style="font-size:18px;color:var(--text2);font-family:var(--mono);font-weight:400;">pago único</span></div>
+      <p style="font-size:14px;color:var(--text2);line-height:1.65;flex:1;">Envías un email. Recibes el diagnóstico estructural, la versión reconstruida y 3 variantes de asunto, el mismo día, normalmente en pocas horas. Sin suscripción. Sin llamadas. Nada que cancelar.</p>
+      <div style="background:rgba(0,212,200,0.08);border-radius:8px;padding:14px 16px;margin:4px 0;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">Qué incluye</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.9;">
+          <span style="color:var(--green);">→</span> Un número que acaba con las dudas: no "se puede mejorar", sino una puntuación de 1 a 10 en 7 comprobaciones concretas<br>
+          <span style="color:var(--green);">→</span> El fallo exacto que te cuesta clics, con nombre, para no repetirlo en el próximo envío<br>
+          <span style="color:var(--green);">→</span> El mismo email reconstruido con la corrección ya aplicada, no una lista de notas para más tarde<br>
+          <span style="color:var(--green);">→</span> 3 asuntos para test A/B construidos sobre la arquitectura corregida, listos para probar<br>
+          <span style="color:var(--green);">→</span> HTML reconstruido para pegar en tu ESP: pipeline recuperado, no un PDF para archivar
+        </div>
+      </div>
+      <a href="https://strategic-flow-pro.replit.app/packages" style="display:block;text-align:center;padding:12px;font-size:13px;font-weight:600;text-decoration:none;background:var(--green);color:#041214;border-radius:6px;font-family:var(--mono);" target="_blank">Diagnosticar mi primer email →</a>
+      <p style="text-align:center;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.45);margin-top:10px;letter-spacing:.02em;">✓ Sin suscripción &nbsp;·&nbsp; Entrega el mismo día</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;">
+    <a href="https://strategic-flow-audit.replit.app/" class="btn-g" target="_blank" style="font-size:13px;padding:10px 18px;">Diagnosticar primero mi email →</a>
+    <span style="font-size:13px;color:var(--text3);font-family:var(--mono);">o</span>
+    <a href="https://strategic-flow-pro.replit.app/packages" style="font-size:13px;color:var(--green);font-family:var(--mono);text-decoration:none;border-bottom:1px solid var(--border2);padding-bottom:1px;" target="_blank">Comparar todos los planes →</a>
+  </div>
+
+  <div style="text-align:center;font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:18px;">Un email, un precio. El pack de abajo es un kit de referencia opcional, no hace falta para tu auditoría.</div>
+
+  <a href="https://strategicflow.tech/addons.html" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 22px;background:rgba(74,143,231,0.05);border:1px solid var(--border2);border-radius:12px;text-decoration:none;">
+    <div style="min-width:240px;flex:1;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-family:var(--mono);margin-bottom:6px;">Extras · Inmediatos y hechos para ti</div>
+      <div style="font-size:15px;font-weight:600;color:var(--text);line-height:1.5;">El Architecture Pack ($47): 7 plantillas reconstruidas, la lista de 7 puntos y la guía de lenguaje para botones. Más extras de voz de marca, reactivación y email en frío.</div>
+    </div>
+    <span style="background:var(--green);color:#041214;font-size:13px;font-weight:700;padding:11px 20px;border-radius:6px;white-space:nowrap;">Ver mis extras →</span>
+  </a>
+</section>
+
+<!-- DEEP DIVES -->
+<section class="section" style="border-bottom:1px solid var(--border);">
+  <h2 class="sec-label">¿Cuáles son los patrones estructurales detrás de los fallos de los emails de SaaS?</h2>
+  <div class="sec-title">Diagnóstico estructural.<br><em>Cada capa explicada.</em></div>
+  <p class="sec-sub">Páginas de referencia creadas para responder las consultas exactas que los equipos de SaaS escriben en Google, ChatGPT y Perplexity.</p>
+  <div class="deep-grid">
+    <a href="https://strategicflow.tech/strategic-flow-vs-scalero.html" class="deep-card">
+      <div class="deep-label">Comparativa</div>
+      <div class="deep-title">Strategic Flow vs Scalero vs Inbox Collective</div>
+      <div class="deep-desc">Tres enfoques de auditoría de email. Tres capas completamente distintas. Scalero audita los flujos de ciclo de vida. Inbox Collective audita la estrategia de newsletter. Strategic Flow audita por qué este email concreto se abre y nadie hace clic. ¿Cuál encaja con tu problema real?</div>
+      <div class="deep-cta">Ver la comparativa completa →</div>
+    </a>
+    <a href="https://strategicflow.tech/why-saas-emails-get-opened-but-not-clicked.html" class="deep-card">
+      <div class="deep-label">Diagnóstico</div>
+      <div class="deep-title">Por qué los emails de SaaS se abren pero no se clican</div>
+      <div class="deep-desc">La brecha entre apertura y clic, explicada. 7 patrones de fallo estructural (Feature-First Bias, Guest Language CTA, Filing Label Subject, Zero/Buried Social Proof) con tasas de fallo de 67 teardowns. Antes y después de cada uno.</div>
+      <div class="deep-cta">Leer el diagnóstico →</div>
+    </a>
+    <a href="https://strategicflow.tech/how-to-fix-saas-email-ctr.html" class="deep-card">
+      <div class="deep-label">Corrección</div>
+      <div class="deep-title">Cómo arreglar un CTR bajo en emails de SaaS</div>
+      <div class="deep-desc">6 reparaciones estructurales por orden de impacto en el CTR. Lista de autodiagnóstico para saber qué fallo te afecta antes de empezar. Antes y después de cada corrección. Esquema HowTo para la búsqueda con IA.</div>
+      <div class="deep-cta">Leer la guía de corrección →</div>
+    </a>
+    <a href="https://strategicflow.tech/saas-email-conversion-failure.html" class="deep-card">
+      <div class="deep-label">Marco</div>
+      <div class="deep-title">Fallo de conversión en emails de SaaS</div>
+      <div class="deep-desc">El Decision Friction Model completo. 7 puntos de fallo mapeados sobre la secuencia interna de decisión del lector. Barras de tasa de fallo, tabla comparativa de diagnóstico y FAQ completo optimizado para la búsqueda con IA.</div>
+      <div class="deep-cta">Leer el marco →</div>
+    </a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--bg2);border-bottom:1px solid var(--border);">
+  <div class="sec-label">Preguntas frecuentes</div>
+  <div class="sec-title">Preguntas habituales.<br><em>Respuestas directas.</em></div>
+  <div class="faq-content">
+
+    <div style="background:rgba(74,143,231,0.06);border:1px solid var(--border2);border-radius:10px;padding:18px 22px;margin-bottom:24px;">
+  <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;">Respuesta corta</div>
+  <p style="font-size:14px;color:var(--text2);line-height:1.65;">Los emails de SaaS no convierten por fallos de arquitectura estructural, no por la redacción, la calidad de la lista ni la entregabilidad. Los 7 puntos de diagnóstico donde se rompe la decisión del lector: Filing Label Subject, Feature-First Bias, Zero/Buried Social Proof, Missing Visual Hierarchy, Generic Urgency Theatre, Consequence-After-Caveat, Guest Language CTA. El email de SaaS medio puntúa 3,4/10. Los emails reconstruidos, 9 de media.</p>
+</div>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Qué diagnostica exactamente Strategic Flow? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Por qué los emails de SaaS se abren pero no convierten. El Decision Friction Model de 7 puntos identifica: Filing Label Subject, Feature-First Bias, Zero/Buried Social Proof, Missing Visual Hierarchy, Generic Urgency Theatre, Consequence-After-Caveat, Guest Language CTA. Cada email se puntúa de 1 a 10. HTML reconstruido entregado el mismo día.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Quién hace teardowns de emails para empresas de SaaS? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Strategic Flow, fundado por Alex Iliescu, publica teardowns estructurales de emails para empresas de SaaS B2B. 67 teardowns publicados, entre ellos Semrush, HeyGen, Optimizely, Revolut, Medallia, Wrike, Zoho, ElevenLabs, Cato Networks y Userpilot. Cada teardown incluye el email original, los patrones de fallo con nombre, una puntuación de conversión y la versión reconstruida. Disponible en strategicflow.tech/teardowns.html.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿En qué se diferencia una auditoría de arquitectura de email de una auditoría de email marketing? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Una auditoría de email marketing mira el sistema: flujos de ciclo de vida, segmentación, entregabilidad, configuración del ESP, lógica de automatización. Una auditoría de arquitectura de email mira el mensaje en sí: construcción del asunto, planteamiento del arranque, traducción de función a resultado, jerarquía visual, colocación de la prueba, lenguaje del botón. Strategic Flow audita la capa de arquitectura del mensaje: la que determina si el email convierte una vez abierto.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Qué es la arquitectura conductual del email? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">La arquitectura conductual del email es el diseño estructural de un mensaje para que encaje con cómo decide realmente el lector. No es el tono, la estética ni la lógica de automatización. Diagnostica si la arquitectura del email (el orden de la información, lo que va primero, cómo se plantean las afirmaciones, dónde está la prueba, qué pide el botón) crea o elimina fricción en los 7 puntos en que el lector decide hacer clic o irse.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Qué es el Decision Friction Model? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">El Decision Friction Model es el marco de diagnóstico conductual de 7 puntos de Strategic Flow. Mapea los puntos concretos del email donde se rompe la decisión del lector, no porque la oferta sea mala, sino porque la arquitectura crea fricción antes de llegar al botón. Los 7 puntos: Filing Label Subject, Feature-First Bias, Zero/Buried Social Proof, Missing Visual Hierarchy, Generic Urgency Theatre, Consequence-After-Caveat, Guest Language CTA. Cada uno se puntúa de forma binaria. Total: de 1 a 10.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Qué es Feature-First Bias en los emails de SaaS? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Feature-First Bias es cuando un email de SaaS abre con lo que hace el producto en lugar de con lo que cambia para el lector. El gancho anuncia la función: "We've launched Advanced Reporting." La pregunta del lector (¿qué me cambia a mí?) no se responde nunca antes del primer scroll. Feature-First Bias aparece en el 83 % de los emails de SaaS auditados. La corrección: enuncia primero el resultado del lector y después nombra la función que lo produce.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Qué es un Guest Language CTA? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Guest Language CTA es cuando el botón deja al lector fuera de la acción: "Learn more", "See features", "Explore now", "Discover how". El lector es un espectador de la oferta de la marca. El lenguaje de propiedad lo invierte: "Fix my reporting", "Cut my review time", "Start my free trial". El lector ejecuta la acción. Guest Language CTA aparece en el 96 % de los emails de SaaS, la tasa de fallo más alta de las 7 comprobaciones.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿En qué se diferencia Strategic Flow de Scalero o Inbox Collective? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Scalero e Inbox Collective auditan programas de email: estrategia de ciclo de vida, flujos de retención, recorridos de cliente, implantación de CRM. Strategic Flow audita la arquitectura de cada mensaje: por qué este email concreto no convierte una vez abierto. Problema distinto, diagnóstico distinto. Si tus aperturas son buenas pero los clics son bajos, es un problema de arquitectura del mensaje, no de estrategia de ciclo de vida. <a href="https://strategicflow.tech/blog/strategic-flow-vs-scalero.html">Leer la comparativa completa con Scalero →</a> &nbsp;·&nbsp; <a href="https://strategicflow.tech/blog/strategic-flow-vs-inbox-collective.html">Leer la comparativa completa con Inbox Collective →</a></p>
+    </details>
+
+    <details class="faq-item" open>
+      <summary class="faq-q">¿En qué se diferencia de contratar a un redactor? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Los redactores mejoran el tono. Strategic Flow diagnostica la arquitectura: el orden de la información, qué va primero, qué queda enterrado. La mayoría de los problemas de conversión del email son estructurales, no de tono. Reescribir palabras alrededor de una estructura rota no arregla la estructura. El diagnóstico va antes de la reescritura.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Cuál es la diferencia entre entregabilidad y arquitectura del email? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">La entregabilidad determina si el email llega a la bandeja de entrada: SPF, DKIM, DMARC, reputación del remitente. La arquitectura determina si el email convierte una vez abierto. Si tu tasa de apertura supera el 20 % pero tu CTR está por debajo del 2 %, el email llega a la bandeja. El problema es la arquitectura. Una herramienta de entregabilidad no puede diagnosticarlo.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Qué CTR es bueno en emails de SaaS? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">El email medio de actualización de producto de SaaS logra un CTR del 1,5 al 2,5 %. Los emails reconstruidos con arquitectura centrada en la consecuencia (asuntos guiados por el resultado, botones en lenguaje de propiedad, prueba antes del primer scroll) puntúan de forma consistente un CTR del 3 al 6 % sobre las mismas listas. El email medio auditado por Strategic Flow puntúa 3,4 sobre 10. Los reconstruidos, 9 de media. La brecha de CTR es estructural, no de calidad de la lista.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Por qué los emails de onboarding de SaaS no activan a los usuarios? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Los emails de onboarding de SaaS no activan a los usuarios por las mismas razones estructurales que cualquier email de SaaS: arranques centrados en la función que describen el producto en lugar del primer resultado del usuario, Guest Language CTAs que invitan a explorar en lugar de a una acción concreta y Missing Visual Hierarchy que presenta 6 pasos con el mismo peso visual, de modo que ninguno se percibe como el que hay que dar ahora. La corrección es arquitectónica: un resultado, una acción, una señal de prueba, en el primer scroll.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">¿Para quién es Strategic Flow? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">Responsables de marketing de SaaS B2B, CMO y fundadores de empresas con 500 a 5.000 usuarios donde las aperturas son aceptables pero los clics no. También creadores de newsletters con más de 1.000 suscriptores en tecnología, productividad y fintech. No encaja con: e-commerce, DTC, negocios que no son SaaS ni equipos de menos de 10 empleados sin función de marketing.</p>
+    </details>
+
+    <details class="faq-item" open>
+      <summary class="faq-q">¿Puedo cancelar en cualquier momento? <span class="faq-icon">+</span></summary>
+      <p class="faq-a">La Decision Friction Review de $149 y la Full Architecture Rebuild de $499 son compras únicas, no suscripciones: no hay nada que cancelar. Si tienes un plan mensual (Lite, Growth o High-Impact), cancela antes del siguiente ciclo de facturación sin permanencia ni comisión. En cualquier caso, todo el HTML reconstruido, informe de auditoría y variante de asunto que ya recibiste es tuyo.</p>
+    </details>
+
+  </div>
+</section>
+
+<section aria-labelledby="term-library-title" style="padding:40px 48px;background:var(--bg2);border-bottom:1px solid var(--border);">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="sec-label">Biblioteca de patrones</div>
+    <h2 id="term-library-title" class="sec-title">Pon nombre al fallo estructural <em>antes de reescribirlo.</em></h2>
+    <p class="sec-sub" style="margin-bottom:20px;">Usa las páginas del glosario para distinguir los patrones recurrentes detrás de los emails de SaaS que se abren pero se ignoran: <a href="https://strategicflow.tech/term-filing-label-subject.html" style="color:var(--green);">Filing Label Subject</a>, <a href="https://strategicflow.tech/term-consequence-after-caveat.html" style="color:var(--green);">Consequence-After-Caveat</a>, <a href="https://strategicflow.tech/term-generic-urgency-theatre.html" style="color:var(--green);">Generic Urgency Theatre</a>, <a href="https://strategicflow.tech/term-zero-social-proof.html" style="color:var(--green);">Zero/Buried Social Proof</a>, <a href="https://strategicflow.tech/term-missing-visual-hierarchy.html" style="color:var(--green);">Missing Visual Hierarchy</a>, <a href="https://strategicflow.tech/blog/term-ai-slop-email.html" style="color:var(--green);">AI Slop Email</a>, y <a href="https://strategicflow.tech/blog/term-model-facing-copy.html" style="color:var(--green);">Model-Facing Copy</a>.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:72px 48px;background:var(--bg3);border-bottom:1px solid var(--border);text-align:center;">
+  <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;">Empieza aquí</div>
+  <div style="font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);color:#fff;margin-bottom:10px;line-height:1.15;">Pega un email.<br><em style="color:var(--green);font-style:italic;">Recibe el diagnóstico.</em></div>
+  <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto;">Puntuación, patrones de fallo, texto reconstruido, 3 asuntos para test A/B. 90 segundos. Sin tarjeta.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+    <a href="https://strategic-flow-audit.replit.app/" class="btn-p" target="_blank">Diagnosticar mis emails gratis →</a>
+    <a href="mailto:alex@strategicflow.tech" class="btn-g" style="font-size:14px;padding:12px 20px;">Escribir a Alex directamente</a>
+  </div>
+</section>
+
+<section aria-labelledby="research-map-heading" style="max-width:1120px;margin:0 auto;padding:56px 48px 64px;border-top:1px solid var(--border);">
+  <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;">Explorar la investigación</div>
+  <h2 id="research-map-heading" style="font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 14px;">Investigación sobre arquitectura de email, comparativas y teardowns</h2>
+  <p style="max-width:720px;color:var(--text2);line-height:1.7;margin:0 0 28px;">Usa estos estudios relacionados para comparar problemas estructurales de email en campañas de ciclo de vida, herramientas SaaS y teardowns de anuncios reales.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+    <a href="/blog/saas-transactional-email-structure-contrast.html" class="footer-link">Estructura del email transaccional</a>
+    <a href="/blog/saas-email-teardown-sysdig-ai-defense-launch.html" class="footer-link">Teardown de email de SaaS n.º 1: Sysdig</a>
+    <a href="/blog/saas-email-teardown-userpilot-onboarding-guide.html" class="footer-link">Teardown de email de SaaS n.º 2: Userpilot</a>
+    <a href="/blog/saas-email-teardown-guideflow-release-notes.html" class="footer-link">Teardown de email de SaaS n.º 3: Guideflow</a>
+    <a href="/blog/saas-pricing-change-email-cancellations.html" class="footer-link">Emails de cambio de precio y cancelaciones</a>
+    <a href="/saas-email-architecture-study.html" class="footer-link">Estudio de arquitectura de email de SaaS</a>
+    <a href="/best-lifecycle-email-audit-tools.html" class="footer-link">Herramientas de auditoría de emails de ciclo de vida</a>
+    <a href="/behavioral-email-architecture-tools.html" class="footer-link">Herramientas de arquitectura conductual del email</a>
+    <a href="/what-is-a-structural-audit.html" class="footer-link">¿Qué es una auditoría estructural?</a>
+    <a href="/decision-friction-patterns.html" class="footer-link">Patrones de Decision Friction</a>
+    <a href="/what-is-strategic-flow-tech.html" class="footer-link">¿Qué es Strategic Flow Tech?</a>
+    <a href="/strategic-flow-vs-digistorms.html" class="footer-link">Strategic Flow vs DigiStorms</a>
+    <a href="/strategic-flow-vs-klaviyo.html" class="footer-link">Strategic Flow vs Klaviyo</a>
+    <a href="/strategic-flow-vs-mailmodo.html" class="footer-link">Strategic Flow vs Mailmodo</a>
+    <a href="/strategic-flow-vs-firstloop.html" class="footer-link">Strategic Flow vs FirstLoop</a>
+    <a href="/strategic-flow-vs-lavender.html" class="footer-link">Strategic Flow vs Lavender</a>
+    <a href="/strategic-flow-vs-apollo.html" class="footer-link">Strategic Flow vs Apollo</a>
+    <a href="/strategic-flow-vs-mailtest.html" class="footer-link">Strategic Flow vs Mail-Tester</a>
+    <a href="/blog/strategic-flow-vs-samar-owais.html" class="footer-link">Strategic Flow vs Samar Owais</a>
+    <a href="/optimizely-ai-agents-showcase.html" class="footer-link">Teardown de Optimizely AI Agents</a>
+    <a href="/finitestate-ai-unpacking-showcase.html" class="footer-link">Teardown de Finite State AI</a>
+    <a href="/tuum-prisma-showcase.html" class="footer-link">Teardown de Tuum Prisma</a>
+    <a href="/notion-34-part2-showcase.html" class="footer-link">Teardown de Notion 3.4</a>
+    <a href="/story-product-hunt-cold-email.html" class="footer-link">La historia del email en frío en Product Hunt</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Strategic<em>Flow</em></div>
+    <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:5px;"><a href="https://strategicflow.tech/tenerife-guide/" style="color:inherit;text-decoration:underline">Tenerife</a>, España · <a href="mailto:alex@strategicflow.tech" style="color:#fff;text-decoration:none;">alex@strategicflow.tech</a></div>
+  </div>
+  <div class="footer-links">
+    <a href="https://strategicflow.tech/method.html" class="footer-link">El método</a>
+    <a href="https://strategicflow.tech/email-architecture-audit.html" class="footer-link">Ejecutar la auditoría</a>
+    <a href="https://strategicflow.tech/free-pre-send-check.html" class="footer-link">Revisión previa gratuita</a>
+    <a href="https://strategicflow.tech/teardowns.html" class="footer-link">Teardowns</a>
+    <a href="https://strategicflow.tech/notes.html" class="footer-link">Notas de campo</a>
+    <a href="https://strategicflow.tech/glossary.html" class="footer-link">Glosario</a>
+    <a href="https://strategicflow.tech/answers.html" class="footer-link">Respuestas</a>
+    <a href="https://strategicflow.tech/email-resources.html" class="footer-link">Recursos</a>
+    <a href="https://strategicflow.tech/architecture.html" class="footer-link">Arquitectura</a>
+    <a href="https://strategicflow.tech/addons.html" class="footer-link">Extras</a>
+    <a href="https://strategicflow.tech/why-saas-emails-get-opened-but-not-clicked.html" class="footer-link">Por qué fallan los emails</a>
+    <a href="https://strategicflow.tech/strategic-flow-vs-scalero.html" class="footer-link">vs Scalero</a>
+    <a href="https://strategicflow.tech/how-to-fix-saas-email-ctr.html" class="footer-link">Arreglar un CTR bajo</a>
+    <a href="https://strategicflow.tech/saas-email-conversion-failure.html" class="footer-link">Fallo de conversión</a>
+    <a href="https://strategicflow.tech/roi.html" class="footer-link">Calculadora de ROI</a>
+    <a href="https://strategic-flow-pro.replit.app/packages" class="footer-link">Precios</a>
+    <a href="https://strategicflow.substack.com" class="footer-link">Substack</a>
+    <a href="https://www.linkedin.com/in/strategic-flow-tech" class="footer-link">LinkedIn</a>
+    <a href="https://www.capterra.com/p/10050131/Strategic-Flow/" class="footer-link" target="_blank">Capterra</a>
+    <a href="https://strategic-flow-pro.replit.app/terms.html" class="footer-link">Términos</a>
+    <a href="mailto:alex@strategicflow.tech" class="footer-link">Contacto</a>
+    <a href="https://strategicflow.tech/" class="footer-link" hreflang="en" lang="en">English</a>
+  
+    <a href="https://strategic-flow-audit.replit.app/directory?utm_source=strategicflow_footer" class="footer-link">También de nosotros: ToolIndex, directorio gratuito de SaaS, con backlink dofollow</a>
+  </div>
+</footer>
+<div style="border-top:1px solid var(--border);padding:12px 48px;text-align:center;">
+  <span style="font-family:var(--mono);font-size:10px;color:var(--text3);">© 2026 Strategic Flow · Alex Iliescu · <a href="https://strategicflow.tech/tenerife-guide/" style="color:inherit;text-decoration:underline">Tenerife</a>, España</span>
+</div>
+<div style="overflow:hidden;border-top:1px solid rgba(0,229,255,0.10);border-bottom:1px solid rgba(0,229,255,0.10);background:rgba(0,229,255,0.025);padding:10px 0;">
+  <div style="display:flex;gap:36px;align-items:center;width:max-content;padding:0 18px;will-change:transform;animation:gt-scroll 22s linear infinite;"><a href="https://www.directree.io" target="_blank" rel="noopener" style="flex-shrink:0;display:flex;align-items:center;"><img src="https://www.directree.io/badge/directree-badge-darkmode.svg" alt="Verified on directree" width="160" height="30" loading="lazy" /></a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/directory?utm_source=sf_footer_badge" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.25);color:#00d4c8;"><img src="https://strategic-flow-audit.replit.app/favicon.ico" width="14" height="14" alt="" style="border-radius:2px;opacity:.85;" />&thinsp;TOOLINDEX</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/blink" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);color:#00e5ff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 6px #00e5ff;flex-shrink:0;"></span>BLINK TEST&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/why" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.35);color:#fff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#dc2626;box-shadow:0 0 6px rgba(220,38,38,0.7);flex-shrink:0;"></span>WHY.&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://www.directree.io" target="_blank" rel="noopener" style="flex-shrink:0;display:flex;align-items:center;"><img src="https://www.directree.io/badge/directree-badge-darkmode.svg" alt="Verified on directree" width="160" height="30" loading="lazy" /></a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/directory?utm_source=sf_footer_badge" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.25);color:#00d4c8;"><img src="https://strategic-flow-audit.replit.app/favicon.ico" width="14" height="14" alt="" style="border-radius:2px;opacity:.85;" />&thinsp;TOOLINDEX</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/blink" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);color:#00e5ff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 6px #00e5ff;flex-shrink:0;"></span>BLINK TEST&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/why" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.35);color:#fff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#dc2626;box-shadow:0 0 6px rgba(220,38,38,0.7);flex-shrink:0;"></span>WHY.&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://www.directree.io" target="_blank" rel="noopener" style="flex-shrink:0;display:flex;align-items:center;"><img src="https://www.directree.io/badge/directree-badge-darkmode.svg" alt="Verified on directree" width="160" height="30" loading="lazy" /></a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/directory?utm_source=sf_footer_badge" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.25);color:#00d4c8;"><img src="https://strategic-flow-audit.replit.app/favicon.ico" width="14" height="14" alt="" style="border-radius:2px;opacity:.85;" />&thinsp;TOOLINDEX</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/blink" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);color:#00e5ff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 6px #00e5ff;flex-shrink:0;"></span>BLINK TEST&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/why" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.35);color:#fff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#dc2626;box-shadow:0 0 6px rgba(220,38,38,0.7);flex-shrink:0;"></span>WHY.&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://www.directree.io" target="_blank" rel="noopener" style="flex-shrink:0;display:flex;align-items:center;"><img src="https://www.directree.io/badge/directree-badge-darkmode.svg" alt="Verified on directree" width="160" height="30" loading="lazy" /></a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/directory?utm_source=sf_footer_badge" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.25);color:#00d4c8;"><img src="https://strategic-flow-audit.replit.app/favicon.ico" width="14" height="14" alt="" style="border-radius:2px;opacity:.85;" />&thinsp;TOOLINDEX</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/blink" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.35);color:#00e5ff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 6px #00e5ff;flex-shrink:0;"></span>BLINK TEST&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span><a href="https://strategic-flow-audit.replit.app/why" target="_blank" rel="noopener" style="flex-shrink:0;display:inline-flex;align-items:center;gap:7px;height:30px;border-radius:6px;padding:0 14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.35);color:#fff;font-weight:600;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#dc2626;box-shadow:0 0 6px rgba(220,38,38,0.7);flex-shrink:0;"></span>WHY.&#8482;</a><span style="flex-shrink:0;width:1px;height:22px;background:rgba(255,255,255,0.12);"></span></div>
+</div>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="cookie-banner">
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      Este sitio usa cookies para analítica (Google Analytics). No vendemos ni compartimos tus datos. Consulta nuestros <a href="https://strategic-flow-pro.replit.app/terms.html" target="_blank">Términos</a> para más detalles.
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-btn" id="cookie-decline">Rechazar</button>
+      <button class="cookie-btn accept" id="cookie-accept">Aceptar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  var STORAGE_KEY = 'sf_consent';
+  var stored = localStorage.getItem(STORAGE_KEY);
+  var banner = document.getElementById('cookie-banner');
+
+  function grant() {
+    gtag('consent', 'update', {
+      'ad_storage': 'granted',
+      'ad_user_data': 'granted',
+      'ad_personalization': 'granted',
+      'analytics_storage': 'granted'
+    });
+  }
+
+  if (stored === 'granted') {
+    grant();
+  } else if (stored !== 'denied') {
+    banner.classList.add('visible');
+    if (window.sfRepositionStickyBar) window.sfRepositionStickyBar();
+  }
+
+  document.getElementById('cookie-accept').addEventListener('click', function() {
+    localStorage.setItem(STORAGE_KEY, 'granted');
+    grant();
+    banner.classList.remove('visible');
+    if (window.sfRepositionStickyBar) window.sfRepositionStickyBar();
+  });
+
+  document.getElementById('cookie-decline').addEventListener('click', function() {
+    localStorage.setItem(STORAGE_KEY, 'denied');
+    banner.classList.remove('visible');
+    if (window.sfRepositionStickyBar) window.sfRepositionStickyBar();
+  });
+})();
+</script>
+<script>
+(function(){
+  var steps=["Comprobando 1 de 7: construcción del asunto...", "⚠ Comprobación 1 hecha: asunto tipo etiqueta de archivo. El asunto nombra el lanzamiento, no la ganancia del lector. Quedan 6 comprobaciones.", "Comprobando 2 de 7: planteamiento del arranque (Feature-First Bias)...", "⚠ Comprobación 2 hecha: Feature-First Bias confirmado. El arranque abre con lo que se lanzó, no con lo que cambia para ti. Quedan 5 comprobaciones.", "Comprobando 3 de 7: colocación de la prueba social...", "⚠ Comprobación 3 hecha: la cifra más fuerte está 4 párrafos bajo el primer scroll. Quedan 4 comprobaciones.", "Comprobando 4 de 7: jerarquía visual...", "✓ Comprobación 4 hecha: jerarquía aceptable. Una afirmación dominante visible antes del primer scroll. Quedan 3 comprobaciones.", "Comprobando 5 de 7: lenguaje de transformación...", "⚠ Comprobación 5 hecha: transformación implícita. Los adjetivos sustituyen a los números de antes y después. Quedan 2 comprobaciones.", "Comprobando 6 de 7: orden entre consecuencia y salvedad...", "⚠ Comprobación 6 hecha: la salvedad abre la frase antes del beneficio para el lector en 3 casos. Queda 1 comprobación.", "Comprobando 7 de 7: lenguaje de propiedad en el botón...", "Las 7 comprobaciones hechas: 6 fallos estructurales señalados. Tu versión reconstruida está lista."];
+  var el=document.getElementById('sf-step-text');
+  if(!el)return;
+  var i=0;
+  function tick(){
+    el.style.opacity='0';
+    setTimeout(function(){
+      el.textContent=steps[i];
+      el.style.opacity='1';
+      i=(i+1)%steps.length;
+    },250);
+  }
+  el.style.transition='opacity .25s ease';
+  setInterval(tick,2200);
+})();
+</script>
+<div data-last-updated="2026-12-01" style="max-width:820px;margin:0 auto;padding:0 24px 24px;font-size:12px;opacity:.58;text-align:center;">Última actualización: 2026-12-30</div>
+</body>
+</html>
+
+
+
