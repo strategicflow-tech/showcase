@@ -34,6 +34,11 @@ const REPLY_TO = 'strategicflow@proton.me';
 const TEST_RECIPIENTS = new Set(['consultantcalatorii@gmail.com', 'strategicflow@proton.me']);
 const TEST_PACKS = new Set(['numdeep', 'nlpdeep', 'crosspro', 'bundle']);
 const CODE_FORMAT_RE = /SFNN-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/;
+const HDCOMPAT_PAYMENT_LINK = 'plink_1UsVBqDpTwoDeZJn9xVTMluL';
+const HDCOMPAT_ALLOWED_ORIGIN = 'https://strategicflow.tech';
+const HDCOMPAT_SESSION_ID_RE = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
+const HDCOMPAT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const HDCOMPAT_RATE_LIMIT = 30;
 
 function tokenMatches(expected, supplied) {
   if (!expected || !supplied) return false;
@@ -47,7 +52,8 @@ function safeErrorText(error, env) {
   for (const name of [
     'NUMEROLOGIE_TEST_TOKEN', 'NUMEROLOGIE_STRIPE_WEBHOOK_SECRET',
     'NUMEROLOGIE_CODE_NUMDEEP', 'NUMEROLOGIE_CODE_NLPDEEP',
-    'NUMEROLOGIE_CODE_CROSSPRO', 'NUMEROLOGIE_CODE_BUNDLE'
+    'NUMEROLOGIE_CODE_CROSSPRO', 'NUMEROLOGIE_CODE_BUNDLE',
+    'NUMEROLOGIE_HDCOMPAT_KEY'
   ]) {
     const secret = env[name];
     if (secret) message = message.split(String(secret)).join('[REDACTED]');
@@ -147,8 +153,92 @@ function buildEmail(pack, activationCode, language, downloadUrl) {
   return { subject: copy.subject, text, html };
 }
 
-function createNumerologieDeliveryService({ pool, resend, stripe, env = process.env, fetchImpl = globalThis.fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) }) {
+function createNumerologieDeliveryService({ pool, resend, stripe, env = process.env, fetchImpl = globalThis.fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), now = () => Date.now() }) {
   const activeDeliveries = new Set();
+  const hdCompatUnlockRequests = new Map();
+
+  function setHdCompatResponseHeaders(req, res) {
+    res.set('Cache-Control', 'no-store');
+    res.set('Vary', 'Origin');
+    if (req.get('origin') === HDCOMPAT_ALLOWED_ORIGIN) {
+      res.set('Access-Control-Allow-Origin', HDCOMPAT_ALLOWED_ORIGIN);
+      res.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
+      res.set('Access-Control-Allow-Headers', 'Content-Type');
+    }
+  }
+
+  function allowHdCompatUnlockRequest(req) {
+    const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
+    const cutoff = now() - HDCOMPAT_RATE_WINDOW_MS;
+    const recent = (hdCompatUnlockRequests.get(ip) || []).filter(timestamp => timestamp > cutoff);
+    if (recent.length >= HDCOMPAT_RATE_LIMIT) {
+      hdCompatUnlockRequests.set(ip, recent);
+      return false;
+    }
+    recent.push(now());
+    hdCompatUnlockRequests.set(ip, recent);
+    if (hdCompatUnlockRequests.size > 10000) {
+      for (const [key, timestamps] of hdCompatUnlockRequests) {
+        if (!timestamps.some(timestamp => timestamp > cutoff)) hdCompatUnlockRequests.delete(key);
+      }
+    }
+    return true;
+  }
+
+  function handleHdCompatUnlockOptions(req, res) {
+    setHdCompatResponseHeaders(req, res);
+    return res.status(204).end();
+  }
+
+  async function handleHdCompatUnlock(req, res) {
+    setHdCompatResponseHeaders(req, res);
+    if (!allowHdCompatUnlockRequest(req)) {
+      return res.status(429).json({ error: 'rate limited' });
+    }
+
+    const sessionId = req.query?.session_id;
+    if (typeof sessionId !== 'string' || !HDCOMPAT_SESSION_ID_RE.test(sessionId)) {
+      return res.status(400).json({ error: 'invalid session' });
+    }
+
+    let session;
+    try {
+      session = await stripe.checkout.sessions.retrieve(sessionId, {
+        expand: ['payment_intent.latest_charge']
+      });
+    } catch {
+      return res.status(400).json({ error: 'invalid session' });
+    }
+
+    const charge = session?.payment_intent?.latest_charge;
+    const paymentLinkId = typeof session?.payment_link === 'string'
+      ? session.payment_link
+      : session?.payment_link?.id;
+    if (
+      session?.payment_status !== 'paid' ||
+      paymentLinkId !== HDCOMPAT_PAYMENT_LINK ||
+      !charge ||
+      typeof charge !== 'object' ||
+      charge.refunded === true ||
+      Number(charge.amount_refunded || 0) > 0
+    ) {
+      return res.status(403).json({ error: 'payment not eligible' });
+    }
+
+    const key = env.NUMEROLOGIE_HDCOMPAT_KEY;
+    if (typeof key !== 'string' || !key.trim()) {
+      return res.status(503).json({ error: 'not configured' });
+    }
+    const keyBytes = Buffer.from(key, 'base64');
+    if (keyBytes.length !== 32 || keyBytes.toString('base64') !== key) {
+      return res.status(503).json({ error: 'not configured' });
+    }
+
+    return res.status(200).json({
+      key,
+      ref: session.client_reference_id || null
+    });
+  }
 
   async function downloadPack(pack) {
     const base = env.NUMEROLOGIE_PACKS_BASE_URL || DEFAULT_PACKS_BASE_URL;
@@ -493,7 +583,10 @@ function createNumerologieDeliveryService({ pool, resend, stripe, env = process.
     }
   }
 
-  return { handleWebhook, processDelivery, retryPending, sendTestDeliveries, sendAdminTest, queueResend };
+  return {
+    handleWebhook, processDelivery, retryPending, sendTestDeliveries, sendAdminTest, queueResend,
+    handleHdCompatUnlockOptions, handleHdCompatUnlock
+  };
 }
 
 module.exports = {

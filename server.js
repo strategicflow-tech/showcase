@@ -33778,6 +33778,12 @@ full HTML body here
   });
 
   const numerologieDeliveries = createNumerologieDeliveryService({ pool, resend, stripe });
+  app.options('/api/numerologie/hdcompat/unlock', (req, res) => {
+    return numerologieDeliveries.handleHdCompatUnlockOptions(req, res);
+  });
+  app.get('/api/numerologie/hdcompat/unlock', (req, res) => {
+    void numerologieDeliveries.handleHdCompatUnlock(req, res);
+  });
   app.post('/api/numerologie/stripe-webhook', (req, res) => {
     void numerologieDeliveries.handleWebhook(req, res);
   });
