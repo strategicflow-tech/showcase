@@ -195,7 +195,7 @@ FACTS YOU MAY USE:
 - The audit works by accepting pasted newsletter content or a URL, running the seven-point diagnosis in about 90 seconds, then returning named failure patterns, before/after rewrites, subject-line variants, and rebuilt HTML. The first rebuild is free.
 - Pricing is $149 for a Decision Friction Review, $299/month for Lite, $499/month for Growth, and $899/month for High-Impact.
 - Refund policy: all sales are final once the audit report or rebuilt HTML has been delivered. No refund or chargeback is available after delivery. The only exception is a technical error that prevented delivery; in that case, the client should contact strategicflow@proton.me within 48 hours. Each audit includes one (1) strategic revision round, which must be requested within 7 days of delivery.
-- Strategic Flow has published 59 real SaaS email teardowns, with an average score improvement from 3.4/10 original to 9.0/10 rebuilt. Audited companies include Semrush, HeyGen, Revolut, Cato Networks, ElevenLabs, Zapier, and others.
+- Strategic Flow has published 67 real SaaS email teardowns, with an average score improvement from 3.4/10 original to 9.0/10 rebuilt. Audited companies include Semrush, HeyGen, Revolut, Cato Networks, ElevenLabs, Zapier, and others.
 - Alex Iliescu is the founder of Strategic Flow.
 
 Answer any question about Strategic Flow, what it does, the Decision Friction Model, the audit process, its pricing, its refund policy, the included revision round, the teardown archive, Alex Iliescu, or audited companies directly using these facts. If an in-scope question asks for a detail not listed here, say you do not have that specific detail and point back to the supported facts; do not use the human-escalation fallback. Do not invent facts, prices, results, guarantees, or policies.
@@ -6344,7 +6344,7 @@ const SEQ_TEMPLATES = {
          body: `Hi {{first_name}},\n\nReviewing email programs lately, I kept seeing the same thing. Subject line creates curiosity. Body opens with the feature. CTA says "Learn more."\n\nAt {{company}}, that's probably one of the sends going out to the full list this month.\n\nCurious what average CTR looks like across those sends?` },
     2: { subject: "two paragraphs in, that's the bottleneck",
          body: `Hi {{first_name}},\n\nTeams spend weeks on subject lines. The bottleneck is usually two paragraphs in.\n\nBEFORE: "New reporting dashboard is now available"\nAFTER: "Your weekly report just lost 4 manual steps"\n\nSame feature. Different decision.\n\nDocumenting this across dozens of SaaS email programs. Want to see 3 more from SaaS email programs? Reply and I'll send them.` },
-    3: { subject: '59 audits, one bug that keeps repeating',
+    3: { subject: '67 audits, one bug that keeps repeating',
          body: `Hi {{first_name}},\n\nLast note from me.\n\n59 emails audited this year. Average score before: 3.4/10. After rebuild: 9/10. Same 3-4 structural bugs, almost every time.\n\nBuilt a free diagnostic around the pattern. Paste an email in — score and friction points in 60 seconds, no signup:\n\nstrategic-flow-audit.replit.app/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
   },
 };
@@ -6353,12 +6353,12 @@ const SEQ_TEMPLATES = {
 // ── Step 3 A/B variants — paid offer, same for all clusters ─────────────────
 const SEQ_STEP3_AB = {
   A: {
-    subject: '59 emails, same pattern',
-    body: `Hi {{first_name}},\n\nOne last note.\n\nAcross 59 SaaS emails I've analyzed, the recurring problem wasn't opens. It was what happened after them: 96% failed the CTA ownership test, and the average structural score was 3.4/10.\n\nI'm now applying the same 7-point Decision Friction Model to individual SaaS emails, including the diagnosis, three highest-friction points, and a full rebuild.\n\n$149. No discovery call.\n\nhttps://strategic-flow-pro.replit.app/decision-friction-review\n\nEither way, I'll close the loop here.`,
+    subject: '67 emails, same pattern',
+    body: `Hi {{first_name}},\n\nOne last note.\n\nAcross 67 SaaS emails I've analyzed, the recurring problem wasn't opens. It was what happened after them: 96% failed the CTA ownership test, and the average structural score was 3.4/10.\n\nI'm now applying the same 7-point Decision Friction Model to individual SaaS emails, including the diagnosis, three highest-friction points, and a full rebuild.\n\n$149. No discovery call.\n\nhttps://strategic-flow-pro.replit.app/decision-friction-review\n\nEither way, I'll close the loop here.`,
   },
   B: {
-    subject: '59 emails, same pattern',
-    body: `Hi {{first_name}},\n\nOne last note.\n\nAcross 59 SaaS emails I've analyzed, the recurring problem wasn't opens. It was what happened after them: 96% failed the CTA ownership test.\n\nI'm opening a small number of $149 Decision Friction Reviews: one email, seven structural checks, three highest-friction points, and a full rebuild.\n\nNo discovery call.\n\nWorth sending you the details?`,
+    subject: '67 emails, same pattern',
+    body: `Hi {{first_name}},\n\nOne last note.\n\nAcross 67 SaaS emails I've analyzed, the recurring problem wasn't opens. It was what happened after them: 96% failed the CTA ownership test.\n\nI'm opening a small number of $149 Decision Friction Reviews: one email, seven structural checks, three highest-friction points, and a full rebuild.\n\nNo discovery call.\n\nWorth sending you the details?`,
   },
 };
 
@@ -6569,7 +6569,7 @@ const TOOLINDEX_FOUNDERS_TEMPLATES = {
 
 Most outreach and upsell emails from small SaaS tools lose replies for one structural reason: the ask arrives last, after context the reader never asked for.
 
-I run Strategic Flow, a structural diagnostic for SaaS emails built on 59 real teardowns. The same two patterns appear again and again:
+I run Strategic Flow, a structural diagnostic for SaaS emails built on 67 real teardowns. The same two patterns appear again and again:
 
 • Feature-first language instead of a clear outcome.
 • A CTA framed as an invitation instead of an action the reader can take now.
@@ -17874,12 +17874,12 @@ app.post('/api/friction-model/subscribe', async (req, res) => {
     const guideUrl = 'https://strategic-flow-audit.replit.app/friction-model/guide';
     const htmlBody = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#1a1a2e;line-height:1.7;font-size:15px;">
 <p>Hi,</p>
-<p>Here's your copy of <strong>The Decision Friction Model</strong> — the 7-point framework and 7 failure patterns behind 59 real SaaS email teardowns.</p>
+<p>Here's your copy of <strong>The Decision Friction Model</strong> — the 7-point framework and 7 failure patterns behind 67 real SaaS email teardowns.</p>
 <p style="margin:28px 0;"><a href="${guideUrl}" style="display:inline-block;background:#34D399;color:#06231A;padding:13px 28px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Read the guide →</a></p>
 <p style="font-size:14px;color:#555;">Or copy this link: <a href="${guideUrl}" style="color:#22D3EE;">${guideUrl}</a></p>
 <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#22D3EE;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#22D3EE;">strategic-flow-audit.replit.app/directory</a><br>LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#22D3EE;">linkedin.com/in/strategic-flow-tech</a><br>Tenerife, Spain</p>
 </div>`;
-    const textBody = `Hi,\n\nHere's your copy of The Decision Friction Model — the 7-point framework and 7 failure patterns behind 59 real SaaS email teardowns.\n\nRead the guide here: ${guideUrl}\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain`;
+    const textBody = `Hi,\n\nHere's your copy of The Decision Friction Model — the 7-point framework and 7 failure patterns behind 67 real SaaS email teardowns.\n\nRead the guide here: ${guideUrl}\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain`;
 
     await resend.emails.send({
       from:    SENDER,
@@ -27744,7 +27744,7 @@ function renderFrictionIndexHtml(companies) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Strategic Flow","url":"https://strategicflow.tech","founder":{"@type":"Person","name":"Alex Iliescu","url":"https://strategicflow.tech","jobTitle":"Founder, Strategic Flow","sameAs":["https://www.linkedin.com/in/strategic-flow-tech"]},"description":"Strategic Flow builds the Decision Friction Model — a 7-point behavioral framework for SaaS email conversion, based on 59 real email teardowns.","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressCountry":"ES"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Strategic Flow","url":"https://strategicflow.tech","founder":{"@type":"Person","name":"Alex Iliescu","url":"https://strategicflow.tech","jobTitle":"Founder, Strategic Flow","sameAs":["https://www.linkedin.com/in/strategic-flow-tech"]},"description":"Strategic Flow builds the Decision Friction Model — a 7-point behavioral framework for SaaS email conversion, based on 67 real email teardowns.","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressCountry":"ES"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strategicflow.tech"},{"@type":"ListItem","position":2,"name":"The Decision Friction Index","item":"https://strategic-flow-audit.replit.app/friction-index"}]}</script>
 <meta name="author" content="Alex Iliescu, Strategic Flow">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -28418,7 +28418,7 @@ function renderAiVisIndexHtml(companies) {
       acceptedAnswer: { '@type': 'Answer', text: 'Yes \u2014 use the free check form at the top of this page to see how AI assistants currently describe your company.' }}
   ]
 }).replace(/</g, '\\u003c')}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Strategic Flow","url":"https://strategicflow.tech","founder":{"@type":"Person","name":"Alex Iliescu","url":"https://strategicflow.tech","jobTitle":"Founder, Strategic Flow","sameAs":["https://www.linkedin.com/in/strategic-flow-tech"]},"description":"Strategic Flow builds the Decision Friction Model — a 7-point behavioral framework for SaaS email conversion, based on 59 real email teardowns.","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressCountry":"ES"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Strategic Flow","url":"https://strategicflow.tech","founder":{"@type":"Person","name":"Alex Iliescu","url":"https://strategicflow.tech","jobTitle":"Founder, Strategic Flow","sameAs":["https://www.linkedin.com/in/strategic-flow-tech"]},"description":"Strategic Flow builds the Decision Friction Model — a 7-point behavioral framework for SaaS email conversion, based on 67 real email teardowns.","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressCountry":"ES"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strategicflow.tech"},{"@type":"ListItem","position":2,"name":"The AI Visibility Index","item":"https://strategic-flow-audit.replit.app/ai-visibility-index"}]}</script>
 <meta name="author" content="Alex Iliescu, Strategic Flow">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">

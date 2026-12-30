@@ -46,7 +46,7 @@
         "Filing Label Subject",
         "Feature-First Bias",
         "Guest Language CTA",
-        "Zero Social Proof"
+        "Zero/Buried Social Proof"
       ]
     },
     {
@@ -75,7 +75,7 @@
       "patterns": [
         "Achievement Framing",
         "Guest Language CTA",
-        "Zero Social Proof"
+        "Zero/Buried Social Proof"
       ]
     },
     {
@@ -102,7 +102,7 @@
       "url": "https://strategicflow.tech/revolut_email_analysis.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA",
         "Consequence-After-Caveat"
       ]
@@ -117,7 +117,7 @@
       "url": "https://strategicflow.tech/qonto_showcase.html",
       "patterns": [
         "Feature-First Bias",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -131,7 +131,7 @@
       "url": "https://strategicflow.tech/cato_networks_showcase.html",
       "patterns": [
         "Consequence-After-Caveat",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA",
         "Filing Label Subject"
       ]
@@ -177,7 +177,7 @@
         "Missing Visual Hierarchy",
         "Feature-First Bias",
         "Guest Language CTA",
-        "Zero Social Proof"
+        "Zero/Buried Social Proof"
       ]
     },
     {
@@ -233,7 +233,7 @@
       "patterns": [
         "Filing Label Subject",
         "Feature-First Bias",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -261,7 +261,7 @@
       "url": "https://strategicflow.tech/medallia-cx-stats-showcase.html",
       "patterns": [
         "Audience Mismatch",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -275,7 +275,7 @@
       "url": "https://strategicflow.tech/gamma-newsletter-showcase.html",
       "patterns": [
         "Feature-First Bias",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -303,7 +303,7 @@
       "url": "https://strategicflow.tech/tech_talent_decoded_showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -359,8 +359,8 @@
       "url": "https://strategicflow.tech/reversinglabs-vibeware-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -375,7 +375,7 @@
       "patterns": [
         "Filing Label Subject",
         "Feature-First Bias",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -404,7 +404,7 @@
       "url": "https://strategicflow.tech/sequel-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -418,7 +418,7 @@
       "url": "https://strategicflow.tech/alt21-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -432,7 +432,7 @@
       "url": "https://strategicflow.tech/nilus-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Achievement Framing",
         "Guest Language CTA"
       ]
@@ -461,7 +461,7 @@
       "url": "https://strategicflow.tech/confluence-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Missing Visual Hierarchy",
         "Guest Language CTA"
       ]
@@ -490,7 +490,7 @@
       "url": "https://strategicflow.tech/cloudcampaign-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -504,7 +504,7 @@
       "url": "https://strategicflow.tech/tripledart-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -545,7 +545,7 @@
       "score_rebuilt": 9,
       "url": "https://strategicflow.tech/tilled-showcase.html",
       "patterns": [
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Filing Label Subject",
         "Guest Language CTA"
       ]
@@ -560,7 +560,7 @@
       "url": "https://strategicflow.tech/ahrefs-changelog-showcase.html",
       "patterns": [
         "Missing Visual Hierarchy",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -574,7 +574,7 @@
       "url": "https://strategicflow.tech/spreedly-latam-showcase.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -588,7 +588,7 @@
       "url": "https://strategicflow.tech/easyllama-ai-governance-showcase.html",
       "patterns": [
         "Title Reframing Gap",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -602,7 +602,7 @@
       "url": "https://strategicflow.tech/tuum-prisma-showcase.html",
       "patterns": [
         "Achievement Framing",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -630,7 +630,7 @@
       "url": "https://strategicflow.tech/tresorit-g2-showcase.html",
       "patterns": [
         "Achievement Framing",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -643,7 +643,7 @@
       "score_rebuilt": 9,
       "url": "https://strategicflow.tech/seomonitor-content-writer-showcase.html",
       "patterns": [
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Filing Label Subject",
         "Guest Language CTA"
       ]
@@ -658,7 +658,7 @@
       "url": "https://strategicflow.tech/wrike-teardown.html",
       "patterns": [
         "Title Reframing Gap",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Missing Visual Hierarchy",
         "Guest Language CTA"
       ]
@@ -687,7 +687,7 @@
       "url": "https://strategicflow.tech/cato-networks-teardown.html",
       "patterns": [
         "Filing Label Subject",
-        "Buried Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA"
       ]
     },
@@ -714,8 +714,8 @@
       "score_rebuilt": 9,
       "url": "https://strategicflow.tech/zoho-workplace-teardown.html",
       "patterns": [
-        "Buried Proof",
-        "Zero Social Proof",
+        "Zero/Buried Social Proof",
+        "Zero/Buried Social Proof",
         "Guest Language CTA",
         "Filing Label Subject"
       ]
