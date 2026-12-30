@@ -30,6 +30,26 @@
     }
   ];
 
+  var isEs = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('es') === 0;
+  var T = isEs ? {
+    eyebrow: 'Opiniones de clientes',
+    title: 'Lo que dicen los equipos después de la auditoría',
+    permission: 'Compartido con permiso. Los nombres de las empresas se mantienen privados a petición suya.',
+    cta: 'Ejecutar la auditoría gratuita →',
+    prev: 'Opinión anterior', next: 'Opinión siguiente', choose: 'Elegir una opinión',
+    show: 'Ver opinión ', of: ' de ', label: 'Opiniones de clientes'
+  } : {
+    eyebrow: 'Customer feedback', title: 'What teams say after the audit',
+    permission: 'Shared with permission. Company names kept private at their request.',
+    cta: 'Run the free audit →',
+    prev: 'Previous review', next: 'Next review', choose: 'Choose a review',
+    show: 'Show review ', of: ' of ', label: 'Customer feedback'
+  };
+  if (isEs) {
+    var esText = [["Tengo que admitir que, cuando probé tu auditoría gratuita, no esperaba mucho. Pero le di una oportunidad a tu Decision Friction Model y, dos meses después, me alegro de haberlo hecho. Acabamos cambiando prácticamente todo en nuestros emails. Incluso la forma en que los hablamos y planificamos como equipo es distinta ahora. ¿Y lo mejor? Los clientes responden mejor. Es curioso cómo te acostumbras tanto a hacer las cosas de una manera que dejas de cuestionarlas. Gracias por abrirme los ojos.", "Responsable de Crecimiento"], ["La primera página de la auditoría me molestó un poco. Sobre todo porque tenía razón... Habíamos pasado semanas puliendo un email que nadie podía entender en diez segundos. Movimos lo importante arriba, recortamos la mitad del texto y enviamos una versión mucho más simple. Por fin la gente sabía qué queríamos que hiciera.", "Responsable de Comunicación"], ["Nuestro equipo no paraba de discutir sobre los asuntos. La auditoría nos mostró que el problema más grande era todo lo que viene después de la apertura. Fue un poco vergonzoso, la verdad. Pero útil. Dejamos de intentar sonar ingeniosos y empezamos a responder las preguntas que los clientes realmente hacían. Volvería a pagar por esa claridad.", "Responsable de Experiencia de Cliente"], ["Envié uno de nuestros emails de lanzamiento pensando que recibiríamos algunas sugerencias de redacción. En cambio, recibimos una forma completamente distinta de organizar el mensaje. Hicieron falta un par de rondas para convencer a todos, pero el resultado final se leía mucho más fácil. Sin trucos de magia. Por fin alguien señaló lo que nos faltaba.", "Responsable de Marketing de Producto"], ["Versión corta: la auditoría nos evitó enviar otra actualización dolorosamente larga. El equipo lo había metido todo porque nadie quería que su parte quedara fuera. La revisión dejó claro cuánto trabajo le estábamos cargando al lector. La reescribimos en una tarde. Ojalá hubiéramos preguntado antes.", "Director de Operaciones"]];
+    reviews.forEach(function (r, i) { if (esText[i]) { r.quote = esText[i][0]; r.role = esText[i][1]; } });
+  }
+
   var prefix = 'sf-reviews';
   var css = `
     .sf-reviews{--sfr-accent:#2dd4bf;--sfr-ink:#f6f8fa;--sfr-muted:#a7b2c0;--sfr-card:#15212b;--sfr-border:rgba(180,195,210,.22);--sfr-radius:16px;--sfr-font:system-ui,sans-serif;--sfr-heading:var(--sfr-font);box-sizing:border-box;position:relative;grid-column:1 / -1;width:calc(100% - 40px);max-width:min(1100px,calc(100vw - 40px));margin:clamp(28px,4vw,56px) auto;padding:clamp(20px,3.5vw,42px);color:var(--sfr-ink);font-family:var(--sfr-font);background:var(--sfr-card);border:1px solid var(--sfr-border);border-top:3px solid var(--sfr-accent);border-radius:var(--sfr-radius);box-shadow:0 16px 54px rgba(0,0,0,.18);overflow:hidden;isolation:isolate;scroll-margin-block:24px 160px}
@@ -193,11 +213,11 @@
 
     var host = document.createElement('section');
     host.className = 'sf-reviews';
-    host.setAttribute('aria-label', 'Customer feedback');
+    host.setAttribute('aria-label', T.label);
     host.setAttribute('aria-roledescription', 'carousel');
     host.setAttribute('tabindex', '0');
     host.style.visibility = 'hidden';
-    host.innerHTML = '<p class="sf-reviews__eyebrow">Customer feedback</p><h2 class="sf-reviews__title">What teams say after the audit</h2><div class="sf-reviews__viewport"><div class="sf-reviews__track"></div></div><div class="sf-reviews__controls"><div class="sf-reviews__arrows"><button class="sf-reviews__button sf-reviews__prev" type="button" aria-label="Previous review">‹</button><button class="sf-reviews__button sf-reviews__next" type="button" aria-label="Next review">›</button></div><div class="sf-reviews__dots" aria-label="Choose a review"></div></div><div class="sf-reviews__bottom"><p class="sf-reviews__permission">Shared with permission. Company names kept private at their request.</p><a class="sf-reviews__cta" href="https://strategic-flow-audit.replit.app/">Run the free audit →</a></div>';
+    host.innerHTML = '<p class="sf-reviews__eyebrow">' + T.eyebrow + '</p><h2 class="sf-reviews__title">' + T.title + '</h2><div class="sf-reviews__viewport"><div class="sf-reviews__track"></div></div><div class="sf-reviews__controls"><div class="sf-reviews__arrows"><button class="sf-reviews__button sf-reviews__prev" type="button" aria-label="' + T.prev + '">‹</button><button class="sf-reviews__button sf-reviews__next" type="button" aria-label="' + T.next + '">›</button></div><div class="sf-reviews__dots" aria-label="' + T.choose + '"></div></div><div class="sf-reviews__bottom"><p class="sf-reviews__permission">' + T.permission + '</p><a class="sf-reviews__cta" href="https://strategic-flow-audit.replit.app/">' + T.cta + '</a></div>';
 
     var hero = findHero();
     if (hero && hero.parentNode) hero.parentNode.insertBefore(host, hero.nextSibling);
@@ -216,7 +236,7 @@
       slide.className = 'sf-reviews__slide';
       slide.setAttribute('role', 'group');
       slide.setAttribute('aria-roledescription', 'slide');
-      slide.setAttribute('aria-label', (index + 1) + ' of ' + reviews.length);
+      slide.setAttribute('aria-label', (index + 1) + T.of + reviews.length);
       var quote = document.createElement('p');
       quote.className = 'sf-reviews__quote';
       quote.textContent = '“' + review.quote + '”';
@@ -233,7 +253,7 @@
       var dot = document.createElement('button');
       dot.className = 'sf-reviews__dot';
       dot.type = 'button';
-      dot.setAttribute('aria-label', 'Show review ' + (index + 1));
+      dot.setAttribute('aria-label', T.show + (index + 1));
       dot.addEventListener('click', function () { show(index, true); });
       dots.appendChild(dot);
     });
@@ -262,7 +282,7 @@
         if (i === current) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
-      if (announce) host.setAttribute('aria-label', 'Customer feedback, review ' + (current + 1) + ' of ' + slides.length);
+      if (announce) host.setAttribute('aria-label', T.label + ', ' + (current + 1) + T.of + slides.length);
     }
     show(0, false);
     var stopAutoplay = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
