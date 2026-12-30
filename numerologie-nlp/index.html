@@ -3725,7 +3725,7 @@ function hdScript(src){return new Promise(function(ok,no){var s=document.createE
 function hdView(main){
  var w={ro:['Se încarcă…','Nu s-a putut încărca. Verifică internetul și reîncearcă.'],en:['Loading…','Could not load. Check your connection and try again.'],es:['Cargando…','No se pudo cargar. Revisa la conexión e inténtalo de nuevo.'],pt:['A carregar…','Não foi possível carregar. Verifique a ligação e tente de novo.']}[lang];
  main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[0]+'</p>';
- if(!hdLoad)hdLoad=hdScript('hd/astronomy.min.js?v=1').then(function(){return Promise.all([hdScript('hd/cities.js?v=1'),hdScript('hd/hd.js?v=2')]);});
+ if(!hdLoad)hdLoad=hdScript('hd/astronomy.min.js?v=1').then(function(){return Promise.all([hdScript('hd/cities.js?v=1'),hdScript('hd/hd.js?v=3')]);});
  hdLoad.then(function(){if(cur.view==='hd')window.SFHD.mount(main,lang);},function(){hdLoad=null;if(cur.view==='hd')main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[1]+'</p>';});
 }
 function scrollToCh(ch,initial){
