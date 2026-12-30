@@ -3644,7 +3644,7 @@ function compatView(box){
 
 /* ===== layout, views, router ===== */
 var VIEWS=['hd','hdc','home','start','num','nlp','cross','me','packs','busola','compat','about','gloss','terms'];
-var TABS=['home','compat','hd','hdc','num','nlp','cross','me','packs'];
+var TABS=['home','compat','hd','num','nlp','cross','me','packs'];
 var AREA_COLOR={compat:'num',num:'num',nlp:'nlp',cross:'cross',start:'cross',me:'cross',terms:'cross'};
 var spy=null;
 
@@ -3713,7 +3713,7 @@ function show(forceRender){
  else if(r.view==='packs'){main.innerHTML=packsViewHTML();bindPacksView(main,function(){show(true);});hydrate(main);}
  else if(r.view==='busola'){main.innerHTML=busolaHTML();bindBusola(main);}
  else if(r.view==='hd'){hdView(main);}
- else if(r.view==='hdc'){hdcView(main);}
+ else if(r.view==='hdc'){hdView(main,true);}
  else if(r.view==='compat'){main.innerHTML='<section style="max-width:760px;margin:0 auto;padding:18px 16px 40px"><h1>'+{ro:'Compatibilitate numerologică',en:'Numerology compatibility',es:'Compatibilidad numerológica',pt:'Compatibilidade numerológica'}[lang]+'</h1><div></div></section>';var box=$('section div',main);compatView(box);}
   else if(r.view==='gloss'){main.innerHTML=glossHTML();bindGloss(main,r.ch);}
  else{main.innerHTML=areaHTML(r.view);hydrate(main);initSpy();if(['num','nlp','cross','start'].indexOf(r.view)>=0)linkGlossary(main);}
@@ -3723,22 +3723,17 @@ function show(forceRender){
 }
 var hdLoad=null;
 function hdScript(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){s.remove();no();};document.body.appendChild(s);});}
-function hdView(main){
+function hdView(main,toPair){
  var w={ro:['Se încarcă…','Nu s-a putut încărca. Verifică internetul și reîncearcă.'],en:['Loading…','Could not load. Check your connection and try again.'],es:['Cargando…','No se pudo cargar. Revisa la conexión e inténtalo de nuevo.'],pt:['A carregar…','Não foi possível carregar. Verifique a ligação e tente de novo.']}[lang];
  main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[0]+'</p>';
- if(!hdLoad)hdLoad=hdScript('hd/astronomy.min.js?v=1').then(function(){return Promise.all([hdScript('hd/cities.js?v=1'),hdScript('hd/hd.js?v=5')]);});
- hdLoad.then(function(){if(cur.view==='hd')window.SFHD.mount(main,lang);},function(){hdLoad=null;if(cur.view==='hd')main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[1]+'</p>';});
+ if(!hdLoad)hdLoad=hdScript('hd/astronomy.min.js?v=1').then(function(){return Promise.all([hdScript('hd/cities.js?v=1'),hdScript('hd/hd.js?v=6')]);});
+ var ok=function(){return cur.view==='hd'||cur.view==='hdc'};
+ hdLoad.then(function(){if(!ok())return;window.SFHD.mount(main,lang,{pay:HDC_CFG.pay,api:HDC_CFG.api,enc:HDC_CFG.enc,sid:hdcSid()});
+  if(toPair){setTimeout(function(){var t=document.getElementById('hdpair');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}},function(){hdLoad=null;if(ok())main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[1]+'</p>';});
 }
-
 /* Human Design couple compatibility: free preview, 9,99 € unlock (encrypted report module) */
 var HDC_CFG={pay:'https://buy.stripe.com/7sY28r2bCc3D9lr6ld7wA0V',api:'https://audit.strategicflow.tech/api/numerologie/hdcompat/unlock',enc:'packs/hdcouple.enc'};
 function hdcSid(){var q=(location.search.match(/[?&]hc=(cs_[A-Za-z0-9_]+)/)||[])[1];if(q){sset('hdc_sid',q);try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}return q}return sget('hdc_sid',null)}
-function hdcView(main){
- var w={ro:['Se încarcă…','Nu s-a putut încărca. Verifică internetul și reîncearcă.'],en:['Loading…','Could not load. Check your connection and try again.'],es:['Cargando…','No se pudo cargar. Revisa la conexión e inténtalo de nuevo.'],pt:['A carregar…','Não foi possível carregar. Verifique a ligação e tente de novo.']}[lang];
- main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[0]+'</p>';
- if(!hdLoad)hdLoad=hdScript('hd/astronomy.min.js?v=1').then(function(){return Promise.all([hdScript('hd/cities.js?v=1'),hdScript('hd/hd.js?v=5')]);});
- hdLoad.then(function(){if(cur.view==='hdc')window.SFHD.mountPair(main,lang,{pay:HDC_CFG.pay,api:HDC_CFG.api,enc:HDC_CFG.enc,sid:hdcSid()});},function(){hdLoad=null;if(cur.view==='hdc')main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[1]+'</p>';});
-}
 function scrollToCh(ch,initial){
  var t=ch?document.getElementById('ch-'+ch):null;
  if(t){t.scrollIntoView({behavior:initial?'auto':'smooth',block:'start'});var hd=t.querySelector('h2');}
