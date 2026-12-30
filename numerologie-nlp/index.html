@@ -316,6 +316,9 @@ a{color:var(--accent-ink)}
  .tabs a[aria-current]{background:rgba(230,203,142,.12);border:0;color:var(--gold)}
  main{padding-bottom:110px}.brand .bt small{display:none}
 }
+@media (min-width:821px) and (max-width:1500px){.hd{gap:10px;padding-inline:14px}.hd .brand .bt small{display:none}.tabs a{padding:8px 7px;font-size:.84rem}}
+@media (min-width:821px) and (max-width:1100px){.hd{flex-wrap:wrap}.tabs{order:3;width:100%;justify-content:center}.ctl{margin-left:auto}}
+@media (max-width:359px){.tabs{left:4px!important;right:4px!important;padding:3px!important}.tabs a{min-width:0;font-size:.52rem!important;letter-spacing:-.03em!important;overflow-wrap:anywhere}}
 @media (max-width:480px){.hd{gap:6px;padding-inline:10px}.brand{gap:6px}.brand .bt b{font-size:1.05rem;white-space:nowrap}.mark{width:32px;height:32px}.langs button,.thbtn{min-width:33px;min-height:34px;font-size:11px}.ctl{gap:5px}}
 /* buttons and fields */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--fg);font-weight:550;box-shadow:none;transition:border-color .18s,background .18s}
@@ -1065,7 +1068,7 @@ var UI={
 app_title:L('Strategic Flow Numerologie și NLP','Strategic Flow Numerology & NLP','Strategic Flow Numerología y PNL'),
 skip:L('Sari la conținut','Skip to content','Saltar al contenido'),
 nav_main:L('Navigare principală','Main navigation','Navegación principal'),
-tab_home:L('Acasă','Home','Inicio'),tab_busola:{ro:'Busola 2027',en:'2027 Compass',es:'Brújula 2027',pt:'Bússola 2027'},tab_compat:{ro:'Compatibilitate',en:'Compatibility',es:'Compatibilidad',pt:'Compatibilidade'},tab_num:L('Numerologie','Numerology','Numerología'),tab_nlp:L('NLP','NLP','PNL'),tab_cross:L('Profil încrucișat','Cross profile','Perfil cruzado'),tab_packs:L('Pachete','Packages','Paquetes'),
+tab_home:L('Acasă','Home','Inicio'),tab_busola:{ro:'Busola 2027',en:'2027 Compass',es:'Brújula 2027',pt:'Bússola 2027'},tab_hd:{ro:'Human Design',en:'Human Design',es:'Human Design',pt:'Human Design'},tab_compat:{ro:'Compatibilitate',en:'Compatibility',es:'Compatibilidad',pt:'Compatibilidade'},tab_num:L('Numerologie','Numerology','Numerología'),tab_nlp:L('NLP','NLP','PNL'),tab_cross:L('Profil încrucișat','Cross profile','Perfil cruzado'),tab_packs:L('Pachete','Packages','Paquetes'),
 theme:L('Schimbă tema','Switch theme','Cambiar tema'),
 by:L('Creat de Strategic Flow Tech','Created by Strategic Flow Tech','Creado por Strategic Flow Tech'),
 ft_disc:L('Instrument educațional pentru reflecție personală. Nu este sfat medical, psihologic, juridic sau financiar.','Educational tool for personal reflection. Not medical, psychological, legal or financial advice.','Herramienta educativa para la reflexión personal. No es asesoramiento médico, psicológico, jurídico ni financiero.'),
@@ -3640,8 +3643,8 @@ function compatView(box){
 }
 
 /* ===== layout, views, router ===== */
-var VIEWS=['home','start','num','nlp','cross','me','packs','busola','compat','about','gloss','terms'];
-var TABS=['home','compat','num','nlp','cross','me','packs'];
+var VIEWS=['hd','home','start','num','nlp','cross','me','packs','busola','compat','about','gloss','terms'];
+var TABS=['home','compat','hd','num','nlp','cross','me','packs'];
 var AREA_COLOR={compat:'num',num:'num',nlp:'nlp',cross:'cross',start:'cross',me:'cross',terms:'cross'};
 var spy=null;
 
@@ -3709,12 +3712,21 @@ function show(forceRender){
  else if(r.view==='about')main.innerHTML=aboutHTML();
  else if(r.view==='packs'){main.innerHTML=packsViewHTML();bindPacksView(main,function(){show(true);});hydrate(main);}
  else if(r.view==='busola'){main.innerHTML=busolaHTML();bindBusola(main);}
+ else if(r.view==='hd'){hdView(main);}
  else if(r.view==='compat'){main.innerHTML='<section style="max-width:760px;margin:0 auto;padding:18px 16px 40px"><h1>'+{ro:'Compatibilitate numerologică',en:'Numerology compatibility',es:'Compatibilidad numerológica',pt:'Compatibilidade numerológica'}[lang]+'</h1><div></div></section>';var box=$('section div',main);compatView(box);}
   else if(r.view==='gloss'){main.innerHTML=glossHTML();bindGloss(main,r.ch);}
  else{main.innerHTML=areaHTML(r.view);hydrate(main);initSpy();if(['num','nlp','cross','start'].indexOf(r.view)>=0)linkGlossary(main);}
  if(r.view==='about'){var cb=$('#clr',main);if(cb)cb.addEventListener('click',function(){if(confirm(ui('ab_clear_q'))){try{Object.keys(localStorage).filter(function(k){return k.indexOf('sfnn_')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}mem={};S.packs={};S.profile={name:'',dob:'',text:''};Object.keys(CL).forEach(function(k){delete CL[k];});CL.created=0;CL.name=CL.dob=CL.email='';CL.mail=false;CL.checkins=[];CL.numlog=[];show(true);}});}
  scrollToCh(r.ch,true);
  if(S.restoreY!=null){var ry=S.restoreY;S.restoreY=null;setTimeout(function(){window.scrollTo(0,ry);},0);}
+}
+var hdLoad=null;
+function hdScript(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){s.remove();no();};document.body.appendChild(s);});}
+function hdView(main){
+ var w={ro:['Se încarcă…','Nu s-a putut încărca. Verifică internetul și reîncearcă.'],en:['Loading…','Could not load. Check your connection and try again.'],es:['Cargando…','No se pudo cargar. Revisa la conexión e inténtalo de nuevo.'],pt:['A carregar…','Não foi possível carregar. Verifique a ligação e tente de novo.']}[lang];
+ main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[0]+'</p>';
+ if(!hdLoad)hdLoad=hdScript('hd/astronomy.min.js?v=1').then(function(){return Promise.all([hdScript('hd/cities.js?v=1'),hdScript('hd/hd.js?v=1')]);});
+ hdLoad.then(function(){if(cur.view==='hd')window.SFHD.mount(main,lang);},function(){hdLoad=null;if(cur.view==='hd')main.innerHTML='<p style="text-align:center;padding:40px 16px">'+w[1]+'</p>';});
 }
 function scrollToCh(ch,initial){
  var t=ch?document.getElementById('ch-'+ch):null;
