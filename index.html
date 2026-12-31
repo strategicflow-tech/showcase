@@ -222,7 +222,7 @@
     {"@type":"Question","name":"How is Strategic Flow different from Scalero or Inbox Collective?","acceptedAnswer":{"@type":"Answer","text":"Scalero and Inbox Collective audit email programs: lifecycle strategy, retention flows, customer journeys, CRM implementation. Strategic Flow audits individual message architecture: why this specific email fails to convert after it is opened. Different problem, different diagnostic. If your open rates are fine but click rates are low, that is a message architecture problem, not a lifecycle strategy problem. Read the full comparison with Scalero → · Read the full comparison with Inbox Collective →"}},
     {"@type":"Question","name":"How is this different from hiring a copywriter?","acceptedAnswer":{"@type":"Answer","text":"Copywriters improve tone. Strategic Flow diagnoses architecture: the order of information, what comes first, what gets buried. Most email conversion problems are structural, not tonal. Rewriting words around a broken structure does not fix the structure. The diagnosis comes before the rewrite."}},
     {"@type":"Question","name":"What is the difference between deliverability and email architecture?","acceptedAnswer":{"@type":"Answer","text":"Deliverability determines whether the email reaches the inbox: SPF, DKIM, DMARC, sender reputation. Architecture determines whether the email converts after it is opened. If your open rate is above 20% but CTR is below 2%, the email is reaching the inbox. The architecture is the problem. A deliverability tool cannot diagnose this."}},
-    {"@type":"Question","name":"What is a good click-through rate for SaaS emails?","acceptedAnswer":{"@type":"Answer","text":"The average SaaS product update email achieves 1.5 to 2.5% CTR. Emails rebuilt with consequence-first architecture (outcome-led subject lines, ownership-language CTAs, proof above the fold) consistently score 3 to 6% CTR on the same lists. The average email audited by Strategic Flow scores 3.4 out of 10. Rebuilt emails average 9. The CTR gap is structural, not a list quality problem."}},
+    {"@type":"Question","name":"What is a good click-through rate for SaaS emails?","acceptedAnswer":{"@type":"Answer","text":"The average SaaS product update email achieves 1.5 to 2.5% CTR. Emails rebuilt with consequence-first architecture (outcome-led subject lines, ownership-language CTAs, proof above the fold) consistently score 3 to 6% CTR on the same lists. The average email audited by Strategic Flow scores 3.4 out of 10. Rebuilt emails average 9. The CTR gap is structural, not a list quality problem. These figures are estimates, not measured Strategic Flow results."}},
     {"@type":"Question","name":"Why do SaaS onboarding emails fail to activate users?","acceptedAnswer":{"@type":"Answer","text":"SaaS onboarding emails fail to activate users for the same structural reasons as any SaaS email: Feature-First leads that describe the product instead of the user's first outcome, Guest Language CTAs that invite exploration instead of a specific action, and Missing Visual Hierarchy that presents 6 steps at equal visual weight so none of them register as the one to take now. The fix is architectural: one outcome, one action, one proof signal, in the first scroll."}},
     {"@type":"Question","name":"Who is Strategic Flow for?","acceptedAnswer":{"@type":"Answer","text":"B2B SaaS marketing managers, CMOs, and founders at companies with 500 to 5,000 users where open rates are acceptable but click rates are not. Also newsletter creators with 1,000+ subscribers in tech, productivity, and fintech. Not a fit for: e-commerce, DTC, non-SaaS, teams under 10 employees with no marketing function."}},
     {"@type":"Question","name":"Can I cancel at any time?","acceptedAnswer":{"@type":"Answer","text":"The $149 Decision Friction Review and $499 Full Architecture Rebuild are one-time purchases, not subscriptions — there’s nothing to cancel. If you’re on a monthly plan (Lite, Growth, or High-Impact), cancel before the next billing cycle with no lock-in and no cancellation fee. Either way, every rebuilt HTML, audit report, and subject line variant you already received stays with you."}}
@@ -814,50 +814,58 @@ a.gt-pill:hover{border-color:rgba(0,229,255,0.5);color:#fff;}
 <!-- FAILURE PATTERNS -->
 <section class="section" style="border-bottom:1px solid var(--border);">
   <h2 class="sec-label">What are the most common reasons SaaS emails don't convert?</h2>
-  <div class="sec-title">Not random failures.<br><em>The same 6 bugs. Every time.</em></div>
-  <p class="sec-sub">These appear in 69 to 96% of all SaaS emails audited. Architecture problems, not copy problems.</p>
+  <div class="sec-title">Not random failures.<br><em>The same 7 bugs. Every time.</em></div>
+  <p class="sec-sub">These appear in 61 to 96% of all SaaS emails audited. Architecture problems, not copy problems.</p>
   <div class="pat-grid">
     <div class="pat-card">
-      <div class="pat-n">01 · Highest impact</div>
-      <div class="pat-name">Feature-First Bias</div>
-      <div class="pat-freq">83% of emails</div>
-      <div class="pat-ex">"We've launched Advanced Reporting Dashboard."</div>
-      <div class="pat-fix">Fix: lead with the reader's outcome. "Your reporting just cut 3 hours from the weekly review." Name the feature second.</div>
-    </div>
-    <div class="pat-card">
-      <div class="pat-n">02 · Highest fail rate</div>
-      <div class="pat-name">Guest Language CTA</div>
-      <div class="pat-freq">96% of emails</div>
-      <div class="pat-ex">"Learn more." "See features." "Explore now."</div>
-      <div class="pat-fix">Fix: ownership language. "Fix my reporting." "Cut my review time." The reader performs the action.</div>
-    </div>
-    <div class="pat-card">
-      <div class="pat-n">03</div>
+      <div class="pat-n">01</div>
       <div class="pat-name">Filing Label Subject</div>
       <div class="pat-freq">83% of emails</div>
       <div class="pat-ex">"Q1 Product Update." "New: Reporting Dashboard."</div>
       <div class="pat-fix">Fix: reader consequence, not topic category. "Your reports just got 3 hours faster."</div>
     </div>
     <div class="pat-card">
-      <div class="pat-n">04</div>
+      <div class="pat-n">02</div>
+      <div class="pat-name">Feature-First Bias</div>
+      <div class="pat-freq">83% of emails</div>
+      <div class="pat-ex">"We've launched Advanced Reporting Dashboard."</div>
+      <div class="pat-fix">Fix: lead with the reader's outcome. "Your reporting just cut 3 hours from the weekly review." Name the feature second.</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">03</div>
       <div class="pat-name">Zero/Buried Social Proof</div>
       <div class="pat-freq">69% of emails</div>
       <div class="pat-ex">Strongest stat in paragraph 4. Most readers left at paragraph 2.</div>
       <div class="pat-fix">Fix: move one specific proof signal (a number, a name, a result) into the first scroll.</div>
     </div>
     <div class="pat-card">
+      <div class="pat-n">04</div>
+      <div class="pat-name">Missing Visual Hierarchy</div>
+      <div class="pat-freq">71% of emails</div>
+      <div class="pat-ex">8 features at equal size, equal spacing, equal weight.</div>
+      <div class="pat-fix">Fix: one claim gets dominant visual weight. Everything else is secondary. Priority visible at a glance.</div>
+    </div>
+    <div class="pat-card">
       <div class="pat-n">05</div>
       <div class="pat-name">Generic Urgency Theatre</div>
       <div class="pat-freq">61% of emails</div>
+      <div class="pat-ex">Generic Urgency Theatre is fake or unearned urgency, a deadline or scarcity claim with no real consequence behind it.</div>
       <div class="pat-ex">"Act now." "Limited spots." "Offer ends soon."</div>
       <div class="pat-fix">Fix: remove urgency that is not real, or name the specific mechanism and consequence that makes the deadline matter.</div>
     </div>
     <div class="pat-card">
       <div class="pat-n">06</div>
-      <div class="pat-name">Missing Visual Hierarchy</div>
-      <div class="pat-freq">71% of emails</div>
-      <div class="pat-ex">8 features at equal size, equal spacing, equal weight.</div>
-      <div class="pat-fix">Fix: one claim gets dominant visual weight. Everything else is secondary. Priority visible at a glance.</div>
+      <div class="pat-name">Consequence-After-Caveat</div>
+      <div class="pat-freq">74% of emails</div>
+      <div class="pat-ex">An email structure that buries the outcome behind qualifications, context, or disclaimers. The reader encounters the caveat before the consequence, reducing the incentive to continue reading.</div>
+      <div class="pat-fix">Fix: state the consequence in line 1. Move context and qualifications to after the consequence is established.</div>
+    </div>
+    <div class="pat-card">
+      <div class="pat-n">07</div>
+      <div class="pat-name">Guest Language CTA</div>
+      <div class="pat-freq">96% of emails</div>
+      <div class="pat-ex">"Learn more." "See features." "Explore now."</div>
+      <div class="pat-fix">Fix: ownership language. "Fix my reporting." "Cut my review time." The reader performs the action.</div>
     </div>
   </div>
 <div style="overflow-x:auto;margin:32px 0;">
@@ -872,22 +880,16 @@ a.gt-pill:hover{border-color:rgba(0,229,255,0.5);color:#fff;}
     </thead>
     <tbody>
       <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 14px;color:var(--text2);">Feature-First Bias</td>
-        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">83%</td>
-        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−2 pts</td>
-        <td style="padding:10px 14px;color:var(--text2);">Lead with reader outcome, name feature second</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border);">
-        <td style="padding:10px 14px;color:var(--text2);">Guest Language CTA</td>
-        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">96%</td>
-        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1.5 pts</td>
-        <td style="padding:10px 14px;color:var(--text2);">Ownership verb: "Fix my reporting" not "Learn more"</td>
-      </tr>
-      <tr style="border-bottom:1px solid var(--border);">
         <td style="padding:10px 14px;color:var(--text2);">Filing Label Subject</td>
         <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">83%</td>
         <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1.5 pts</td>
         <td style="padding:10px 14px;color:var(--text2);">Reader consequence, not topic category</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Feature-First Bias</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">83%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−2 pts</td>
+        <td style="padding:10px 14px;color:var(--text2);">Lead with reader outcome, name feature second</td>
       </tr>
       <tr style="border-bottom:1px solid var(--border);">
         <td style="padding:10px 14px;color:var(--text2);">Zero/Buried Social Proof</td>
@@ -896,16 +898,28 @@ a.gt-pill:hover{border-color:rgba(0,229,255,0.5);color:#fff;}
         <td style="padding:10px 14px;color:var(--text2);">Move strongest stat to first scroll</td>
       </tr>
       <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:10px 14px;color:var(--text2);">Missing Visual Hierarchy</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">71%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1 pt</td>
+        <td style="padding:10px 14px;color:var(--text2);">One dominant claim per screen</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
         <td style="padding:10px 14px;color:var(--text2);">Generic Urgency Theatre</td>
         <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">61%</td>
         <td style="padding:10px 14px;color:var(--text2);text-align:center;">n/a</td>
         <td style="padding:10px 14px;color:var(--text2);">Remove unearned urgency or name the real consequence</td>
       </tr>
       <tr>
-        <td style="padding:10px 14px;color:var(--text2);">Missing Visual Hierarchy</td>
-        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">71%</td>
-        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1 pt</td>
-        <td style="padding:10px 14px;color:var(--text2);">One dominant claim per screen</td>
+        <td style="padding:10px 14px;color:var(--text2);">Consequence-After-Caveat</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">74%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">n/a</td>
+        <td style="padding:10px 14px;color:var(--text2);">State the consequence in line 1. Move context and qualifications to after the consequence is established.</td>
+      </tr>
+      <tr>
+        <td style="padding:10px 14px;color:var(--text2);">Guest Language CTA</td>
+        <td style="padding:10px 14px;color:var(--red);text-align:center;font-weight:700;">96%</td>
+        <td style="padding:10px 14px;color:var(--text2);text-align:center;">−1.5 pts</td>
+        <td style="padding:10px 14px;color:var(--text2);">Ownership verb: "Fix my reporting" not "Learn more"</td>
       </tr>
     </tbody>
   </table>
@@ -1095,7 +1109,7 @@ a.gt-pill:hover{border-color:rgba(0,229,255,0.5);color:#fff;}
 
     <details class="faq-item">
       <summary class="faq-q">What is a good click-through rate for SaaS emails? <span class="faq-icon">+</span></summary>
-      <p class="faq-a">The average SaaS product update email achieves 1.5 to 2.5% CTR. Emails rebuilt with consequence-first architecture (outcome-led subject lines, ownership-language CTAs, proof above the fold) consistently score 3 to 6% CTR on the same lists. The average email audited by Strategic Flow scores 3.4 out of 10. Rebuilt emails average 9. The CTR gap is structural, not a list quality problem.</p>
+      <p class="faq-a">The average SaaS product update email achieves 1.5 to 2.5% CTR. Emails rebuilt with consequence-first architecture (outcome-led subject lines, ownership-language CTAs, proof above the fold) consistently score 3 to 6% CTR on the same lists. The average email audited by Strategic Flow scores 3.4 out of 10. Rebuilt emails average 9. The CTR gap is structural, not a list quality problem. These figures are estimates, not measured Strategic Flow results.</p>
     </details>
 
     <details class="faq-item">

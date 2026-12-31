@@ -57,6 +57,7 @@ Decision Friction Model: a 7-point behavioral diagnostic framework. The 7 fricti
 - 74% fail Consequence-After-Caveat
 - 71% fail Missing Visual Hierarchy
 - 69% fail Zero/Buried Social Proof
+- 61% fail Generic Urgency Theatre
 
 ## Email Architecture service pricing (separate service from AI Visibility)
 
