@@ -346,6 +346,24 @@ def validate_internal_links(
             )
 
 
+def validate_paid_post_links(errors: list[str]) -> None:
+    marker = re.compile(r"""<meta\s+name=["']sf-paid-post["']\s+content=["']true["']""", re.IGNORECASE)
+    for folder in (BLOG_DIR, ROOT / "public" / "blog"):
+        for path in folder.glob("*.html"):
+            source = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.DOTALL)
+            if not marker.search(source):
+                continue
+            for tag in re.findall(r"<a\b[^>]*>", source, re.IGNORECASE):
+                href = re.search(r"""\shref\s*=\s*["']((?:https?:)?//[^"']+)""", tag)
+                if not href:
+                    continue
+                host = urllib.parse.urlparse(href.group(1)).hostname or ""
+                if host == "strategicflow.tech" or host.endswith(".strategicflow.tech"):
+                    continue
+                if not re.search(r"""\srel\s*=\s*["'][^"']*\bsponsored\b""", tag):
+                    errors.append(f"{path.name}: paid post link lacks rel=sponsored: {href.group(1)}")
+
+
 def main() -> int:
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument(
@@ -369,6 +387,7 @@ def main() -> int:
         if 'class="article-tag">Field Note' in path.read_text(encoding="utf-8")
     }
     validate_index_and_sitemap(cards, field_note_files, errors, warnings)
+    validate_paid_post_links(errors)
 
     if not cards:
         errors.append("blog.html: no article cards found")

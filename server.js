@@ -1533,7 +1533,37 @@ function listingSeoMeta(listing, seo) {
   return text.replace(/\s+/g, ' ').trim().slice(0, 160);
 }
 
-function ssrCard(l, clickMap) {
+// Outbound links that someone paid for must carry rel="sponsored noopener".
+// Paid = a live Stripe placement, or a Founder Pack (its promotion does not expire).
+let paidListingIdsCache = new Set();
+async function getPaidListingIds() {
+  try {
+    const r = await pool.query(
+      `SELECT listing_id FROM dir_featured WHERE expires_at > NOW()
+       UNION
+       SELECT listing_id FROM directory_payment_fulfillments
+        WHERE tier='founder_pack' AND status='succeeded'`
+    );
+    paidListingIdsCache = new Set(r.rows.map(row => Number(row.listing_id)));
+  } catch (e) {
+    console.error('[paid-links]', e.message);
+  }
+  return paidListingIdsCache;
+}
+
+// Pages marked <meta name="sf-paid-post" content="true"> (guest or sponsored posts)
+// get rel="sponsored noopener" on every external link when served.
+function markPaidPostLinks(html) {
+  const marker = /<meta\s+name=["']sf-paid-post["']\s+content=["']true["']/i;
+  if (!marker.test(html.replace(/<!--[\s\S]*?-->/g, ''))) return html;
+  return html.replace(/<a\b[^>]*>/gi, tag => {
+    const href = tag.match(/\shref\s*=\s*["']((?:https?:)?\/\/[^"']+)["']/i);
+    if (!href || /^(https?:)?\/\/([a-z0-9-]+\.)*(strategicflow\.tech|strategic-flow-audit\.replit\.app)([\/?#:]|$)/i.test(href[1])) return tag;
+    return tag.replace(/\srel\s*=\s*("[^"]*"|'[^']*')/gi, '').replace(/^<a\b/i, '<a rel="sponsored noopener"');
+  });
+}
+
+function ssrCard(l, clickMap, paidIds = paidListingIdsCache) {
   const clicks = (clickMap && clickMap[l.id]) || 0;
   let domain = '';
   try { domain = new URL(l.url).hostname.replace(/^www\./, ''); } catch {}
@@ -1586,7 +1616,7 @@ function ssrCard(l, clickMap) {
   return `<div class="dir-card${isFeat?' is-featured':''}${l.featured_tier==='premium'?' is-premium':''}" data-id="${l.id}" data-cat="${heDir(cat)}" data-name="${heDir(name.toLowerCase())}" data-desc="${heDir((l.description||'').toLowerCase())}">
 <div class="dir-card-top"><div class="dir-card-left">${avatar}<div style="min-width:0;"><a class="dir-card-name" href="/directory/${toListingSlug(name,l.id)}">${heDir(name)}</a><div class="dir-cat-tag">${heDir(cat)}</div>${featBadge}</div></div></div>
 <p class="dir-desc">${heDir(sanitizeDesc(l.name, l.description||'', l.url))}</p>
-<div class="dir-card-footer"><div class="dir-card-actions"><a href="${heDir(l.url)}" class="dir-visit" target="_blank" rel="noopener" onclick="trackClick(${l.id})">Visit ${heDir(domain)} →</a><button class="dir-vote-btn" id="vbtn-${l.id}" onclick="castVote(${l.id},this)" title="Upvote this product"><span class="vote-arrow">▲</span><span class="vote-count" id="vc-${l.id}"${votes === 0 ? ' style="display:none"' : ''}>${votes}</span></button></div>${clickStat}<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${sourceTag}${claimSection}<button class="dir-boost-btn" onclick="scrollToPricing(${l.id},'${safeName}')">⚡ Boost from $9</button></div></div>
+<div class="dir-card-footer"><div class="dir-card-actions"><a href="${heDir(l.url)}" class="dir-visit" target="_blank" rel="${paidIds.has(Number(l.id)) ? 'sponsored noopener' : 'noopener'}" onclick="trackClick(${l.id})">Visit ${heDir(domain)} →</a><button class="dir-vote-btn" id="vbtn-${l.id}" onclick="castVote(${l.id},this)" title="Upvote this product"><span class="vote-arrow">▲</span><span class="vote-count" id="vc-${l.id}"${votes === 0 ? ' style="display:none"' : ''}>${votes}</span></button></div>${clickStat}<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${sourceTag}${claimSection}<button class="dir-boost-btn" onclick="scrollToPricing(${l.id},'${safeName}')">⚡ Boost from $9</button></div></div>
 </div>`;
 }
 
@@ -1734,7 +1764,8 @@ app.get('/directory', async (req, res) => {
     cc.rows.forEach(row => { clickMap[row.listing_id] = row.n; });
 
     // Pre-render first 30 cards so bots get real HTML without executing JS.
-    const ssrHtml = listings.slice(0, 30).map(l => ssrCard(l, clickMap)).join('\n');
+    const paidIds = await getPaidListingIds();
+    const ssrHtml = listings.slice(0, 30).map(l => ssrCard(l, clickMap, paidIds)).join('\n');
 
     // The selected rows give an exact count until the safety cap is reached.
     stage = 'active_listing_count';
@@ -1786,7 +1817,7 @@ app.get('/directory', async (req, res) => {
     const safeListings = JSON.stringify(listings).replace(/<\/script>/gi, '<\\/script>');
     const safeClicks   = JSON.stringify(clickMap).replace(/<\/script>/gi, '<\\/script>');
     html = html.replace('</head>',
-      `<script>window.__SSR_LISTINGS__=${safeListings};window.__SSR_CLICK_COUNTS__=${safeClicks};</script>\n</head>`);
+      `<script>window.__SSR_LISTINGS__=${safeListings};window.__SSR_CLICK_COUNTS__=${safeClicks};window.__PAID_LISTING_IDS__=${JSON.stringify([...paidIds])};</script>\n</head>`);
 
     // Replace the "Loading listings…" placeholder with actual card HTML.
     html = html.replace(
@@ -2126,11 +2157,11 @@ app.get('/directory/alternative-to-uneed', async (req, res) => {
       metaDesc:`Looking for Uneed alternatives? ToolIndex lists ${total}+ SaaS and AI tools with free dofollow links on listing pages. Instant approval, no editorial queue, no daily launch windows.`,
       canonical:'/directory/alternative-to-uneed',
       h1:'Uneed Alternatives for Product Founders',
-      intro:`Uneed runs daily curated launches. ToolIndex is different: submit your product and it's live in seconds — no curation, no daily slots, no editorial gatekeeping. Every listing page includes a dofollow link to the product. Currently ${total}+ products are listed.`,
+      intro:`Uneed runs daily curated launches. ToolIndex is different: submit your product and it's live in seconds — no curation, no daily slots, no editorial gatekeeping. Every free listing page includes a dofollow link to the product. Currently ${total}+ products are listed.`,
       schema, body,
       faq: [
         {q:'What is Uneed?', a:'Uneed is a daily curated product launch platform. Products are reviewed by editors and featured on scheduled launch days, giving each product a limited window of visibility.'},
-        {q:'How is ToolIndex different from Uneed?', a:'ToolIndex provides listing without editorial curation. Submissions go live without a launch day, and listing pages include dofollow links to products.'},
+        {q:'How is ToolIndex different from Uneed?', a:'ToolIndex provides listing without editorial curation. Submissions go live without a launch day, and free listing pages include dofollow links to products.'},
         {q:'Can I list a product that was already on Uneed?', a:'Yes. There is no exclusivity restriction. Listing on ToolIndex in addition to Uneed multiplies your backlink profile and gives you a second indexed entry point.'},
         {q:'Does ToolIndex have upvoting like Uneed?', a:'Yes. Every listing on ToolIndex can be upvoted by visitors. Top-voted products appear on the leaderboard and the Startup of the Week spotlight.'},
       ]
@@ -2171,12 +2202,12 @@ app.get('/directory/best-developer-tools', async (req, res) => {
     const body = `
       <h2>Developer Tools on ToolIndex (${devCount} total)</h2>
       <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">
-        Every listing page includes a free dofollow link to the product. Ranked by real visitor upvotes.
+        Every free listing page includes a free dofollow link to the product. Ranked by real visitor upvotes.
       </p>
       <div class="grid">${devTools.map(listingCard).join('')}</div>
       <h2>About ToolIndex</h2>
       <p style="font-size:14px;color:#94a3b8;line-height:1.7;max-width:680px;margin-bottom:24px;">
-        ToolIndex is a free SaaS directory with ${allTotal}+ active listings across all categories. Listing pages include dofollow links to products — no editorial queue or paid approval. <a href="/directory">View the full directory →</a>
+        ToolIndex is a free SaaS directory with ${allTotal}+ active listings across all categories. Free listing pages include dofollow links to products — no editorial queue or paid approval. <a href="/directory">View the full directory →</a>
       </p>
       <h2>Browse other categories</h2>
       <div class="cat-links">${catLinks}</div>`;
@@ -2185,12 +2216,12 @@ app.get('/directory/best-developer-tools', async (req, res) => {
       metaDesc:`Browse ${devCount} developer tools on ToolIndex — APIs, databases, code editors, and dev infrastructure. Free dofollow links on listing pages. Ranked by real upvotes.`,
       canonical:'/directory/best-developer-tools',
       h1:'Best Developer Tools — ToolIndex Directory',
-      intro:`${devCount} developer tools are listed on ToolIndex across categories including databases, APIs, code editors, and infrastructure. Every listing page includes a dofollow link to the product. Rankings reflect real visitor upvotes — no algorithmic boosts.`,
+      intro:`${devCount} developer tools are listed on ToolIndex across categories including databases, APIs, code editors, and infrastructure. Every free listing page includes a dofollow link to the product. Rankings reflect real visitor upvotes — no algorithmic boosts.`,
       schema, body,
       faq: [
         {q:'What counts as a developer tool?', a:`Developer tools on ToolIndex include APIs, databases, code editors, CI/CD pipelines, developer infrastructure, testing frameworks, and any software primarily used to build other software. There are currently ${devCount} listed.`},
         {q:'How are developer tools ranked on ToolIndex?', a:'Rankings are determined by real visitor upvotes. Any logged-in visitor can upvote a product once. The leaderboard updates in real time.'},
-        {q:'Can I list an open-source developer tool?', a:'Yes. Open-source tools are welcome. ToolIndex lists free, freemium, and paid products across all pricing models. Listing pages include dofollow links to products.'},
+        {q:'Can I list an open-source developer tool?', a:'Yes. Open-source tools are welcome. ToolIndex lists free, freemium, and paid products across all pricing models. Free listing pages include dofollow links to products.'},
         {q:'Does listing a developer tool on ToolIndex help with SEO?', a:'Each listing page has a unique URL with structured product data and a canonical link. Listing pages include a dofollow link to the product site; search visibility is not guaranteed.'},
       ]
     }));
@@ -2238,7 +2269,7 @@ app.get('/directory/alternative-to-product-hunt', async (req, res) => {
     const body = `
       <h2>SaaS Directories Similar to Product Hunt</h2>
       <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">
-        ${total}+ products already listed on ToolIndex. Listing pages include dofollow links to products — no launch window.
+        ${total}+ products already listed on ToolIndex. Free listing pages include dofollow links to products — no launch window.
       </p>
       <div class="grid">${dirs.map(listingCard).join('')}</div>
       <h2>Top Products on ToolIndex</h2>
@@ -2260,7 +2291,7 @@ app.get('/directory/alternative-to-product-hunt', async (req, res) => {
       faq: [
         {q:'What is Product Hunt?', a:'Product Hunt is a community-driven platform where makers submit products for daily rankings. Top products appear on the homepage for 24 hours and can drive significant early traffic.'},
         {q:'Why list on ToolIndex instead of — or in addition to — Product Hunt?', a:'Product Hunt is built around launch-day visibility. ToolIndex offers a public product listing with a dofollow link and upvote-based discovery.'},
-        {q:'Is the backlink from ToolIndex actually dofollow?', a:'Yes. All listing links on ToolIndex are dofollow. There is no nofollow attribute and no sponsored tag. The link passes full link equity to your product domain.'},
+        {q:'Is the backlink from ToolIndex actually dofollow?', a:'Free listing links are dofollow: they carry no nofollow or sponsored attribute. Links from paid placements are marked rel="sponsored".'},
         {q:'How long does it take to go live on ToolIndex?', a:'Submissions are reviewed and go live within seconds. There is no editorial queue and no launch day scheduling.'},
       ]
     }));
@@ -2326,12 +2357,12 @@ app.get('/directory/best-ai-marketing-tools', async (req, res) => {
       metaDesc: `Browse ${total}+ AI and marketing tools on ToolIndex. Free submissions, dofollow links on listing pages, real user upvotes. Discover the top AI tools for marketers.`,
       canonical: '/directory/best-ai-marketing-tools',
       h1: 'Best AI Marketing Tools — ToolIndex Directory',
-      intro: `${total}+ AI and marketing tools are listed on ToolIndex. Each listing page includes a dofollow link to the product. This page shows top-voted tools from the AI Tools and Marketing categories, ranked by real visitor upvotes.`,
+      intro: `${total}+ AI and marketing tools are listed on ToolIndex. Each free listing page includes a dofollow link to the product. This page shows top-voted tools from the AI Tools and Marketing categories, ranked by real visitor upvotes.`,
       schema, body,
       faq: [
         {q:'What are the best AI marketing tools in 2025?', a:`The top-voted AI marketing tools on ToolIndex are ranked by real visitor upvotes across ${total}+ AI and marketing products. Current leaders span copywriting, SEO, social scheduling, and analytics automation.`},
         {q:'What is the difference between an AI tool and a marketing tool?', a:'AI tools use machine learning models to automate or enhance tasks. Marketing tools focus specifically on acquisition, engagement, or retention. Many products overlap both — ToolIndex lists them under both AI Tools and Marketing.'},
-        {q:'Can I list an AI marketing tool for free?', a:'Yes. Submission is free and instant. Listing pages include dofollow links to products, with no review queue.'},
+        {q:'Can I list an AI marketing tool for free?', a:'Yes. Submission is free and instant. Free listing pages include dofollow links to products, with no review queue.'},
         {q:'Do AI tools get better placement on ToolIndex?', a:'No. All categories are treated equally. Rankings are based solely on real visitor upvotes. Paid Featured and Premium tiers offer additional homepage placement, but vote rankings are never modified by payment.'},
       ]
     }));
@@ -2381,7 +2412,7 @@ app.get('/directory/best-saas-directories', async (req, res) => {
       <div class="grid">${dirs.map(listingCard).join('')}</div>
       <h2>About ToolIndex</h2>
       <p style="font-size:14px;color:#94a3b8;line-height:1.7;max-width:680px;margin-bottom:24px;">
-        ToolIndex is a free SaaS directory with ${allTotal}+ active listings. Listing pages include dofollow links to products — no editorial queue or paid approval.
+        ToolIndex is a free SaaS directory with ${allTotal}+ active listings. Free listing pages include dofollow links to products — no editorial queue or paid approval.
         It supports upvoting, leaderboard rankings, and claimed owner profiles. <a href="/directory">View the full directory →</a>
       </p>
       <h2>Browse other categories</h2>
@@ -2397,7 +2428,7 @@ app.get('/directory/best-saas-directories', async (req, res) => {
       schema, body,
       faq: [
         {q:'Why should I submit my SaaS to multiple directories?', a:'Each directory submission creates a new backlink from a distinct domain, diversifying your link profile. More indexed entry points also increase the surface area where buyers can discover your product organically.'},
-        {q:'Which SaaS directories give dofollow backlinks?', a:`ToolIndex listing pages include dofollow links to products. Each of the ${dirCount} directories listed on ToolIndex has its own public listing page.`},
+        {q:'Which SaaS directories give dofollow backlinks?', a:`ToolIndex free listing pages include dofollow links to products. Each of the ${dirCount} directories listed on ToolIndex has its own public listing page.`},
         {q:'How do I submit my product to ToolIndex?', a:'Click "Submit your product" on the ToolIndex directory homepage, fill in your product name, URL, category, and description. The listing goes live instantly — no account creation required.'},
         {q:'Are the directories listed on this page real, active platforms?', a:`Yes. Every directory on this page is actively indexed on ToolIndex and verified as reachable. Dead or parked domains are removed from the listing database.`},
       ]
@@ -2435,7 +2466,7 @@ app.get('/directory/best-design-tools', async (req, res) => {
       {q:'What are the best design tools for SaaS in 2025?', a:`The highest-voted design tools on ToolIndex include Figma, Canva, and Framer. Rankings are based on real visitor upvotes across ${count} design products listed on the directory.`},
       {q:'Is Figma free to use?', a:'Figma offers a free tier with core UI/UX design and prototyping features. Its listing page on ToolIndex includes a dofollow link to Figma.'},
       {q:'What is the difference between Figma and Framer?', a:'Figma focuses on collaborative UI/UX design and prototyping; Framer adds no-code website publishing with advanced animations. Both are listed and upvoted on ToolIndex.'},
-      {q:'Can I list a design tool on ToolIndex for free?', a:'Yes. Listing is free and instant — no review queue. Listing pages include dofollow links to products.'},
+      {q:'Can I list a design tool on ToolIndex for free?', a:'Yes. Listing is free and instant — no review queue. Free listing pages include dofollow links to products.'},
     ];
     const catLinks = ['AI Tools','Productivity','Marketing','Developer Tools','Analytics','No-Code']
       .map(c=>`<a class="cat-link" href="/directory?category=${encodeURIComponent(c)}">${c}</a>`).join('');
@@ -2535,7 +2566,7 @@ app.get('/directory/alternative-to-saashub', async (req, res) => {
       .map(c=>`<a class="cat-link" href="/directory?category=${encodeURIComponent(c)}">${c}</a>`).join('');
     const body = `
       <h2>Top Products on ToolIndex (${count} total)</h2>
-      <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">Ranked by real visitor upvotes. Listing pages include dofollow links to products.</p>
+      <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">Ranked by real visitor upvotes. Free listing pages include dofollow links to products.</p>
       <div class="grid">${tools.map(listingCard).join('')}</div>
       <h2>Browse by category</h2>
       <div class="cat-links">${catLinks}</div>`;
@@ -2577,7 +2608,7 @@ app.get('/directory/alternative-to-futurepedia', async (req, res) => {
     };
     const faq = [
       {q:'What is Futurepedia?', a:'Futurepedia is an AI tools directory that lists AI-powered software products. It focuses exclusively on the AI market and is browsed primarily by buyers evaluating AI tools.'},
-      {q:'What makes ToolIndex different from Futurepedia?', a:`ToolIndex covers all SaaS categories alongside ${aiCount} AI tools, and listing pages include dofollow links to products. Futurepedia focuses exclusively on AI.`},
+      {q:'What makes ToolIndex different from Futurepedia?', a:`ToolIndex covers all SaaS categories alongside ${aiCount} AI tools, and free listing pages include dofollow links to products. Futurepedia focuses exclusively on AI.`},
       {q:'Can I list an AI tool on ToolIndex?', a:`Yes. AI Tools is one of the largest categories on ToolIndex with ${aiCount} active listings. Submission is free and instant — no review, no editorial queue.`},
       {q:'Does ToolIndex rank AI tools?', a:'Yes. AI tools are ranked by real visitor upvotes. The top-voted AI tool by weekly votes appears on the leaderboard at the top of the directory homepage.'},
     ];
@@ -2728,6 +2759,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
       [l.category || 'General']
     );
     const activeSponsors = sponsorR.rows;
+    const outboundRel = (await getPaidListingIds()).has(Number(l.id)) ? 'sponsored noopener' : 'noopener';
 
     // Fetch similar tools in same category
     const simR = await pool.query(
@@ -2817,7 +2849,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
        onerror="this.onerror=null;this.src='${he(favImg)}';"/>` : ''}
 </div>`;
     const visitHtml = l.url
-      ? `<a href="${he(l.url)}" class="btn-visit" target="_blank" rel="noopener">Visit ${he(hostname.length > 28 ? hostname.slice(0, 25) + '…' : hostname)} →</a>`
+      ? `<a href="${he(l.url)}" class="btn-visit" target="_blank" rel="${outboundRel}">Visit ${he(hostname.length > 28 ? hostname.slice(0, 25) + '…' : hostname)} →</a>`
       : '';
 
     // ── Distinctions section (badge strip under hero) ──────────────────────
@@ -2990,7 +3022,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
     ].filter(Boolean);
     const socialsHtml = socialLinks.length ? `
 <div class="socials-row">
-  ${socialLinks.map(s => `<a href="${he(s.url)}" class="social-link" target="_blank" rel="noopener">${s.icon} ${he(s.label)}</a>`).join('')}
+  ${socialLinks.map(s => `<a href="${he(s.url)}" class="social-link" target="_blank" rel="${outboundRel}">${s.icon} ${he(s.label)}</a>`).join('')}
 </div>` : '';
 
     // ── metadata row (platform / pricing / launch date) ───────────────────────
@@ -3104,7 +3136,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
       (facts.integrations?.length > 0)
         ? `<div class="ai-fact-row"><span class="ai-fact-label">Integrations</span><span class="ai-fact-val">${he(facts.integrations.join(', '))}</span></div>` : '',
       facts.social_github
-        ? `<div class="ai-fact-row"><span class="ai-fact-label">GitHub</span><span class="ai-fact-val"><a href="${he(facts.social_github)}" target="_blank" rel="noopener" style="color:var(--teal)">${he(facts.social_github.replace('https://github.com/', ''))}</a></span></div>` : '',
+        ? `<div class="ai-fact-row"><span class="ai-fact-label">GitHub</span><span class="ai-fact-val"><a href="${he(facts.social_github)}" target="_blank" rel="${outboundRel}" style="color:var(--teal)">${he(facts.social_github.replace('https://github.com/', ''))}</a></span></div>` : '',
     ].filter(Boolean).join('');
 
     const aiFactsHtml = factRows ? `
@@ -3122,7 +3154,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
 <div class="ai-transparency">
   <p class="ai-transparency-text">
     <strong>Sourcing transparency:</strong> Observed fields (pricing, platforms, integrations, GitHub) were crawled from
-    <a href="${he(enrichedFrom)}" target="_blank" rel="noopener">${he((() => { try { return new URL(enrichedFrom).hostname; } catch { return enrichedFrom; } })())}</a>
+    <a href="${he(enrichedFrom)}" target="_blank" rel="${outboundRel}">${he((() => { try { return new URL(enrichedFrom).hostname; } catch { return enrichedFrom; } })())}</a>
     and stated as observed fact. AI-inferred fields (summary, features, audience, strengths &amp; weaknesses, alternatives)
     were generated by Claude and are always labeled — never presented as measured fact.
     ${enrichedDate ? `Last updated: ${enrichedDate}.` : ''}
@@ -4415,7 +4447,7 @@ app.get('/admin/submit-kit', async (req, res) => {
       name: 'ToolIndex',
       url: 'https://strategic-flow-audit.replit.app/directory',
       tagline: 'The AI & SaaS tools directory that gives every listing a real dofollow backlink.',
-      description: 'ToolIndex is a curated directory of 500+ AI and SaaS products. Every listing includes a dofollow backlink to the product homepage. Makers can claim their listing, add screenshots, and get featured placement.',
+      description: 'ToolIndex is a curated directory of 500+ AI and SaaS products. Every free listing includes a dofollow backlink to the product homepage. Makers can claim their listing, add screenshots, and get featured placement.',
       category: 'Directory / AI Tools',
       twitter: '',
     },
@@ -18711,7 +18743,7 @@ app.get('/blog/:slug', async (req, res) => {
     return res.redirect(301, `/blog/${BLOG_LEGACY_REDIRECTS[slug]}`);
   }
   const file = path.join(__dirname, 'public', 'blog', slug + '.html');
-  if (fs.existsSync(file)) return res.sendFile(file);
+  if (fs.existsSync(file)) return res.type('html').send(markPaidPostLinks(fs.readFileSync(file, 'utf8')));
   try {
     const { rows } = await pool.query(`
       SELECT slug, title, content, meta_description, keyword, date, read_time
@@ -18719,7 +18751,7 @@ app.get('/blog/:slug', async (req, res) => {
       WHERE slug=$1 AND length(trim(content)) > 0
       LIMIT 1
     `, [slug]);
-    if (rows.length) return res.type('html').send(buildBlogPage(rows[0]));
+    if (rows.length) return res.type('html').send(markPaidPostLinks(buildBlogPage(rows[0])));
   } catch (e) {
     console.error('[/blog/:slug] durable post lookup failed:', e.message);
   }
@@ -18729,6 +18761,8 @@ app.get('/blog/:slug', async (req, res) => {
 // Keep direct static-file URLs behind the same paid-access routes as their
 // extensionless counterparts. These aliases must precede express.static.
 app.get('/sequence-gap-finder.html', (req, res) => res.redirect('/sequence-gap-finder'));
+// The raw directory template lacks the paid-link data; serve only the rendered route.
+app.get('/directory.html', (req, res) => res.redirect(301, '/directory' + req.originalUrl.slice(req.path.length)));
 app.get('/fatigue-detector.html', (req, res) => res.redirect('/fatigue-detector'));
 app.get('/dead-email-resurrector.html', (req, res) => res.redirect('/dead-email-resurrector'));
 app.get('/audience-mirror.html', (req, res) => res.redirect('/audience-mirror'));
@@ -33612,7 +33646,7 @@ ${content}
     const today = new Date().toISOString().split('T')[0];
     console.log(`[blog-auto] Generating article — keyword: "${topic.kw}"`);
 
-    const prompt = `You are writing a long-form SEO article for the ToolIndex blog. ToolIndex is a SaaS tool directory at https://audit.strategicflow.tech/directory. Listing pages include dofollow links to listed products. Do not claim a Domain Rating for ToolIndex, permanent placement, search indexing, ranking outcomes, or AI citations.
+    const prompt = `You are writing a long-form SEO article for the ToolIndex blog. ToolIndex is a SaaS tool directory at https://audit.strategicflow.tech/directory. Free listing pages include dofollow links to listed products. Do not claim a Domain Rating for ToolIndex, permanent placement, search indexing, ranking outcomes, or AI citations.
 
 Write an article about: ${topic.topic}
 Primary keyword: "${topic.kw}"

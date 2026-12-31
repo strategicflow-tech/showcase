@@ -2,10 +2,10 @@
 # audit.strategicflow.tech/directory
 # Free listings with a dofollow backlink · Instant · No account required
 
-> ToolIndex is a free SaaS and AI tools directory listing 8,400+ products. Each listing includes a dofollow backlink to the listed product. No account required, no editorial queue — listings go live in under 60 seconds. Founders can claim their listing, add a description, logo, and screenshots, and receive upvote notifications.
+> ToolIndex is a free SaaS and AI tools directory listing 8,400+ products. Each free listing includes a dofollow backlink to the listed product. No account required, no editorial queue — listings go live in under 60 seconds. Founders can claim their listing, add a description, logo, and screenshots, and receive upvote notifications.
 
 ## What ToolIndex is
-A publicly accessible directory of SaaS tools and AI products. Each listing includes a dofollow link to the listed product. Founders can claim their listing via OTP email verification and unlock edit access.
+A publicly accessible directory of SaaS tools and AI products. Each free listing includes a dofollow link to the listed product. Founders can claim their listing via OTP email verification and unlock edit access.
 
 ## Key features
 - Free instant submission: name, URL, category, description → live in <60 seconds

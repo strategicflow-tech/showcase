@@ -73,7 +73,7 @@
         {
           "@type": "Question",
           "name": "Is it free to list on ToolIndex?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, listing on ToolIndex is completely free. Every submission gets a free dofollow backlink. Optional paid placements (Featured Spotlight, Weekly Feature, Premium Listing) are available for extra visibility." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, listing on ToolIndex is completely free. Every free listing gets a free dofollow backlink. Optional paid placements (Featured Spotlight, Weekly Feature, Premium Listing) are available for extra visibility." }
         },
         {
           "@type": "Question",
@@ -1112,7 +1112,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
   </div>
   <!-- GAP B: Answer block · GAP A: Author byline · GAP C: Named proof -->
   <div style="max-width:720px;margin:20px auto 0;padding:0 20px 4px;">
-    <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;text-align:center;padding:14px 22px;border:1px solid rgba(0,212,200,0.18);border-radius:8px;background:rgba(0,212,200,0.04);">ToolIndex is a free SaaS directory hosted on audit.strategicflow.tech. Each listing includes a dofollow link to the listed product, immediate publication, and upvote-based leaderboard visibility. Listing takes under 60 seconds — no account required, no review queue, no cost.</p>
+    <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;text-align:center;padding:14px 22px;border:1px solid rgba(0,212,200,0.18);border-radius:8px;background:rgba(0,212,200,0.04);">ToolIndex is a free SaaS directory hosted on audit.strategicflow.tech. Each free listing includes a dofollow link to the listed product, immediate publication, and upvote-based leaderboard visibility. Listing takes under 60 seconds — no account required, no review queue, no cost.</p>
     <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px;padding:8px 0;border-top:1px solid rgba(0,212,200,0.10);">
       <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">Built by <a href="https://strategicflow.tech" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;">Alex Iliescu</a>, founder of Strategic Flow</span>
       <span style="font-family:var(--mono);font-size:11px;color:rgba(0,212,200,0.35);">·</span>
@@ -1716,7 +1716,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
 
   <details class="dir-faq-item">
     <summary class="dir-faq-q">Is it free to list on ToolIndex?</summary>
-    <p class="dir-faq-a">Yes, completely free. Every submission gets a dofollow backlink. Optional paid placements (Weekly Feature, Premium Listing, Daily Top) are available if you want extra visibility, but the base listing and backlink are free.</p>
+    <p class="dir-faq-a">Yes, completely free. Every free listing gets a dofollow backlink. Optional paid placements (Weekly Feature, Premium Listing, Daily Top) are available if you want extra visibility, but the base listing and backlink are free.</p>
   </details>
 
   <details class="dir-faq-item">
@@ -1759,7 +1759,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
     <div>
       <div class="dir-trust-label">About ToolIndex</div>
       <div class="dir-trust-h2">Built to give SaaS tools a fair shot at organic visibility</div>
-      <p class="dir-trust-p">ToolIndex is a free SaaS &amp; AI tools directory built by <strong style="color:#fff;">Strategic Flow</strong>. Every listing includes a dofollow backlink to the listed product. The goal is simple: help founders get discovered without paying for ads or waiting in editorial queues.</p>
+      <p class="dir-trust-p">ToolIndex is a free SaaS &amp; AI tools directory built by <strong style="color:#fff;">Strategic Flow</strong>. Every free listing includes a dofollow backlink to the listed product. The goal is simple: help founders get discovered without paying for ads or waiting in editorial queues.</p>
       <div class="dir-trust-links">
         <a class="dir-trust-link" href="/directory#submit">Submit your product →</a>
         <a class="dir-trust-link" href="/directory/best-saas-directories">Compare directories →</a>
@@ -1825,7 +1825,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
     <div class="dir-why-grid">
       <div class="dir-why-item">
         <span class="dir-why-icon">🔗</span>
-        <div><div class="dir-why-title">Dofollow backlink</div><div class="dir-why-desc">Every listing includes a dofollow link to the listed product.</div></div>
+        <div><div class="dir-why-title">Dofollow backlink</div><div class="dir-why-desc">Every free listing includes a dofollow link to the listed product.</div></div>
       </div>
       <div class="dir-why-item">
         <span class="dir-why-icon">⚡</span>
@@ -2005,7 +2005,7 @@ fetch('/api/blog/latest', {cache:'no-store'}).then(r=>r.json()).then(d=>{
       <!-- Brand column -->
       <div>
         <div class="dir-footer-brand"><span class="dir-footer-brand-dot"></span> ToolIndex</div>
-        <p class="dir-footer-tagline">Free SaaS directory. Every submission gets a dofollow backlink. No review queue.</p>
+        <p class="dir-footer-tagline">Free SaaS directory. Every free listing gets a dofollow backlink. No review queue.</p>
         <div class="dir-footer-contact">
           Contact: <a href="mailto:alex@strategicflow.tech">alex@strategicflow.tech</a>
         </div>
@@ -2644,6 +2644,9 @@ function lbThumbFor(name, category, imageUrl, siteUrl){
 }
 
 // ── Card rendering ────────────────────────────────────────────────────────────
+function outboundRel(id){
+  return (window.__PAID_LISTING_IDS__||[]).includes(Number(id)) ? 'sponsored noopener' : 'noopener';
+}
 function renderCard(l){
   const domain = (()=>{ try{ return new URL(l.url).hostname.replace('www.',''); }catch{ return l.url; }})();
   const votes  = l.vote_count||0;
@@ -2684,7 +2687,7 @@ function renderCard(l){
     ${(()=>{ const vn=_top10Near.get(l.id); return vn>0?`<div class="dir-milestone">⚡ Next milestone: ${vn} vote${vn!==1?'s':''} until Top 10 today</div>`:''; })()}
     <div class="dir-card-footer">
       <div class="dir-card-actions">
-        <a href="${escHtml(l.url)}" class="dir-visit" target="_blank" rel="noopener" onclick="trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
+        <a href="${escHtml(l.url)}" class="dir-visit" target="_blank" rel="${outboundRel(l.id)}" onclick="trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
         <button class="dir-vote-btn${voted?' voted':''}" id="vbtn-${l.id}" onclick="castVote(${l.id},this)" ${voted?'disabled':''} title="${voted?'Already upvoted':'Upvote this product'}">
           <span class="vote-arrow">▲</span>
           <span class="vote-count" id="vc-${l.id}"${votes > 0 ? '' : ' style="display:none"'}>${votes}</span>
@@ -2727,7 +2730,7 @@ function renderInlinePromoCard(l){
     <p class="dir-desc">${escHtml(descShort)}</p>
     <div class="dir-card-footer">
       <div class="dir-card-actions" style="flex-wrap:wrap;gap:6px;">
-        <a href="${escHtml(l.url)}" class="dir-fp-cta-btn" target="_blank" rel="noopener" onclick="event.stopPropagation();trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
+        <a href="${escHtml(l.url)}" class="dir-fp-cta-btn" target="_blank" rel="${outboundRel(l.id)}" onclick="event.stopPropagation();trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
         <button class="dir-vote-btn${voted?' voted':''}" id="vbtn-p-${l.id}" onclick="event.stopPropagation();castVote(${l.id},this)" ${voted?'disabled':''} title="${voted?'Already upvoted':'Upvote this product'}">
           <span class="vote-arrow">▲</span>
           <span class="vote-count" id="vc-p-${l.id}"${votes>0?'':' style="display:none"'}>${votes}</span>
@@ -2855,7 +2858,7 @@ async function loadLeaderboard(period){
         : '';
       return `<div class="dir-lb-row${isFounderPromo?' dir-lb-row-promo':''}">
         ${rankEl}
-        <a class="dir-lb-row-link" href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer" onclick="trackClick(${l.id})">
+        <a class="dir-lb-row-link" href="${escHtml(l.url)}" target="_blank" rel="${outboundRel(l.id)} noreferrer" onclick="trackClick(${l.id})">
           ${lbThumbFor(l.name, l.category||'General', l.image_url, l.url||'')}
           <div class="dir-lb-info">
             <div class="dir-lb-name">${escHtml(l.name)}${l.featured_tier?` <span class="dir-featured-badge badge-${escHtml(l.featured_tier)}" style="font-size:8px;padding:2px 6px;vertical-align:middle;">${escHtml(BADGE_LABELS[l.featured_tier]||l.featured_tier)}</span>`:''}${claimedTodayBadge}</div>
@@ -2908,7 +2911,7 @@ function renderPromotedCard(l){
       <div class="dir-promoted-cat">${escHtml(l.category||'')}</div>
       <div class="dir-promoted-desc">${escHtml((l.description||'').slice(0,340))}</div>
       <div class="dir-promoted-footer">
-        <a href="${escHtml(l.url)}" class="dir-promoted-cta" target="_blank" rel="noopener" onclick="trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
+        <a href="${escHtml(l.url)}" class="dir-promoted-cta" target="_blank" rel="${outboundRel(l.id)}" onclick="trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
         <div class="dir-promoted-votes">▲ ${l.vote_count||0} upvotes</div>
       </div>
     </div>
@@ -2954,7 +2957,7 @@ async function loadFeatured(){
           <a class="dir-featured-name" href="${listingHref(l.name,l.id)}" style="color:#fff;text-decoration:none;display:block;">${escHtml(l.name)}</a>
           <div class="dir-featured-desc">${escHtml((l.description||'').slice(0,120))}</div>
           <div class="dir-featured-footer">
-            <a href="${escHtml(l.url)}" class="dir-featured-link" target="_blank" rel="noopener" onclick="trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
+            <a href="${escHtml(l.url)}" class="dir-featured-link" target="_blank" rel="${outboundRel(l.id)}" onclick="trackClick(${l.id})">Visit ${escHtml(domain)} →</a>
             <div class="dir-featured-votes">▲ ${l.vote_count||0}</div>
           </div>
         </div>`;
@@ -3377,7 +3380,7 @@ function loadDailySection(){
           +'</div></div>'
           +'<p class="dir-daily-card-desc">'+escHtml(l.description||'')+'</p>'
           +'<div class="dir-daily-card-footer">'
-          +'<a href="'+escHtml(l.url)+'" class="dir-daily-visit" target="_blank" rel="noopener" onclick="trackClick('+l.id+')">'+escHtml(domain)+' →</a>'
+          +'<a href="'+escHtml(l.url)+'" class="dir-daily-visit" target="_blank" rel="'+outboundRel(l.id)+'" onclick="trackClick('+l.id+')">'+escHtml(domain)+' →</a>'
           +'<button class="dir-daily-vote'+(voted?' voted':'')+'" id="dvbtn-'+l.id+'" onclick="castVote('+l.id+',this);var vc=document.getElementById(\'dvc-'+l.id+'\');if(vc){vc.textContent=parseInt(vc.textContent||0)+1;}" '+(voted?'disabled':'')+' title="'+(voted?'Already upvoted':'Upvote')+'">'
           +'▲ <span id="dvc-'+l.id+'">'+votes+'</span>'
           +'</button>'
@@ -3475,7 +3478,7 @@ function loadActivityFeed(){
                     <span class="dir-activity-top3-avatar">${escHtml(initial)}</span>
                     <span style="min-width:0;"><a class="dir-activity-top3-name" href="${listingHref}">${escHtml(p.name)}</a><span class="dir-activity-top3-domain">${escHtml(domain)}</span></span>
                   </div>
-                  <div class="dir-activity-top3-bottom"><span class="dir-activity-top3-score">${escHtml(String(p.votes))}<small>votes today</small></span><a class="dir-activity-top3-open" href="${escHtml(openHref)}"${appHref?' target="_blank" rel="noopener"':''}>${openLabel}</a></div>
+                  <div class="dir-activity-top3-bottom"><span class="dir-activity-top3-score">${escHtml(String(p.votes))}<small>votes today</small></span><a class="dir-activity-top3-open" href="${escHtml(openHref)}"${appHref?' target="_blank" rel="'+outboundRel(p.id)+'"':''}>${openLabel}</a></div>
                 </div>`;
               }).join('')}</div>
             </div>`
