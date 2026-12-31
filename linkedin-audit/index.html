@@ -197,6 +197,7 @@
     .wc{padding:14px 12px;}
   }
 </style>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 </head>
 <body>
 
@@ -394,7 +395,7 @@
       var email = gateInput ? gateInput.value.trim() : '';
       if (!email || !email.includes('@')) { if (gateInput) gateInput.style.borderColor = 'var(--red)'; return; }
       gateBtn.textContent = 'Checking...'; gateBtn.disabled = true;
-      fetch('https://audit.strategicflow.tech/changelog-audit/check-email', {
+      fetch(window.__sfAuditApiUrl('/changelog-audit/check-email'), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email, source: 'linkedin_audit_gate' })
       })
@@ -465,7 +466,7 @@ if (btn) {
       }, s.time);
     });
 
-    fetch('https://audit.strategicflow.tech/linkedin-audit', {
+    fetch(window.__sfAuditApiUrl('/linkedin-audit'), {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ url: '', text: text })
     })
@@ -555,7 +556,7 @@ if (dlBtn) {
     if (!email || !email.includes('@')) { dlStatus.textContent = 'Enter a valid email.'; dlStatus.style.color='var(--red)'; return; }
     if (localStorage.getItem('sf_admin')==='true') { downloadPage(); return; }
     dlStatus.textContent = 'Checking access...';
-    fetch('https://audit.strategicflow.tech/changelog-audit/check-email', {
+    fetch(window.__sfAuditApiUrl('/changelog-audit/check-email'), {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({email:email})
     })

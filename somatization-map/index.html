@@ -541,6 +541,7 @@ html.js .rv.in{opacity:1;transform:none}
 .rvrow input:focus-visible+label{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 </head>
 <body>
 <div class="L" id="L-en" lang="en">
@@ -817,9 +818,9 @@ init();setTimeout(function(){document.querySelectorAll('.L:not([hidden]) .rv').f
 document.addEventListener('submit',function(ev){var f=ev.target;if(!f.classList||!f.classList.contains('subf'))return;ev.preventDefault();var m=f.querySelector('.smsg'),em=f.querySelector('input[name=email]').value.trim(),ck=f.querySelector('input[name=consent]').checked,hp=f.querySelector('input[name=website]').value;m.className='smsg';
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!ck){m.textContent=f.getAttribute('data-bad');m.className='smsg err';return}
 var b=f.querySelector('button');b.disabled=true;var lg=(document.documentElement.lang||'en').slice(0,2);
-fetch('https://audit.strategicflow.tech/api/somatization-map/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang:lg,consent:true,website:hp})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.textContent=f.getAttribute('data-ok');f.querySelector('input[name=email]').value='';b.disabled=false}).catch(function(){m.textContent=f.getAttribute('data-err');m.className='smsg err';b.disabled=false})});
+fetch(window.__sfAuditApiUrl('/api/somatization-map/subscribe'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang:lg,consent:true,website:hp})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.textContent=f.getAttribute('data-ok');f.querySelector('input[name=email]').value='';b.disabled=false}).catch(function(){m.textContent=f.getAttribute('data-err');m.className='smsg err';b.disabled=false})});
 
-(function(){var API='https://audit.strategicflow.tech/api/somatization-map';
+(function(){var API=window.__sfAuditApiUrl('/api/somatization-map');
 function stars(n){var r=Math.round(n),o='';for(var i=1;i<=5;i++)o+=i<=r?'\u2605':'\u2606';return o}
 function render(d){if(!d||!d.count)return;
 document.querySelectorAll('[data-rv-empty]').forEach(function(e){e.hidden=true});

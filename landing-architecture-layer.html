@@ -124,6 +124,7 @@
 <script src="/reviews-carousel.js" defer></script>
 <link rel="canonical" href="https://strategicflow.tech/landing-architecture-layer.html">
 <meta name="description" content="The layer nobody names: not the data and not the tools, but the system that decides what your data is allowed to change, automatically.">
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -217,6 +218,7 @@
   },{threshold:0.2});
   els.forEach(el=>io.observe(el));
 
+  document.getElementById('teaserForm').action = window.__sfAuditApiUrl('/architecture-signup');
   document.getElementById('teaserForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const email = this.querySelector('input[type="email"]').value.trim();
@@ -224,7 +226,7 @@
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
-      const r = await fetch('https://audit.strategicflow.tech/architecture-signup', {
+      const r = await fetch(window.__sfAuditApiUrl('/architecture-signup'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })

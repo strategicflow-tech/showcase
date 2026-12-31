@@ -389,6 +389,7 @@
   }
 </style>
 <script src="/reviews-carousel.js" defer></script>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 </head>
 <body id="body">
 
@@ -901,7 +902,7 @@ CHANGELOG CONTENT:
 ${pageText}`;
 
     try {
-      const response = await fetch('https://audit.strategicflow.tech/changelog-audit', {
+      const response = await fetch(window.__sfAuditApiUrl('/changelog-audit'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

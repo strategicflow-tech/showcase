@@ -172,6 +172,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
 @media(max-width:640px){#cookie-banner{padding:16px 18px;}.cookie-inner{flex-direction:column;align-items:stretch;gap:14px;}.cookie-actions{justify-content:flex-end;}}
 </style>
 <script src="/reviews-carousel.js" defer></script>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 </head>
 <body>
 
@@ -355,7 +356,7 @@ document.getElementById('gp-btn').addEventListener('click', async function() {
   btn.textContent = 'Redirecting to Stripe…';
   status.textContent = 'Creating secure checkout session…';
   try {
-    var resp = await fetch('https://audit.strategicflow.tech/api/guest-post/checkout', {
+    var resp = await fetch(window.__sfAuditApiUrl('/api/guest-post/checkout'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email })

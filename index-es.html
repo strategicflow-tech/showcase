@@ -3,6 +3,7 @@
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7TV731EJTB"></script>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -96,7 +97,7 @@
     }
 
     addMsg("¡Hola! Pregúntame lo que quieras sobre Strategic Flow, el Decision Friction Model, los precios o cómo funciona la auditoría.", 'bot');
-    const CHAT_API = 'https://audit.strategicflow.tech/api/widget-chat';
+    const CHAT_API = window.__sfAuditApiUrl('/api/widget-chat');
 
     async function handleSend(){
       const q = input.value.trim();

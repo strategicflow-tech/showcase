@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7TV731EJTB"></script>
 <script>
@@ -96,7 +97,7 @@
     }
 
     addMsg("Hi! Ask me anything about Strategic Flow, the Decision Friction Model, pricing, or how the audit works.", 'bot');
-    const CHAT_API = 'https://audit.strategicflow.tech/api/widget-chat';
+    const CHAT_API = window.__sfAuditApiUrl('/api/widget-chat');
 
     async function handleSend(){
       const q = input.value.trim();

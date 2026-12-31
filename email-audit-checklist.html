@@ -357,6 +357,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 }
 </style>
 <script src="/reviews-carousel.js" defer></script>
+<script>window.__sfAuditApiUrl=window.__sfAuditApiUrl||function(path){var host=window.location.hostname.toLowerCase();return host==='audit.strategicflow.tech'||host.endsWith('.replit.app')||host==='localhost'||host==='127.0.0.1'?path:'https://audit.strategicflow.tech'+path};</script>
 </head>
 <body data-sf-bar="services">
 <div class="wrapper">
@@ -1084,7 +1085,7 @@ async function submitRebuild(e){
   btn.disabled=true;
   btn.textContent='Sending...';
   try{
-    const res=await fetch('https://audit.strategicflow.tech/submit-rebuild',{
+    const res=await fetch(window.__sfAuditApiUrl('/submit-rebuild'),{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({email,company,content})
