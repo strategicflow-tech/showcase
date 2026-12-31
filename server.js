@@ -1762,9 +1762,9 @@ app.get('/directory', async (req, res) => {
     const directoryItemList = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      '@id': 'https://strategic-flow-audit.replit.app/directory#listing',
+      '@id': 'https://audit.strategicflow.tech/directory#listing',
       name: 'ToolIndex SaaS and Tool Directory',
-      url: 'https://strategic-flow-audit.replit.app/directory',
+      url: 'https://audit.strategicflow.tech/directory',
       numberOfItems: liveCount,
       itemListElement: listings.map((l, index) => ({
         '@type': 'ListItem',
@@ -1772,7 +1772,7 @@ app.get('/directory', async (req, res) => {
         item: {
           '@type': 'SoftwareApplication',
           name: l.name,
-          url: `https://strategic-flow-audit.replit.app/directory/${l.slug}`,
+          url: `https://audit.strategicflow.tech/directory/${l.slug}`,
           applicationCategory: l.category || 'SaaS',
           description: (l.description || '').slice(0, 300)
         }
@@ -1870,7 +1870,7 @@ app.get('/directory', async (req, res) => {
 
 // ── SEO/AEO landing pages — generated from real DB data ─────────────────────
 function dirSeoPage({ title, metaDesc, canonical, h1, intro, schema, body, faq }) {
-  const BASE = 'https://strategic-flow-audit.replit.app';
+  const BASE = 'https://audit.strategicflow.tech';
   // Build FAQ schema block if FAQ items provided
   const faqSchemaTag = faq && faq.length
     ? `<script type="application/ld+json">${JSON.stringify({
@@ -2044,7 +2044,7 @@ app.get('/directory/alternative-to-microlaunch', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'MicroLaunch Alternatives — Submit Your SaaS Free | ToolIndex',
       description:`${total}+ SaaS tools listed on ToolIndex with free DR 86 dofollow backlinks. No launch windows, no daily slots.`,
-      url:'https://strategic-flow-audit.replit.app/directory/alternative-to-microlaunch',
+      url:'https://audit.strategicflow.tech/directory/alternative-to-microlaunch',
       mainEntity:{'@type':'ItemList',name:'MicroLaunch Alternatives',itemListElement:schemaItems}
     };
     const catLinks = ['AI Tools','Developer Tools','Productivity','Marketing','Design','Analytics','Directories']
@@ -2107,7 +2107,7 @@ app.get('/directory/alternative-to-uneed', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Uneed Alternatives — List Your Product Free | ToolIndex',
       description:`${total}+ tools listed on ToolIndex with free DR 86 dofollow backlinks and instant approval.`,
-      url:'https://strategic-flow-audit.replit.app/directory/alternative-to-uneed',
+      url:'https://audit.strategicflow.tech/directory/alternative-to-uneed',
       mainEntity:{'@type':'ItemList',name:'Uneed Alternatives',itemListElement:schemaItems}
     };
     const catLinks = ['AI Tools','Productivity','Marketing','Developer Tools','Design','Social Media','Directories']
@@ -2163,7 +2163,7 @@ app.get('/directory/best-developer-tools', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:`Best Developer Tools (2025) — ${devCount} Vetted Products | ToolIndex`,
       description:`${devCount} developer tools listed on ToolIndex with free DR 86 dofollow backlinks. Ranked by real upvotes.`,
-      url:'https://strategic-flow-audit.replit.app/directory/best-developer-tools',
+      url:'https://audit.strategicflow.tech/directory/best-developer-tools',
       mainEntity:{'@type':'ItemList',name:'Best Developer Tools',itemListElement:schemaItems}
     };
     const catLinks = ['AI Tools','Productivity','Marketing','Design','Analytics','Social Media','Finance']
@@ -2228,7 +2228,7 @@ app.get('/directory/alternative-to-product-hunt', async (req, res) => {
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'Product Hunt Alternatives for SaaS Founders | ToolIndex',
       description: `${total}+ SaaS tools and directories listed on ToolIndex, a free DR 86 directory with instant approval.`,
-      url: 'https://strategic-flow-audit.replit.app/directory/alternative-to-product-hunt',
+      url: 'https://audit.strategicflow.tech/directory/alternative-to-product-hunt',
       mainEntity: { '@type': 'ItemList', name: 'Product Hunt Alternatives', itemListElement: schemaItems }
     };
 
@@ -2299,7 +2299,7 @@ app.get('/directory/best-ai-marketing-tools', async (req, res) => {
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'Best AI Marketing Tools | ToolIndex Directory',
       description: `${total}+ AI and marketing tools listed on ToolIndex with free DR 86 dofollow backlinks.`,
-      url: 'https://strategic-flow-audit.replit.app/directory/best-ai-marketing-tools',
+      url: 'https://audit.strategicflow.tech/directory/best-ai-marketing-tools',
       mainEntity: { '@type': 'ItemList', name: 'Best AI Marketing Tools', itemListElement: schemaItems }
     };
 
@@ -2366,7 +2366,7 @@ app.get('/directory/best-saas-directories', async (req, res) => {
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'Best SaaS Directories to Submit Your Product | ToolIndex',
       description: `A curated list of ${dirCount} SaaS directories indexed on ToolIndex. Submit your product for free exposure and backlinks.`,
-      url: 'https://strategic-flow-audit.replit.app/directory/best-saas-directories',
+      url: 'https://audit.strategicflow.tech/directory/best-saas-directories',
       mainEntity: { '@type': 'ItemList', name: 'Best SaaS Directories', itemListElement: schemaItems }
     };
 
@@ -2428,7 +2428,7 @@ app.get('/directory/best-design-tools', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Best Design Tools for SaaS | ToolIndex',
       description:`Browse ${count} design tools indexed on ToolIndex. Ranked by real user upvotes.`,
-      url:'https://strategic-flow-audit.replit.app/directory/best-design-tools',
+      url:'https://audit.strategicflow.tech/directory/best-design-tools',
       mainEntity:{'@type':'ItemList',name:'Best Design Tools',itemListElement:schemaItems}
     };
     const faq = [
@@ -2475,7 +2475,7 @@ app.get('/directory/best-productivity-saas', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Best Productivity SaaS Tools | ToolIndex',
       description:`Browse ${count} productivity tools indexed on ToolIndex. Ranked by real user votes.`,
-      url:'https://strategic-flow-audit.replit.app/directory/best-productivity-saas',
+      url:'https://audit.strategicflow.tech/directory/best-productivity-saas',
       mainEntity:{'@type':'ItemList',name:'Best Productivity SaaS',itemListElement:schemaItems}
     };
     const faq = [
@@ -2522,7 +2522,7 @@ app.get('/directory/alternative-to-saashub', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Alternative to SaaSHub | ToolIndex',
       description:`ToolIndex is a free SaaS directory with ${count}+ listings and DR 86 dofollow backlinks. A focused alternative to SaaSHub for product discovery.`,
-      url:'https://strategic-flow-audit.replit.app/directory/alternative-to-saashub',
+      url:'https://audit.strategicflow.tech/directory/alternative-to-saashub',
       mainEntity:{'@type':'ItemList',name:'Top Listed Products on ToolIndex',itemListElement:schemaItems}
     };
     const faq = [
@@ -2572,7 +2572,7 @@ app.get('/directory/alternative-to-futurepedia', async (req, res) => {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Alternative to Futurepedia | ToolIndex',
       description:`ToolIndex lists ${aiCount} AI tools alongside ${total}+ SaaS products. Ranked by real votes, with free DR 86 backlinks.`,
-      url:'https://strategic-flow-audit.replit.app/directory/alternative-to-futurepedia',
+      url:'https://audit.strategicflow.tech/directory/alternative-to-futurepedia',
       mainEntity:{'@type':'ItemList',name:'Top AI Tools on ToolIndex',itemListElement:schemaItems}
     };
     const faq = [
@@ -2757,7 +2757,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
     );
 
     // ── helpers ────────────────────────────────────────────────────────────
-    const BASE = 'https://strategic-flow-audit.replit.app';
+    const BASE = 'https://audit.strategicflow.tech';
     const canonicalUrl = `${BASE}/directory/${canonical}`;
     const he = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const rawImg = l.image_url || '';
@@ -27719,7 +27719,7 @@ function renderFrictionIndexHtml(companies) {
     hasPart: companies.map((c) => ({
       '@type': 'CreativeWork',
       name: c.name,
-      url: `https://strategic-flow-audit.replit.app/friction-index/${c.slug}`
+      url: `https://audit.strategicflow.tech/friction-index/${c.slug}`
     })),
     mainEntity: {
       '@type': 'ItemList',
@@ -27727,7 +27727,7 @@ function renderFrictionIndexHtml(companies) {
         '@type': 'ListItem',
         position: i + 1,
         name: c.name,
-        url: `https://strategic-flow-audit.replit.app/friction-index/${c.slug}`
+        url: `https://audit.strategicflow.tech/friction-index/${c.slug}`
       }))
     }
   };
@@ -27745,10 +27745,10 @@ function renderFrictionIndexHtml(companies) {
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Strategic Flow","url":"https://strategicflow.tech","founder":{"@type":"Person","name":"Alex Iliescu","url":"https://strategicflow.tech","jobTitle":"Founder, Strategic Flow","sameAs":["https://www.linkedin.com/in/strategic-flow-tech"]},"description":"Strategic Flow builds the Decision Friction Model — a 7-point behavioral framework for SaaS email conversion, based on 67 real email teardowns.","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressCountry":"ES"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strategicflow.tech"},{"@type":"ListItem","position":2,"name":"The Decision Friction Index","item":"https://strategic-flow-audit.replit.app/friction-index"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strategicflow.tech"},{"@type":"ListItem","position":2,"name":"The Decision Friction Index","item":"https://audit.strategicflow.tech/friction-index"}]}</script>
 <meta name="author" content="Alex Iliescu, Strategic Flow">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://strategic-flow-audit.replit.app/friction-index">
+<link rel="canonical" href="https://audit.strategicflow.tech/friction-index">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strategic Flow">
 <style>
@@ -28373,7 +28373,7 @@ function renderAiVisIndexHtml(companies) {
     hasPart: companies.map((c) => ({
       '@type': 'CreativeWork',
       name: c.name,
-      url: `https://strategic-flow-audit.replit.app/ai-visibility-index/${c.slug}`
+      url: `https://audit.strategicflow.tech/ai-visibility-index/${c.slug}`
     })),
     mainEntity: {
       '@type': 'ItemList',
@@ -28381,7 +28381,7 @@ function renderAiVisIndexHtml(companies) {
         '@type': 'ListItem',
         position: i + 1,
         name: c.name,
-        url: `https://strategic-flow-audit.replit.app/ai-visibility-index/${c.slug}`
+        url: `https://audit.strategicflow.tech/ai-visibility-index/${c.slug}`
       }))
     }
   };
@@ -28419,10 +28419,10 @@ function renderAiVisIndexHtml(companies) {
   ]
 }).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Strategic Flow","url":"https://strategicflow.tech","founder":{"@type":"Person","name":"Alex Iliescu","url":"https://strategicflow.tech","jobTitle":"Founder, Strategic Flow","sameAs":["https://www.linkedin.com/in/strategic-flow-tech"]},"description":"Strategic Flow builds the Decision Friction Model — a 7-point behavioral framework for SaaS email conversion, based on 67 real email teardowns.","address":{"@type":"PostalAddress","addressLocality":"Tenerife","addressCountry":"ES"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strategicflow.tech"},{"@type":"ListItem","position":2,"name":"The AI Visibility Index","item":"https://strategic-flow-audit.replit.app/ai-visibility-index"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://strategicflow.tech"},{"@type":"ListItem","position":2,"name":"The AI Visibility Index","item":"https://audit.strategicflow.tech/ai-visibility-index"}]}</script>
 <meta name="author" content="Alex Iliescu, Strategic Flow">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="https://strategic-flow-audit.replit.app/ai-visibility-index">
+<link rel="canonical" href="https://audit.strategicflow.tech/ai-visibility-index">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strategic Flow">
 <style>
@@ -29135,7 +29135,7 @@ function renderAiVisIndexCompanyHtml(company, modelResults, questions, hasFricti
     <h2 class="questions-heading">Your embeddable badge</h2>
     ${badgeHtml}
     <p class="embed-hint">Copy this snippet to embed the badge on your own site:</p>
-    <pre class="full-answer-block">&lt;img src="https://strategic-flow-audit.replit.app/api/ai-visibility-index/badge/${escapeHtml(company.slug)}" alt="${name} AI Visibility Score" width="300" height="120"&gt;</pre>
+    <pre class="full-answer-block">&lt;img src="https://audit.strategicflow.tech/api/ai-visibility-index/badge/${escapeHtml(company.slug)}" alt="${name} AI Visibility Score" width="300" height="120"&gt;</pre>
   </div>` : `
   <div class="pro-upsell-section">
     <h2 class="questions-heading">AI Visibility Pro <span class="partial-tag">Preview</span></h2>
@@ -29586,7 +29586,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
     <a href="https://strategicflow.tech/teardowns.html" class="nav-link">Teardowns</a>
     <a href="https://strategicflow.tech/glossary.html" class="nav-link">Glossary</a>
     <a href="/blog.html" class="nav-link active">Blog</a>
-    <a href="https://strategic-flow-audit.replit.app" class="nav-link" target="_blank" rel="noopener">Free Audit</a>
+    <a href="https://audit.strategicflow.tech" class="nav-link" target="_blank" rel="noopener">Free Audit</a>
     <a href="https://strategic-flow-pro.replit.app" class="nav-cta" target="_blank" rel="noopener">Rebuild Yours →</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -29597,7 +29597,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
   <a href="https://strategicflow.tech/teardowns.html" class="mm-item">Teardowns</a>
   <a href="https://strategicflow.tech/glossary.html" class="mm-item">Glossary</a>
   <a href="/blog.html" class="mm-item" style="color:var(--green);">Blog</a>
-  <a href="https://strategic-flow-audit.replit.app" class="mm-item" target="_blank" rel="noopener">Free Audit</a>
+  <a href="https://audit.strategicflow.tech" class="mm-item" target="_blank" rel="noopener">Free Audit</a>
   <a href="https://strategic-flow-pro.replit.app" class="mm-cta" target="_blank" rel="noopener">Rebuild Yours →</a>
 </div>
 <script>
@@ -29640,7 +29640,7 @@ ${contentHtml}
     <a href="https://strategicflow.tech/teardowns.html">Teardowns</a>
     <a href="https://strategicflow.tech/glossary.html">Glossary</a>
     <a href="/blog.html">Blog</a>
-    <a href="https://strategic-flow-audit.replit.app" target="_blank" rel="noopener">Free Audit</a>
+    <a href="https://audit.strategicflow.tech" target="_blank" rel="noopener">Free Audit</a>
     <a href="https://strategic-flow-pro.replit.app" target="_blank" rel="noopener">Pro Plans</a>
   </div>
   <div class="footer-copy">Strategic Flow &copy; 2026 &middot; <a href="https://strategicflow.tech" style="color:#1D9E75;text-decoration:none;">strategicflow.tech</a></div>
@@ -32210,7 +32210,7 @@ setupDB().then(async () => {
   });
 
   app.get('/sitemap.xml', async (req, res) => {
-    const base = 'https://strategic-flow-audit.replit.app';
+    const base = 'https://audit.strategicflow.tech';
     const now = new Date().toISOString().slice(0, 10);
     res.setHeader('Content-Type', 'application/xml');
     res.send(`<?xml version="1.0" encoding="UTF-8"?>
@@ -32235,7 +32235,7 @@ setupDB().then(async () => {
   });
 
   app.get('/sitemap-static.xml', (req, res) => {
-    const base = 'https://strategic-flow-audit.replit.app';
+    const base = 'https://audit.strategicflow.tech';
     const now = new Date().toISOString().slice(0, 10);
     const staticUrls = [
       { loc: `${base}/`,                                        priority: '1.0', changefreq: 'weekly'  },
@@ -32317,7 +32317,7 @@ setupDB().then(async () => {
         `SELECT id, name, vote_count FROM directory_listings
          WHERE status='active' ORDER BY vote_count DESC NULLS LAST LIMIT 5000`
       );
-      const base = 'https://strategic-flow-audit.replit.app';
+      const base = 'https://audit.strategicflow.tech';
       const now  = new Date().toISOString().slice(0, 10);
       const urls = r.rows.map(l => {
         const slug = toListingSlug(l.name, l.id);
@@ -32337,8 +32337,8 @@ setupDB().then(async () => {
     try {
       const r = await pool.query('SELECT slug, scored_at FROM index_companies ORDER BY scored_at DESC');
       const urls = [
-        `<url><loc>https://strategic-flow-audit.replit.app/friction-index</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
-        ...r.rows.map(c => `<url><loc>https://strategic-flow-audit.replit.app/friction-index/${c.slug}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
+        `<url><loc>https://audit.strategicflow.tech/friction-index</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+        ...r.rows.map(c => `<url><loc>https://audit.strategicflow.tech/friction-index/${c.slug}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
       ].join('\n  ');
       res.setHeader('Content-Type', 'application/xml');
       res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls}\n</urlset>`);
@@ -33320,9 +33320,9 @@ setupDB().then(async () => {
     try {
       const r = await pool.query('SELECT slug, scored_at FROM ai_visibility_companies ORDER BY scored_at DESC');
       const urls = [
-        `<url><loc>https://strategic-flow-audit.replit.app/ai-visibility-index</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
-        `<url><loc>https://strategic-flow-audit.replit.app/ai-visibility-index/methodology</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
-        ...r.rows.map(c => `<url><loc>https://strategic-flow-audit.replit.app/ai-visibility-index/${c.slug}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
+        `<url><loc>https://audit.strategicflow.tech/ai-visibility-index</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+        `<url><loc>https://audit.strategicflow.tech/ai-visibility-index/methodology</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
+        ...r.rows.map(c => `<url><loc>https://audit.strategicflow.tech/ai-visibility-index/${c.slug}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`)
       ].join('\n  ');
       res.setHeader('Content-Type', 'application/xml');
       res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls}\n</urlset>`);
@@ -33511,7 +33511,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
     <a href="https://strategicflow.tech/teardowns.html" class="nav-link">Teardowns</a>
     <a href="https://strategicflow.tech/glossary.html" class="nav-link">Glossary</a>
     <a href="/blog" class="nav-link active">Blog</a>
-    <a href="https://strategic-flow-audit.replit.app" class="nav-link" target="_blank" rel="noopener">Free Audit</a>
+    <a href="https://audit.strategicflow.tech" class="nav-link" target="_blank" rel="noopener">Free Audit</a>
     <a href="https://strategic-flow-pro.replit.app" class="nav-cta" target="_blank" rel="noopener">Rebuild Yours &rarr;</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -33520,7 +33520,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
   <a href="https://strategicflow.tech/teardowns.html" class="mm-item">Teardowns</a>
   <a href="https://strategicflow.tech/glossary.html" class="mm-item">Glossary</a>
   <a href="/blog" class="mm-item" style="color:var(--green);">Blog</a>
-  <a href="https://strategic-flow-audit.replit.app" class="mm-item" target="_blank" rel="noopener">Free Audit</a>
+  <a href="https://audit.strategicflow.tech" class="mm-item" target="_blank" rel="noopener">Free Audit</a>
   <a href="https://strategic-flow-pro.replit.app" class="mm-cta" target="_blank" rel="noopener">Rebuild Yours &rarr;</a>
 </div>
 <script>(function(){var h=document.getElementById('hamburger'),m=document.getElementById('mobile-menu');if(!h||!m)return;function cl(){h.classList.remove('open');m.classList.remove('open');h.setAttribute('aria-expanded','false');}h.addEventListener('click',function(e){e.stopPropagation();m.classList.contains('open')?cl():(h.classList.add('open'),m.classList.add('open'),h.setAttribute('aria-expanded','true'));});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',cl);});document.addEventListener('click',function(e){if(!m.contains(e.target)&&!h.contains(e.target))cl();});})();</script>
@@ -33546,7 +33546,7 @@ ${content}
     <div class="article-cta-label">Free tool</div>
     <p class="article-cta-title">Score your last email.</p>
     <p class="article-cta-sub">Paste any SaaS email. Get a structural score from 1 to 10, a named failure pattern, and a rebuilt version. Runs in 90 seconds.</p>
-    <a href="https://strategic-flow-audit.replit.app" class="btn-p" target="_blank" rel="noopener">Run the free audit &rarr;</a>
+    <a href="https://audit.strategicflow.tech" class="btn-p" target="_blank" rel="noopener">Run the free audit &rarr;</a>
   </div>
 </article>
 <footer>
@@ -33555,7 +33555,7 @@ ${content}
     <a href="https://strategicflow.tech/teardowns.html">Teardowns</a>
     <a href="https://strategicflow.tech/glossary.html">Glossary</a>
     <a href="/blog">Blog</a>
-    <a href="https://strategic-flow-audit.replit.app" target="_blank" rel="noopener">Free Audit</a>
+    <a href="https://audit.strategicflow.tech" target="_blank" rel="noopener">Free Audit</a>
     <a href="https://strategic-flow-pro.replit.app" target="_blank" rel="noopener">Pro Plans</a>
   </div>
   <div class="footer-copy">Strategic Flow &copy; ${new Date().getFullYear()} &middot; <a href="https://strategicflow.tech" style="color:#1D9E75;text-decoration:none;">strategicflow.tech</a></div>
@@ -33614,14 +33614,14 @@ ${content}
     const today = new Date().toISOString().split('T')[0];
     console.log(`[blog-auto] Generating article — keyword: "${topic.kw}"`);
 
-    const prompt = `You are writing a long-form SEO article for the ToolIndex blog. ToolIndex is a SaaS tool directory at https://strategic-flow-audit.replit.app/directory that gives founders a free DR86 dofollow backlink when they claim their listing.
+    const prompt = `You are writing a long-form SEO article for the ToolIndex blog. ToolIndex is a SaaS tool directory at https://audit.strategicflow.tech/directory that gives founders a free DR86 dofollow backlink when they claim their listing.
 
 Write an article about: ${topic.topic}
 Primary keyword: "${topic.kw}"
 
 REQUIREMENTS:
 - ~1500 words, specific, factual, punchy — no fluff, no generic intros
-- Mention ToolIndex naturally at least 2 times. Include one link: <a href="https://strategic-flow-audit.replit.app/directory">ToolIndex</a>
+- Mention ToolIndex naturally at least 2 times. Include one link: <a href="https://audit.strategicflow.tech/directory">ToolIndex</a>
 - HTML only (no markdown). Elements available: h2 (section title), h3 (sub-point), p, ul>li, strong, a
 - Include exactly ONE data callout block using this exact format:
   <div class="data-callout"><div class="data-callout-label">DATA</div><div class="data-row"><span class="data-pattern">Label</span><span class="data-pct">Value</span></div></div>

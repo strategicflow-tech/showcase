@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
     <a href="https://strategicflow.tech/teardowns.html" class="nav-link">Teardowns</a>
     <a href="https://strategicflow.tech/glossary.html" class="nav-link">Glossary</a>
     <a href="/blog.html" class="nav-link">Blog</a>
-    <a href="https://strategic-flow-audit.replit.app" class="nav-link" target="_blank" rel="noopener">Free Audit</a>
+    <a href="https://audit.strategicflow.tech" class="nav-link" target="_blank" rel="noopener">Free Audit</a>
     <a href="/guest-post.html" class="nav-link active">Guest Post</a>
     <a href="https://strategic-flow-pro.replit.app" class="nav-cta" target="_blank" rel="noopener">Rebuild Yours →</a>
   </div>
@@ -193,7 +193,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
   <a href="https://strategicflow.tech/teardowns.html" class="mm-item">Teardowns</a>
   <a href="https://strategicflow.tech/glossary.html" class="mm-item">Glossary</a>
   <a href="/blog.html" class="mm-item">Blog</a>
-  <a href="https://strategic-flow-audit.replit.app" class="mm-item" target="_blank" rel="noopener">Free Audit</a>
+  <a href="https://audit.strategicflow.tech" class="mm-item" target="_blank" rel="noopener">Free Audit</a>
   <a href="/guest-post.html" class="mm-item" style="color:var(--green);">Guest Post</a>
   <a href="https://strategic-flow-pro.replit.app" class="mm-cta" target="_blank" rel="noopener">Rebuild Yours →</a>
 </div>
@@ -320,7 +320,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;}
     <a href="https://strategicflow.tech/glossary.html">Glossary</a>
     <a href="/blog.html">Blog</a>
     <a href="/guest-post.html">Guest Post</a>
-    <a href="https://strategic-flow-audit.replit.app" target="_blank" rel="noopener">Free Audit</a>
+    <a href="https://audit.strategicflow.tech" target="_blank" rel="noopener">Free Audit</a>
   </div>
   <div class="footer-copy">Strategic Flow © 2026 · strategicflow.tech</div>
 </footer>
@@ -355,7 +355,7 @@ document.getElementById('gp-btn').addEventListener('click', async function() {
   btn.textContent = 'Redirecting to Stripe…';
   status.textContent = 'Creating secure checkout session…';
   try {
-    var resp = await fetch('https://strategic-flow-audit.replit.app/api/guest-post/checkout', {
+    var resp = await fetch('https://audit.strategicflow.tech/api/guest-post/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email })

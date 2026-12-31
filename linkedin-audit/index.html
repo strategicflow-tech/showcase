@@ -328,7 +328,7 @@
 
     <div class="sf-footer">
       <span>LinkedIn Post Audit by <strong>Strategic Flow</strong> · <a href="https://strategicflow.tech">See all audits</a></span>
-      <a href="https://strategic-flow-audit.replit.app/linkedin-audit-page">Run your own audit</a>
+      <a href="https://audit.strategicflow.tech/linkedin-audit-page">Run your own audit</a>
     </div>
   </article>
 
@@ -394,7 +394,7 @@
       var email = gateInput ? gateInput.value.trim() : '';
       if (!email || !email.includes('@')) { if (gateInput) gateInput.style.borderColor = 'var(--red)'; return; }
       gateBtn.textContent = 'Checking...'; gateBtn.disabled = true;
-      fetch('https://strategic-flow-audit.replit.app/changelog-audit/check-email', {
+      fetch('https://audit.strategicflow.tech/changelog-audit/check-email', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email, source: 'linkedin_audit_gate' })
       })
@@ -429,7 +429,7 @@ if (tabA) tabA.onclick = function() { document.getElementById('body').classList.
 
 var loginBtn = document.getElementById('loginBtn');
 var startBtn = document.getElementById('startBtn');
-if (loginBtn) loginBtn.onclick = function() { window.location.href = 'https://strategic-flow-audit.replit.app/login.html'; };
+if (loginBtn) loginBtn.onclick = function() { window.location.href = 'https://audit.strategicflow.tech/login.html'; };
 if (startBtn) startBtn.onclick = function() { window.location.href = 'https://strategic-flow-pro.replit.app/packages/'; };
 
 function el(id) { return document.getElementById(id); }
@@ -465,7 +465,7 @@ if (btn) {
       }, s.time);
     });
 
-    fetch('https://strategic-flow-audit.replit.app/linkedin-audit', {
+    fetch('https://audit.strategicflow.tech/linkedin-audit', {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ url: '', text: text })
     })
@@ -555,7 +555,7 @@ if (dlBtn) {
     if (!email || !email.includes('@')) { dlStatus.textContent = 'Enter a valid email.'; dlStatus.style.color='var(--red)'; return; }
     if (localStorage.getItem('sf_admin')==='true') { downloadPage(); return; }
     dlStatus.textContent = 'Checking access...';
-    fetch('https://strategic-flow-audit.replit.app/changelog-audit/check-email', {
+    fetch('https://audit.strategicflow.tech/changelog-audit/check-email', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({email:email})
     })

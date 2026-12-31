@@ -7,20 +7,20 @@
 <meta name="description" content="Check whether AI tools know your brand. Enter a domain, get an AI Visibility Score 0–10 in under 30 seconds.">
 <meta property="og:title" content="AI Visibility Check — Strategic Flow">
 <meta property="og:description" content="Enter a domain. We run 2 AI queries in your category and check your technical crawlability. Score: 0–10.">
-<meta property="og:url" content="https://strategic-flow-audit.replit.app/ai-visibility">
+<meta property="og:url" content="https://audit.strategicflow.tech/ai-visibility">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strategic Flow">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AI Visibility Check — Strategic Flow">
 <meta name="twitter:description" content="Is your brand visible to AI tools? Enter a domain and get a score 0–10 in under 30 seconds.">
-<link rel="canonical" href="https://strategic-flow-audit.replit.app/ai-visibility">
+<link rel="canonical" href="https://audit.strategicflow.tech/ai-visibility">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "AI Visibility Check",
   "description": "Check whether AI tools know your brand. Enter a domain, get an AI Visibility Score 0–10 in under 30 seconds.",
-  "url": "https://strategic-flow-audit.replit.app/ai-visibility",
+  "url": "https://audit.strategicflow.tech/ai-visibility",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -31,7 +31,7 @@
   "provider": {
     "@type": "Organization",
     "name": "Strategic Flow",
-    "url": "https://strategic-flow-audit.replit.app"
+    "url": "https://audit.strategicflow.tech"
   }
 }
 </script>
@@ -1363,7 +1363,7 @@ function copyScore() {
   const brand = document.getElementById('score-brand').textContent;
   const reasons = Array.from(document.querySelectorAll('.score-reason'))
     .map(r => '— ' + r.textContent.replace(/^—\s*/, '').trim()).join('\n');
-  const txt = `AI Visibility Score: ${score}/10\n${brand}\n\n${reasons}\n\nCheck yours: https://strategic-flow-audit.replit.app/ai-visibility`;
+  const txt = `AI Visibility Score: ${score}/10\n${brand}\n\n${reasons}\n\nCheck yours: https://audit.strategicflow.tech/ai-visibility`;
   navigator.clipboard.writeText(txt).catch(() => {});
 }
 

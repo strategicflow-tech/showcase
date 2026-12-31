@@ -13,7 +13,7 @@ function submitGate() {
   }
   if (errEl) errEl.style.display = 'none';
   // Submit email to backend (best-effort)
-  fetch('https://strategic-flow-audit.replit.app/api/scorecard-email', {
+  fetch('https://audit.strategicflow.tech/api/scorecard-email', {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ email: val })
   }).catch(function(){});
@@ -439,7 +439,7 @@ function submitGate() {
 
 <nav>
   <span class="nav-logo">Strategic Flow <span>Scorecard</span></span>
-  <a href="https://strategic-flow-audit.replit.app" class="nav-cta" target="_blank">Free Full Audit →</a>
+  <a href="https://audit.strategicflow.tech" class="nav-cta" target="_blank">Free Full Audit →</a>
 </nav>
 
 
@@ -495,8 +495,8 @@ function submitGate() {
   <div class="cta-section">
     <h2 class="cta-title">Get the full rebuild.<br><em>60 seconds, free.</em></h2>
     <p class="cta-sub">The scorecard shows you what's broken. The free audit rebuilds it — new subject line, consequence-first hook, ownership CTA, and rebuilt HTML ready to send.</p>
-    <a href="https://strategic-flow-audit.replit.app/demo.html" class="btn btn-primary" target="_blank">Run Free Audit →</a>
-    <div class="cta-note">No account required · strategic-flow-audit.replit.app</div>
+    <a href="https://audit.strategicflow.tech/demo.html" class="btn btn-primary" target="_blank">Run Free Audit →</a>
+    <div class="cta-note">No account required · audit.strategicflow.tech</div>
   </div>
 
   <!-- RELATED -->
@@ -618,7 +618,7 @@ async function scoreSubject(ei) {
   if (btn) { btn.textContent = '...'; btn.disabled = true; }
 
   try {
-    var response = await fetch('https://strategic-flow-audit.replit.app/api/score-subject', {
+    var response = await fetch('https://audit.strategicflow.tech/api/score-subject', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ subject: val })

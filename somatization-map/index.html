@@ -817,9 +817,9 @@ init();setTimeout(function(){document.querySelectorAll('.L:not([hidden]) .rv').f
 document.addEventListener('submit',function(ev){var f=ev.target;if(!f.classList||!f.classList.contains('subf'))return;ev.preventDefault();var m=f.querySelector('.smsg'),em=f.querySelector('input[name=email]').value.trim(),ck=f.querySelector('input[name=consent]').checked,hp=f.querySelector('input[name=website]').value;m.className='smsg';
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!ck){m.textContent=f.getAttribute('data-bad');m.className='smsg err';return}
 var b=f.querySelector('button');b.disabled=true;var lg=(document.documentElement.lang||'en').slice(0,2);
-fetch('https://strategic-flow-audit.replit.app/api/somatization-map/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang:lg,consent:true,website:hp})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.textContent=f.getAttribute('data-ok');f.querySelector('input[name=email]').value='';b.disabled=false}).catch(function(){m.textContent=f.getAttribute('data-err');m.className='smsg err';b.disabled=false})});
+fetch('https://audit.strategicflow.tech/api/somatization-map/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,lang:lg,consent:true,website:hp})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.textContent=f.getAttribute('data-ok');f.querySelector('input[name=email]').value='';b.disabled=false}).catch(function(){m.textContent=f.getAttribute('data-err');m.className='smsg err';b.disabled=false})});
 
-(function(){var API='https://strategic-flow-audit.replit.app/api/somatization-map';
+(function(){var API='https://audit.strategicflow.tech/api/somatization-map';
 function stars(n){var r=Math.round(n),o='';for(var i=1;i<=5;i++)o+=i<=r?'\u2605':'\u2606';return o}
 function render(d){if(!d||!d.count)return;
 document.querySelectorAll('[data-rv-empty]').forEach(function(e){e.hidden=true});

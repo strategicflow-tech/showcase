@@ -239,7 +239,7 @@ h1{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.02em;margin-b
 (function(){
   const params    = new URLSearchParams(location.search);
   const listingId = params.get('id') || '';
-  const BASE      = 'https://strategic-flow-audit.replit.app';
+  const BASE      = 'https://audit.strategicflow.tech';
 
   // ── Listed on ToolIndex URLs ────────────────────────────────────────
   const darkRelUrl  = listingId ? `/api/directory/badge/${listingId}/dark.svg`  : `/api/directory/badge/dark.svg`;

@@ -68,8 +68,8 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://strategic-flow-audit.replit.app/sitemap.xml
-Sitemap: https://strategic-flow-audit.replit.app/sitemap-index.xml
+Sitemap: https://audit.strategicflow.tech/sitemap.xml
+Sitemap: https://audit.strategicflow.tech/sitemap-index.xml
 
 # AI-readable site description
-# llms.txt: https://strategic-flow-audit.replit.app/llms.txt
+# llms.txt: https://audit.strategicflow.tech/llms.txt

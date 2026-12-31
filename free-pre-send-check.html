@@ -244,7 +244,7 @@
         <li><a href="/decision-friction-model.html">The model</a></li>
         <li><a href="/teardowns.html">Teardowns</a></li>
         <li><a href="/strategic-flow-pricing.html">Services</a></li>
-        <li><a href="https://strategic-flow-audit.replit.app/">Full audit</a></li>
+        <li><a href="https://audit.strategicflow.tech/">Full audit</a></li>
       </ul>
     </nav>
   </header>
@@ -351,7 +351,7 @@
         </div>
         <div class="next-cta">
           <div><h3>The check is free. The full rebuild is the Decision Friction Review.</h3><p>See the paid review options. For subject, first-line, CTA, Guest Language CTA, and Filing Label Subject diagnosis, run the separate free audit.</p></div>
-          <div class="cta-links"><a class="text-button" href="/strategic-flow-pricing.html">See Decision Friction Review pricing</a><a href="https://strategic-flow-audit.replit.app/" target="_blank" rel="noopener noreferrer">Run the separate free audit →</a></div>
+          <div class="cta-links"><a class="text-button" href="/strategic-flow-pricing.html">See Decision Friction Review pricing</a><a href="https://audit.strategicflow.tech/" target="_blank" rel="noopener noreferrer">Run the separate free audit →</a></div>
         </div>
         <div class="tools-grid">
           <article class="tool-tile active"><div class="tag">Available now</div><h3>Pre-send email checker</h3><p>Run a quick technical and copy-risk pass before sending.</p></article>
@@ -377,7 +377,7 @@
           <a href="/email-audit-checklist.html">Email audit checklist</a>
           <a href="/strategic-flow-reviews.html">Strategic Flow reviews</a>
           <a href="/strategic-flow-pricing.html">Services and pricing</a>
-          <a href="https://strategic-flow-audit.replit.app/" target="_blank" rel="noopener noreferrer">Free full audit</a>
+          <a href="https://audit.strategicflow.tech/" target="_blank" rel="noopener noreferrer">Free full audit</a>
         </nav>
       </div>
     </section>
@@ -413,7 +413,7 @@
     (function(){
       "use strict";
        var isMarketingHost=location.hostname==="strategicflow.tech"||location.hostname==="www.strategicflow.tech";
-       var apiBase=(isMarketingHost?"https://strategic-flow-audit.replit.app":location.origin)+"/api/presend";
+       var apiBase=(isMarketingHost?"https://audit.strategicflow.tech":location.origin)+"/api/presend";
        var endpoint=apiBase+"/links";
        var quotaEndpoint=apiBase+"/quota";
       var form=document.getElementById("presend-form");
@@ -616,7 +616,7 @@
          resultsBox.innerHTML=summary+
            "<div class=\"results-heading\"><h3>Detailed checks</h3><p>Copy stays in this browser</p></div>"+
            checks.map(renderCheck).join("")+
-           "<div class=\"next-cta\"><div><h3>The check is free. The full rebuild is the Decision Friction Review.</h3><p>See the paid review options, or use the separate full audit for subject, first-line, CTA, Guest Language CTA, and Filing Label Subject diagnosis.</p></div><div class=\"cta-links\"><a class=\"text-button\" href=\"/strategic-flow-pricing.html\">See the Decision Friction Review</a><a href=\"https://strategic-flow-audit.replit.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Run the separate free audit</a></div></div>";
+           "<div class=\"next-cta\"><div><h3>The check is free. The full rebuild is the Decision Friction Review.</h3><p>See the paid review options, or use the separate full audit for subject, first-line, CTA, Guest Language CTA, and Filing Label Subject diagnosis.</p></div><div class=\"cta-links\"><a class=\"text-button\" href=\"/strategic-flow-pricing.html\">See the Decision Friction Review</a><a href=\"https://audit.strategicflow.tech/\" target=\"_blank\" rel=\"noopener noreferrer\">Run the separate free audit</a></div></div>";
          resultsBox.hidden=false;
        }
       form.addEventListener("submit",async function(event){
