@@ -97,8 +97,8 @@
         },
         {
           "@type": "Question",
-          "name": "What is the domain rating (DR) of ToolIndex?",
-          "acceptedAnswer": { "@type": "Answer", "text": "ToolIndex is hosted on audit.strategicflow.tech. Its listing pages include a dofollow link to each listed product." }
+          "name": "What link attribute do ToolIndex listing pages use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The listing HTML includes a dofollow link to each listed product." }
         },
         {
           "@type": "Question",
@@ -1079,12 +1079,6 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
   <div class="dir-nav-panel-foot">ToolIndex © 2026 · Built by <a href="https://strategicflow.tech" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;">Strategic Flow</a></div>
 </div>
 
-<!-- DR AUTHORITY BANNER — update DR_BANNER_CONFIG in the <script> block below to change values -->
-<div class="dir-dr-banner" aria-label="Domain Rating verification">
-  <div class="dir-dr-banner-main">Most SaaS directories launch with DR&nbsp;0. This one launched with <span class="dir-dr-banner-accent" id="drBannerDR"></span></div>
-  <div class="dir-dr-banner-sub" id="drBannerSub"></div>
-</div>
-
 <!-- HERO -->
 <section class="dir-hero">
   <div class="dir-hero-tag">
@@ -1594,7 +1588,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
         <div class="dir-lu-icon">✅</div>
         <div class="dir-lu-name">Verified Founder</div>
         <div class="dir-lu-price">$9</div>
-        <div class="dir-lu-desc">Show buyers this listing is real and actively maintained. A permanent <strong style="color:#f59e0b;">✓ Verified Founder</strong> gold badge appears on your card and product page — no expiry, ever.</div>
+        <div class="dir-lu-desc">Show buyers this listing is real and actively maintained. A <strong style="color:#f59e0b;">✓ Verified Founder</strong> gold badge appears on your card and product page.</div>
         <button class="dir-lu-cta" onclick="startLevelUpCheckout('verified_badge')">Get Verified Founder →</button>
       </div>
 
@@ -1644,14 +1638,14 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
         <div class="dir-pricing-tier">✍ Guest Blog Post</div>
         <div class="dir-pricing-desc">You write it, we review and publish it with a link to your site.</div>
         <div class="dir-pricing-price-row"><span class="dir-pricing-amount">$29</span></div>
-        <div class="dir-pricing-period">One-time · No expiry</div>
+        <div class="dir-pricing-period">One-time</div>
         <a href="/grow" class="dir-pricing-cta" style="text-decoration:none;display:block;text-align:center;">Submit a Guest Post →</a>
       </div>
       <div class="dir-pricing-card">
         <div class="dir-pricing-tier">✦ Editorial Feature</div>
         <div class="dir-pricing-desc">A guided ToolIndex feature for founders who want an editorial story without writing a full draft.</div>
         <div class="dir-pricing-price-row"><span class="dir-pricing-amount">$99</span></div>
-        <div class="dir-pricing-period">One-time · Short intake · No expiry</div>
+        <div class="dir-pricing-period">One-time · Short intake</div>
         <a href="/grow#editorial-feature" class="dir-pricing-cta" style="text-decoration:none;display:block;text-align:center;">Start Editorial Feature →</a>
       </div>
     </div>
@@ -1754,7 +1748,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
     <summary class="dir-faq-q">What are all the paid options available for my listing?</summary>
     <p class="dir-faq-a">There are 7 paid options across two categories:<br><br>
     <strong>Visibility boosts</strong> — <strong>Daily Boost</strong> ($9, 24 h at #1), <strong>Weekly Feature</strong> ($19, 14 days with gold badge), <strong>Premium Listing</strong> ($29, 30 days with purple badge + top-3 placement).<br><br>
-    <strong>Ownership upgrades</strong> — <strong>Founder Pack</strong> ($49, 30-day Premium + unlimited Relaunches + priority brand carousel placement), <strong>Verified Badge</strong> ($9, permanent ✓ Verified badge on card and product page, no expiry), <strong>Teardown Spotlight Solo</strong> ($19, professional teardown of your landing page or email, published on ToolIndex within 48–72 h), <strong>Teardown Spotlight Pro</strong> ($49, everything in Solo + LinkedIn feature + Startup of the Week on the ToolIndex homepage).<br><br>
+    <strong>Ownership upgrades</strong> — <strong>Founder Pack</strong> ($49, 30-day Premium + unlimited Relaunches + priority brand carousel placement), <strong>Verified Badge</strong> ($9, ✓ Verified badge on card and product page), <strong>Teardown Spotlight Solo</strong> ($19, professional teardown of your landing page or email, published on ToolIndex within 48–72 h), <strong>Teardown Spotlight Pro</strong> ($49, everything in Solo + LinkedIn feature + Startup of the Week on the ToolIndex homepage).<br><br>
     Click <strong>⚡ Boost from $9</strong> on any listing card, or the <strong>✨ Boost This Listing</strong> panel on any individual product page, to access all options.</p>
   </details>
 </section>
@@ -1847,7 +1841,7 @@ html[lang="es"] .dir-collections-toggle-label-es{display:inline;}
       </div>
       <div class="dir-why-item">
         <span class="dir-why-icon">🆓</span>
-        <div><div class="dir-why-title">Free forever — no account required</div><div class="dir-why-desc">The base listing and backlink cost nothing. Optional paid placements exist but the core visibility is permanently free.</div></div>
+        <div><div class="dir-why-title">Free listing — no account required</div><div class="dir-why-desc">The base listing and backlink cost nothing. Optional paid placements are available for extra visibility.</div></div>
       </div>
     </div>
     <form class="dir-form" id="dirForm" onsubmit="submitListing(event)">
@@ -2531,15 +2525,6 @@ fetch('/api/blog/latest', {cache:'no-store'}).then(r=>r.json()).then(d=>{
 
 <script>
 // ── DR Authority Banner — UPDATE HERE MONTHLY after Ahrefs verification ──────
-// Change `dr` and `date` when the monthly check comes in. These are the ONLY
-// two places you need to edit. The banner HTML above reads from this object.
-const DR_BANNER_CONFIG = { dr: 86, date: 'September 2026' };
-(function(){
-  const drEl  = document.getElementById('drBannerDR');
-  const subEl = document.getElementById('drBannerSub');
-  if(drEl)  drEl.textContent  = 'DR\u00A0' + DR_BANNER_CONFIG.dr;
-  if(subEl) subEl.textContent = 'Verified by Ahrefs\u00A0\u00B7\u00A0' + DR_BANNER_CONFIG.date;
-})();
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const CAT_COLORS = {

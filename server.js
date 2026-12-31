@@ -1975,7 +1975,7 @@ h2{font-size:20px;font-weight:700;color:#fff;margin:40px 0 16px;letter-spacing:-
   ${faqHtml}
   <div class="cta-box">
     <h2>List your product — it's free</h2>
-    <p>Get a permanent dofollow backlink from a DR 86 domain. Instant approval, no review queue.</p>
+    <p>Get a free listing with a dofollow link on the listing page. Instant approval, no review queue.</p>
     <a class="cta-btn" href="/directory#submit">Submit your product →</a>
   </div>
   ${(() => {
@@ -1992,7 +1992,7 @@ h2{font-size:20px;font-weight:700;color:#fff;margin:40px 0 16px;letter-spacing:-
     </a>
   </div>`;
   })()}
-  <footer class="footer">ToolIndex · <a href="/directory">SaaS Directory</a> · Free dofollow backlinks · DR 86</footer>
+  <footer class="footer">ToolIndex · <a href="/directory">SaaS Directory</a> · Free product listings with dofollow links</footer>
 </div>
 </body>
 </html>`;
@@ -2043,7 +2043,7 @@ app.get('/directory/alternative-to-microlaunch', async (req, res) => {
     const schema = {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'MicroLaunch Alternatives — Submit Your SaaS Free | ToolIndex',
-      description:`${total}+ SaaS tools listed on ToolIndex with free DR 86 dofollow backlinks. No launch windows, no daily slots.`,
+      description:`${total}+ SaaS tools listed on ToolIndex with free dofollow links on listing pages. No launch windows, no daily slots.`,
       url:'https://audit.strategicflow.tech/directory/alternative-to-microlaunch',
       mainEntity:{'@type':'ItemList',name:'MicroLaunch Alternatives',itemListElement:schemaItems}
     };
@@ -2061,16 +2061,16 @@ app.get('/directory/alternative-to-microlaunch', async (req, res) => {
       <h2>Browse by category</h2><div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
       title:'MicroLaunch Alternatives (2025) — List Your SaaS Free | ToolIndex',
-      metaDesc:`Looking for MicroLaunch alternatives? ToolIndex lists ${total}+ SaaS tools with a free DR 86 dofollow backlink and instant approval — no launch windows, no daily caps.`,
+      metaDesc:`Looking for MicroLaunch alternatives? ToolIndex lists ${total}+ SaaS tools with a free dofollow link on each listing page and instant approval — no launch windows, no daily caps.`,
       canonical:'/directory/alternative-to-microlaunch',
       h1:'MicroLaunch Alternatives for SaaS Founders',
-      intro:`MicroLaunch has daily launch slots and editorial curation. ToolIndex doesn't. Submit any SaaS, app, or tool and it goes live immediately — no slots, no queues — with a permanent dofollow backlink from a DR 86 domain. ${total}+ products already listed.`,
+      intro:`MicroLaunch has daily launch slots and editorial curation. ToolIndex doesn't. Submit any SaaS, app, or tool and it goes live immediately — no slots, no queues — with a dofollow link on the listing page. ${total}+ products already listed.`,
       schema, body,
       faq: [
         {q:'What is MicroLaunch?', a:'MicroLaunch is a curated product launch platform with daily slots. Makers submit for editorial review; only a fixed number of products launch each day.'},
-        {q:'What makes ToolIndex different from MicroLaunch?', a:`ToolIndex has no daily slots, no curation queue, and no launch windows. Submit any SaaS or tool and it goes live instantly with a permanent dofollow backlink from a DR 86 domain.`},
+        {q:'What makes ToolIndex different from MicroLaunch?', a:`ToolIndex has no daily slots, no curation queue, and no launch windows. Submit any SaaS or tool and it goes live instantly with a dofollow link on the listing page.`},
         {q:'Does ToolIndex charge for listing?', a:'Basic listing is completely free and includes a dofollow backlink. Paid placements (Featured, Premium) offer additional visibility on the homepage and leaderboard.'},
-        {q:'Will my listing expire on ToolIndex?', a:'No. ToolIndex listings are permanent. The backlink stays live indefinitely — there is no renewal fee or expiry date.'},
+        {q:'Will I need to renew my free ToolIndex listing?', a:'The base listing has no renewal fee. Search engines decide whether and when to crawl or index a listing.'},
       ]
     }));
   } catch(err) {
@@ -2106,7 +2106,7 @@ app.get('/directory/alternative-to-uneed', async (req, res) => {
     const schema = {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Uneed Alternatives — List Your Product Free | ToolIndex',
-      description:`${total}+ tools listed on ToolIndex with free DR 86 dofollow backlinks and instant approval.`,
+      description:`${total}+ tools listed on ToolIndex with free dofollow links on listing pages and instant approval.`,
       url:'https://audit.strategicflow.tech/directory/alternative-to-uneed',
       mainEntity:{'@type':'ItemList',name:'Uneed Alternatives',itemListElement:schemaItems}
     };
@@ -2114,7 +2114,7 @@ app.get('/directory/alternative-to-uneed', async (req, res) => {
       .map(c=>`<a class="cat-link" href="/directory?category=${encodeURIComponent(c)}">${c}</a>`).join('');
     const body = `
       <h2>SaaS Directories Similar to Uneed</h2>
-      <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">${total}+ products already listed on ToolIndex with permanent dofollow backlinks.</p>
+      <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">${total}+ products already listed on ToolIndex with dofollow links on their listing pages.</p>
       <div class="grid">${dirsR.rows.map(listingCard).join('')}</div>
       <h2>Top Products on ToolIndex by Upvotes</h2>
       <div class="grid">${topR.rows.map(listingCard).join('')}</div>
@@ -2123,14 +2123,14 @@ app.get('/directory/alternative-to-uneed', async (req, res) => {
       <h2>Browse by category</h2><div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
       title:'Uneed Alternatives (2025) — List Your Product Free | ToolIndex',
-      metaDesc:`Looking for Uneed alternatives? ToolIndex lists ${total}+ SaaS and AI tools with free DR 86 dofollow backlinks. Instant approval, no editorial queue, no daily launch windows.`,
+      metaDesc:`Looking for Uneed alternatives? ToolIndex lists ${total}+ SaaS and AI tools with free dofollow links on listing pages. Instant approval, no editorial queue, no daily launch windows.`,
       canonical:'/directory/alternative-to-uneed',
       h1:'Uneed Alternatives for Product Founders',
-      intro:`Uneed runs daily curated launches. ToolIndex is different: submit your product and it's live in seconds — no curation, no daily slots, no editorial gatekeeping. Every listing gets a permanent dofollow backlink from a DR 86 domain. Currently ${total}+ products indexed.`,
+      intro:`Uneed runs daily curated launches. ToolIndex is different: submit your product and it's live in seconds — no curation, no daily slots, no editorial gatekeeping. Every listing page includes a dofollow link to the product. Currently ${total}+ products are listed.`,
       schema, body,
       faq: [
         {q:'What is Uneed?', a:'Uneed is a daily curated product launch platform. Products are reviewed by editors and featured on scheduled launch days, giving each product a limited window of visibility.'},
-        {q:'How is ToolIndex different from Uneed?', a:'ToolIndex provides instant, always-on listing with no editorial curation. Submissions are live within seconds and every product receives a permanent DR 86 dofollow backlink — no launch day, no expiry.'},
+        {q:'How is ToolIndex different from Uneed?', a:'ToolIndex provides listing without editorial curation. Submissions go live without a launch day, and listing pages include dofollow links to products.'},
         {q:'Can I list a product that was already on Uneed?', a:'Yes. There is no exclusivity restriction. Listing on ToolIndex in addition to Uneed multiplies your backlink profile and gives you a second indexed entry point.'},
         {q:'Does ToolIndex have upvoting like Uneed?', a:'Yes. Every listing on ToolIndex can be upvoted by visitors. Top-voted products appear on the leaderboard and the Startup of the Week spotlight.'},
       ]
@@ -2162,7 +2162,7 @@ app.get('/directory/best-developer-tools', async (req, res) => {
     const schema = {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:`Best Developer Tools (2025) — ${devCount} Vetted Products | ToolIndex`,
-      description:`${devCount} developer tools listed on ToolIndex with free DR 86 dofollow backlinks. Ranked by real upvotes.`,
+      description:`${devCount} developer tools listed on ToolIndex with free dofollow links on listing pages. Ranked by real upvotes.`,
       url:'https://audit.strategicflow.tech/directory/best-developer-tools',
       mainEntity:{'@type':'ItemList',name:'Best Developer Tools',itemListElement:schemaItems}
     };
@@ -2171,27 +2171,27 @@ app.get('/directory/best-developer-tools', async (req, res) => {
     const body = `
       <h2>Developer Tools on ToolIndex (${devCount} total)</h2>
       <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">
-        Every listing includes a free dofollow backlink from a DR 86 domain. Ranked by real visitor upvotes.
+        Every listing page includes a free dofollow link to the product. Ranked by real visitor upvotes.
       </p>
       <div class="grid">${devTools.map(listingCard).join('')}</div>
       <h2>About ToolIndex</h2>
       <p style="font-size:14px;color:#94a3b8;line-height:1.7;max-width:680px;margin-bottom:24px;">
-        ToolIndex is a free SaaS directory with ${allTotal}+ active listings across all categories. Every submission gets a permanent dofollow backlink — no editorial queue, no paid approval. <a href="/directory">View the full directory →</a>
+        ToolIndex is a free SaaS directory with ${allTotal}+ active listings across all categories. Listing pages include dofollow links to products — no editorial queue or paid approval. <a href="/directory">View the full directory →</a>
       </p>
       <h2>Browse other categories</h2>
       <div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
       title:`Best Developer Tools (2025) — ${devCount} Vetted Products | ToolIndex`,
-      metaDesc:`Browse ${devCount} developer tools on ToolIndex — APIs, databases, code editors, and dev infrastructure. Free DR 86 dofollow backlinks for every listing. Ranked by real upvotes.`,
+      metaDesc:`Browse ${devCount} developer tools on ToolIndex — APIs, databases, code editors, and dev infrastructure. Free dofollow links on listing pages. Ranked by real upvotes.`,
       canonical:'/directory/best-developer-tools',
       h1:'Best Developer Tools — ToolIndex Directory',
-      intro:`${devCount} developer tools are indexed on ToolIndex across categories including databases, APIs, code editors, and infrastructure. Every listing carries a permanent dofollow backlink from a DR 86 domain. Rankings reflect real visitor upvotes — no algorithmic boosts.`,
+      intro:`${devCount} developer tools are listed on ToolIndex across categories including databases, APIs, code editors, and infrastructure. Every listing page includes a dofollow link to the product. Rankings reflect real visitor upvotes — no algorithmic boosts.`,
       schema, body,
       faq: [
         {q:'What counts as a developer tool?', a:`Developer tools on ToolIndex include APIs, databases, code editors, CI/CD pipelines, developer infrastructure, testing frameworks, and any software primarily used to build other software. There are currently ${devCount} listed.`},
         {q:'How are developer tools ranked on ToolIndex?', a:'Rankings are determined by real visitor upvotes. Any logged-in visitor can upvote a product once. The leaderboard updates in real time.'},
-        {q:'Can I list an open-source developer tool?', a:'Yes. Open-source tools are welcome. ToolIndex lists free, freemium, and paid products across all pricing models. Every listing gets the same DR 86 dofollow backlink.'},
-        {q:'Does listing a developer tool on ToolIndex help with SEO?', a:'Yes. Each listing page is a unique URL with schema.org markup and a canonical link. The dofollow backlink from the DR 86 domain passes link equity to your product site.'},
+        {q:'Can I list an open-source developer tool?', a:'Yes. Open-source tools are welcome. ToolIndex lists free, freemium, and paid products across all pricing models. Listing pages include dofollow links to products.'},
+        {q:'Does listing a developer tool on ToolIndex help with SEO?', a:'Each listing page has a unique URL with structured product data and a canonical link. Listing pages include a dofollow link to the product site; search visibility is not guaranteed.'},
       ]
     }));
   } catch(err) {
@@ -2227,7 +2227,7 @@ app.get('/directory/alternative-to-product-hunt', async (req, res) => {
     const schema = {
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'Product Hunt Alternatives for SaaS Founders | ToolIndex',
-      description: `${total}+ SaaS tools and directories listed on ToolIndex, a free DR 86 directory with instant approval.`,
+      description: `${total}+ SaaS tools and directories listed on ToolIndex, a free directory with instant approval.`,
       url: 'https://audit.strategicflow.tech/directory/alternative-to-product-hunt',
       mainEntity: { '@type': 'ItemList', name: 'Product Hunt Alternatives', itemListElement: schemaItems }
     };
@@ -2238,7 +2238,7 @@ app.get('/directory/alternative-to-product-hunt', async (req, res) => {
     const body = `
       <h2>SaaS Directories Similar to Product Hunt</h2>
       <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">
-        ${total}+ products already listed on ToolIndex. Each gets a permanent dofollow backlink from a DR 86 domain — no launch window, no expiry.
+        ${total}+ products already listed on ToolIndex. Listing pages include dofollow links to products — no launch window.
       </p>
       <div class="grid">${dirs.map(listingCard).join('')}</div>
       <h2>Top Products on ToolIndex</h2>
@@ -2252,14 +2252,14 @@ app.get('/directory/alternative-to-product-hunt', async (req, res) => {
 
     res.send(dirSeoPage({
       title: 'Product Hunt Alternatives (2025) — List Your SaaS Free | ToolIndex',
-      metaDesc: `Looking for Product Hunt alternatives? ToolIndex lists ${total}+ SaaS products with free dofollow backlinks from a DR 86 domain. Instant approval, no review queue.`,
+      metaDesc: `Looking for Product Hunt alternatives? ToolIndex lists ${total}+ SaaS products with free dofollow links on listing pages. Instant approval, no review queue.`,
       canonical: '/directory/alternative-to-product-hunt',
       h1: 'Product Hunt Alternatives for SaaS Founders',
-      intro: `Product Hunt isn't the only place to get your product seen. ToolIndex is an indexed SaaS directory with ${total}+ listings, a DR 86 domain rating, and permanent dofollow backlinks for every submission — no launch windows, no daily queues.`,
+      intro: `Product Hunt isn't the only place to get your product seen. ToolIndex is a SaaS directory with ${total}+ listings and dofollow links on listing pages — no launch windows or daily queues.`,
       schema, body,
       faq: [
         {q:'What is Product Hunt?', a:'Product Hunt is a community-driven platform where makers submit products for daily rankings. Top products appear on the homepage for 24 hours and can drive significant early traffic.'},
-        {q:'Why list on ToolIndex instead of — or in addition to — Product Hunt?', a:'Product Hunt visibility lasts 24 hours. ToolIndex visibility is permanent: your listing stays indexed with a dofollow backlink from a DR 86 domain indefinitely, compounding SEO value over time.'},
+        {q:'Why list on ToolIndex instead of — or in addition to — Product Hunt?', a:'Product Hunt is built around launch-day visibility. ToolIndex offers a public product listing with a dofollow link and upvote-based discovery.'},
         {q:'Is the backlink from ToolIndex actually dofollow?', a:'Yes. All listing links on ToolIndex are dofollow. There is no nofollow attribute and no sponsored tag. The link passes full link equity to your product domain.'},
         {q:'How long does it take to go live on ToolIndex?', a:'Submissions are reviewed and go live within seconds. There is no editorial queue and no launch day scheduling.'},
       ]
@@ -2298,7 +2298,7 @@ app.get('/directory/best-ai-marketing-tools', async (req, res) => {
     const schema = {
       '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'Best AI Marketing Tools | ToolIndex Directory',
-      description: `${total}+ AI and marketing tools listed on ToolIndex with free DR 86 dofollow backlinks.`,
+      description: `${total}+ AI and marketing tools listed on ToolIndex with free dofollow links on listing pages.`,
       url: 'https://audit.strategicflow.tech/directory/best-ai-marketing-tools',
       mainEntity: { '@type': 'ItemList', name: 'Best AI Marketing Tools', itemListElement: schemaItems }
     };
@@ -2323,15 +2323,15 @@ app.get('/directory/best-ai-marketing-tools', async (req, res) => {
 
     res.send(dirSeoPage({
       title: 'Best AI Marketing Tools (2025) — Vetted Directory | ToolIndex',
-      metaDesc: `Browse ${total}+ AI and marketing tools on ToolIndex. Free submissions, DR 86 dofollow backlinks, real user upvotes. Discover the top AI tools for marketers.`,
+      metaDesc: `Browse ${total}+ AI and marketing tools on ToolIndex. Free submissions, dofollow links on listing pages, real user upvotes. Discover the top AI tools for marketers.`,
       canonical: '/directory/best-ai-marketing-tools',
       h1: 'Best AI Marketing Tools — ToolIndex Directory',
-      intro: `${total}+ AI and marketing tools are indexed on ToolIndex. Every listing includes a permanent dofollow backlink from a DR 86 domain. This page shows top-voted tools from the AI Tools and Marketing categories, ranked by real visitor upvotes.`,
+      intro: `${total}+ AI and marketing tools are listed on ToolIndex. Each listing page includes a dofollow link to the product. This page shows top-voted tools from the AI Tools and Marketing categories, ranked by real visitor upvotes.`,
       schema, body,
       faq: [
         {q:'What are the best AI marketing tools in 2025?', a:`The top-voted AI marketing tools on ToolIndex are ranked by real visitor upvotes across ${total}+ AI and marketing products. Current leaders span copywriting, SEO, social scheduling, and analytics automation.`},
         {q:'What is the difference between an AI tool and a marketing tool?', a:'AI tools use machine learning models to automate or enhance tasks. Marketing tools focus specifically on acquisition, engagement, or retention. Many products overlap both — ToolIndex lists them under both AI Tools and Marketing.'},
-        {q:'Can I list an AI marketing tool for free?', a:'Yes. Submission is free and instant. Every listing gets a permanent dofollow backlink from a DR 86 domain with no review queue and no expiry.'},
+        {q:'Can I list an AI marketing tool for free?', a:'Yes. Submission is free and instant. Listing pages include dofollow links to products, with no review queue.'},
         {q:'Do AI tools get better placement on ToolIndex?', a:'No. All categories are treated equally. Rankings are based solely on real visitor upvotes. Paid Featured and Premium tiers offer additional homepage placement, but vote rankings are never modified by payment.'},
       ]
     }));
@@ -2381,7 +2381,7 @@ app.get('/directory/best-saas-directories', async (req, res) => {
       <div class="grid">${dirs.map(listingCard).join('')}</div>
       <h2>About ToolIndex</h2>
       <p style="font-size:14px;color:#94a3b8;line-height:1.7;max-width:680px;margin-bottom:24px;">
-        ToolIndex is a free SaaS directory with ${allTotal}+ active listings and a Domain Rating of 86. Every submission gets a permanent dofollow backlink — no editorial queue, no paid approval, no expiry.
+        ToolIndex is a free SaaS directory with ${allTotal}+ active listings. Listing pages include dofollow links to products — no editorial queue or paid approval.
         It supports upvoting, leaderboard rankings, and claimed owner profiles. <a href="/directory">View the full directory →</a>
       </p>
       <h2>Browse other categories</h2>
@@ -2390,14 +2390,14 @@ app.get('/directory/best-saas-directories', async (req, res) => {
 
     res.send(dirSeoPage({
       title: 'Best SaaS Directories to Submit Your Product (2025) | ToolIndex',
-      metaDesc: `The definitive list of ${dirCount} SaaS directories listed on ToolIndex. Submit your product for free exposure and DR 86 dofollow backlinks. Instant approval.`,
+      metaDesc: `The definitive list of ${dirCount} SaaS directories listed on ToolIndex. Submit your product for free exposure and dofollow links on listing pages. Instant approval.`,
       canonical: '/directory/best-saas-directories',
       h1: 'Best SaaS Directories to Submit Your Product',
       intro: `Submitting your SaaS to directories is one of the highest-leverage, lowest-cost distribution moves available. This page lists ${dirCount} directories indexed on ToolIndex — each a real platform where founders can submit their products for visibility and backlinks.`,
       schema, body,
       faq: [
         {q:'Why should I submit my SaaS to multiple directories?', a:'Each directory submission creates a new backlink from a distinct domain, diversifying your link profile. More indexed entry points also increase the surface area where buyers can discover your product organically.'},
-        {q:'Which SaaS directories give dofollow backlinks?', a:`ToolIndex gives a dofollow backlink from a DR 86 domain on every free submission. Each of the ${dirCount} directories listed on ToolIndex is also indexed with its own dofollow link.`},
+        {q:'Which SaaS directories give dofollow backlinks?', a:`ToolIndex listing pages include dofollow links to products. Each of the ${dirCount} directories listed on ToolIndex has its own public listing page.`},
         {q:'How do I submit my product to ToolIndex?', a:'Click "Submit your product" on the ToolIndex directory homepage, fill in your product name, URL, category, and description. The listing goes live instantly — no account creation required.'},
         {q:'Are the directories listed on this page real, active platforms?', a:`Yes. Every directory on this page is actively indexed on ToolIndex and verified as reachable. Dead or parked domains are removed from the listing database.`},
       ]
@@ -2433,9 +2433,9 @@ app.get('/directory/best-design-tools', async (req, res) => {
     };
     const faq = [
       {q:'What are the best design tools for SaaS in 2025?', a:`The highest-voted design tools on ToolIndex include Figma, Canva, and Framer. Rankings are based on real visitor upvotes across ${count} design products listed on the directory.`},
-      {q:'Is Figma free to use?', a:'Figma offers a free tier with core UI/UX design and prototyping features. It is listed on ToolIndex with a permanent dofollow backlink from DR 86.'},
+      {q:'Is Figma free to use?', a:'Figma offers a free tier with core UI/UX design and prototyping features. Its listing page on ToolIndex includes a dofollow link to Figma.'},
       {q:'What is the difference between Figma and Framer?', a:'Figma focuses on collaborative UI/UX design and prototyping; Framer adds no-code website publishing with advanced animations. Both are listed and upvoted on ToolIndex.'},
-      {q:'Can I list a design tool on ToolIndex for free?', a:'Yes. Listing is free and instant — no review queue. Every submission receives a permanent dofollow backlink from a DR 86 domain.'},
+      {q:'Can I list a design tool on ToolIndex for free?', a:'Yes. Listing is free and instant — no review queue. Listing pages include dofollow links to products.'},
     ];
     const catLinks = ['AI Tools','Productivity','Marketing','Developer Tools','Analytics','No-Code']
       .map(c=>`<a class="cat-link" href="/directory?category=${encodeURIComponent(c)}">${c}</a>`).join('');
@@ -2446,7 +2446,7 @@ app.get('/directory/best-design-tools', async (req, res) => {
       <div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
       title:`Best Design Tools for SaaS & Startups (2025) | ToolIndex`,
-      metaDesc:`Browse ${count} design tools ranked by real votes on ToolIndex. Figma, Canva, Framer and more — get a free DR 86 backlink when you list yours.`,
+      metaDesc:`Browse ${count} design tools ranked by real votes on ToolIndex. Figma, Canva, Framer and more — free listing with a dofollow link to your product.`,
       canonical:'/directory/best-design-tools',
       h1:'Best Design Tools for SaaS & Startups',
       intro:`Design is product. This page ranks ${count} design tools indexed on ToolIndex by real visitor upvotes — covering UI/UX, graphic design, prototyping, and no-code builders used by SaaS teams worldwide.`,
@@ -2480,7 +2480,7 @@ app.get('/directory/best-productivity-saas', async (req, res) => {
     };
     const faq = [
       {q:'What are the best productivity SaaS tools in 2025?', a:`The top-voted productivity tools on ToolIndex include Notion, Airtable, and Linear. Rankings reflect real visitor upvotes across ${count} productivity products.`},
-      {q:'What makes a productivity tool worth listing on a SaaS directory?', a:'A listing on ToolIndex provides a permanent dofollow backlink from a DR 86 domain, improving search discoverability. Submission is free and instant.'},
+      {q:'What makes a productivity tool worth listing on a SaaS directory?', a:'A ToolIndex listing page includes a dofollow link to the product. Submission is free and instant; search discoverability is not guaranteed.'},
       {q:'Is Notion a productivity or collaboration tool?', a:'Notion spans both categories — it is listed under Productivity on ToolIndex and includes note-taking, databases, wikis, and project management in one workspace.'},
       {q:'How many productivity tools are indexed on ToolIndex?', a:`ToolIndex currently indexes ${count} active productivity tools. The count updates in real time as founders submit new products.`},
     ];
@@ -2493,7 +2493,7 @@ app.get('/directory/best-productivity-saas', async (req, res) => {
       <div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
       title:`Best Productivity SaaS Tools (2025) | ToolIndex`,
-      metaDesc:`Browse ${count} productivity SaaS tools ranked by real user votes on ToolIndex. Notion, Airtable, Linear and more — free DR 86 backlink when you submit.`,
+      metaDesc:`Browse ${count} productivity SaaS tools ranked by real user votes on ToolIndex. Notion, Airtable, Linear and more — free listing with a dofollow link.`,
       canonical:'/directory/best-productivity-saas',
       h1:'Best Productivity SaaS Tools',
       intro:`Productivity tools are the backbone of every SaaS stack. This page ranks ${count} productivity tools indexed on ToolIndex by real visitor upvotes — from project management and note-taking to async collaboration and workflow automation.`,
@@ -2521,13 +2521,13 @@ app.get('/directory/alternative-to-saashub', async (req, res) => {
     const schema = {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Alternative to SaaSHub | ToolIndex',
-      description:`ToolIndex is a free SaaS directory with ${count}+ listings and DR 86 dofollow backlinks. A focused alternative to SaaSHub for product discovery.`,
+      description:`ToolIndex is a free SaaS directory with ${count}+ listings and dofollow links on listing pages. A focused alternative to SaaSHub for product discovery.`,
       url:'https://audit.strategicflow.tech/directory/alternative-to-saashub',
       mainEntity:{'@type':'ItemList',name:'Top Listed Products on ToolIndex',itemListElement:schemaItems}
     };
     const faq = [
       {q:'What is SaaSHub?', a:'SaaSHub is a software discovery platform that aggregates SaaS products and their alternatives. It is primarily a browsing resource for buyers evaluating tools.'},
-      {q:'What makes ToolIndex different from SaaSHub?', a:'ToolIndex provides a permanent dofollow backlink from a DR 86 domain with instant approval and no review queue. Unlike SaaSHub, backlink quality is a core product value — not a paid add-on.'},
+      {q:'What makes ToolIndex different from SaaSHub?', a:'ToolIndex provides a free listing with a dofollow link on the listing page, instant publication, and no review queue.'},
       {q:'Is ToolIndex free to submit to?', a:`Yes. Basic listing on ToolIndex is free and includes a dofollow backlink. Optional paid placements offer additional visibility among ${count}+ active products.`},
       {q:'Does ToolIndex have structured data on listing pages?', a:'Yes. Every individual product page on ToolIndex includes schema.org markup (SoftwareApplication, BreadcrumbList) for better search engine parsing.'},
     ];
@@ -2535,16 +2535,16 @@ app.get('/directory/alternative-to-saashub', async (req, res) => {
       .map(c=>`<a class="cat-link" href="/directory?category=${encodeURIComponent(c)}">${c}</a>`).join('');
     const body = `
       <h2>Top Products on ToolIndex (${count} total)</h2>
-      <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">Ranked by real visitor upvotes. Every product listed gets a permanent dofollow backlink from DR 86.</p>
+      <p style="font-size:13px;color:#94a3b8;margin-bottom:20px;">Ranked by real visitor upvotes. Listing pages include dofollow links to products.</p>
       <div class="grid">${tools.map(listingCard).join('')}</div>
       <h2>Browse by category</h2>
       <div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
-      title:`Alternative to SaaSHub — Free SaaS Directory with DR 86 Backlinks | ToolIndex`,
-      metaDesc:`ToolIndex is a focused alternative to SaaSHub: ${count}+ SaaS products listed, real upvote rankings, and a permanent dofollow backlink from DR 86. Free submission.`,
+      title:`Alternative to SaaSHub — Free SaaS Directory | ToolIndex`,
+      metaDesc:`ToolIndex is a focused alternative to SaaSHub: ${count}+ SaaS products listed, real upvote rankings, and dofollow links on listing pages. Free submission.`,
       canonical:'/directory/alternative-to-saashub',
       h1:'Alternative to SaaSHub',
-      intro:`SaaSHub aggregates software products for buyers. ToolIndex is built for founders: ${count}+ products listed, real visitor upvotes, and a permanent dofollow backlink from a DR 86 domain for every submission — free, no review queue, no expiry.`,
+      intro:`SaaSHub aggregates software products for buyers. ToolIndex is built for founders: ${count}+ products listed, real visitor upvotes, and dofollow links on listing pages — free, no review queue.`,
       schema, body, faq
     }));
   } catch(err) { console.error('[dir-seo/alternative-to-saashub]',err.message); res.redirect('/directory'); }
@@ -2571,13 +2571,13 @@ app.get('/directory/alternative-to-futurepedia', async (req, res) => {
     const schema = {
       '@context':'https://schema.org','@type':'CollectionPage',
       name:'Alternative to Futurepedia | ToolIndex',
-      description:`ToolIndex lists ${aiCount} AI tools alongside ${total}+ SaaS products. Ranked by real votes, with free DR 86 backlinks.`,
+      description:`ToolIndex lists ${aiCount} AI tools alongside ${total}+ SaaS products. Ranked by real votes, with free dofollow links on listing pages.`,
       url:'https://audit.strategicflow.tech/directory/alternative-to-futurepedia',
       mainEntity:{'@type':'ItemList',name:'Top AI Tools on ToolIndex',itemListElement:schemaItems}
     };
     const faq = [
       {q:'What is Futurepedia?', a:'Futurepedia is an AI tools directory that lists AI-powered software products. It focuses exclusively on the AI market and is browsed primarily by buyers evaluating AI tools.'},
-      {q:'What makes ToolIndex different from Futurepedia?', a:`ToolIndex covers all SaaS categories alongside ${aiCount} AI tools, and provides a dofollow backlink from a DR 86 domain for every free listing. Futurepedia focuses exclusively on AI and does not guarantee backlinks.`},
+      {q:'What makes ToolIndex different from Futurepedia?', a:`ToolIndex covers all SaaS categories alongside ${aiCount} AI tools, and listing pages include dofollow links to products. Futurepedia focuses exclusively on AI.`},
       {q:'Can I list an AI tool on ToolIndex?', a:`Yes. AI Tools is one of the largest categories on ToolIndex with ${aiCount} active listings. Submission is free and instant — no review, no editorial queue.`},
       {q:'Does ToolIndex rank AI tools?', a:'Yes. AI tools are ranked by real visitor upvotes. The top-voted AI tool by weekly votes appears on the leaderboard at the top of the directory homepage.'},
     ];
@@ -2590,11 +2590,11 @@ app.get('/directory/alternative-to-futurepedia', async (req, res) => {
       <h2>Browse other categories</h2>
       <div class="cat-links">${catLinks}</div>`;
     res.send(dirSeoPage({
-      title:`Alternative to Futurepedia — AI Tools Directory with DR 86 Backlinks | ToolIndex`,
-      metaDesc:`ToolIndex lists ${aiCount} AI tools alongside ${total}+ SaaS products. Real upvote rankings, free DR 86 dofollow backlinks. A multi-category alternative to Futurepedia.`,
+      title:`Alternative to Futurepedia — AI Tools Directory | ToolIndex`,
+      metaDesc:`ToolIndex lists ${aiCount} AI tools alongside ${total}+ SaaS products. Real upvote rankings and free dofollow links on listing pages. A multi-category alternative to Futurepedia.`,
       canonical:'/directory/alternative-to-futurepedia',
       h1:'Alternative to Futurepedia',
-      intro:`Futurepedia lists AI tools for buyers. ToolIndex lists ${aiCount} AI tools plus ${total}+ SaaS products across every category — and gives every founder a permanent dofollow backlink from a DR 86 domain, free, with instant approval.`,
+      intro:`Futurepedia lists AI tools for buyers. ToolIndex lists ${aiCount} AI tools plus ${total}+ SaaS products across every category, with free listings and instant approval.`,
       schema, body, faq
     }));
   } catch(err) { console.error('[dir-seo/alternative-to-futurepedia]',err.message); res.redirect('/directory'); }
@@ -2705,7 +2705,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
   <p class="url">🔗 ${esc(d.url)}</p>
   <hr class="divider"/>
   <p class="cta-title">Is this your product?</p>
-  <p class="cta-sub">Claim this listing to publish it on ToolIndex, correct the description, add your logo, and get a permanent dofollow backlink from strategicflow.tech.</p>
+  <p class="cta-sub">Claim this listing to publish it on ToolIndex, correct the description, add your logo, and get a dofollow link to your product.</p>
   <a href="/directory?claim=${d.id}" class="btn-claim">Claim &amp; publish free →</a>
 </div>
 </body>
@@ -2933,7 +2933,7 @@ h1{font-size:24px;font-weight:800;color:#fff;margin-bottom:8px}
           <span class="pp-tier-row-price">$49</span>
         </button>
         <button type="button" class="pp-tier-row" onclick="ppCheckout('verified_badge')">
-          <span class="pp-tier-row-left"><span class="pp-tier-row-icon">✅</span><span><span class="pp-tier-row-name">Verified Founder</span><span class="pp-tier-row-desc">Gold ✓ Verified Founder badge — permanent, no expiry</span></span></span>
+          <span class="pp-tier-row-left"><span class="pp-tier-row-icon">✅</span><span><span class="pp-tier-row-name">Verified Founder</span><span class="pp-tier-row-desc">Gold ✓ Verified Founder badge</span></span></span>
           <span class="pp-tier-row-price">$9</span>
         </button>
         <button type="button" class="pp-tier-row" onclick="ppCheckout('teardown_solo')">
@@ -3483,7 +3483,7 @@ main{margin-top:72px;padding:24px 24px 80px;max-width:680px;margin-left:auto;mar
   ${aiTransparencyHtml}
 
   <div class="attribution">
-    Listed on <a href="/directory">ToolIndex</a> — free SaaS directory · DR 86 dofollow backlink
+    Listed on <a href="/directory">ToolIndex</a> — free SaaS directory · dofollow link to your product
   </div>
 </main>
 
@@ -4858,7 +4858,7 @@ ${previewCardHtml}
 <ul style="margin:0 0 20px;padding-left:20px;font-size:14px;color:#374151;line-height:1.85;">
 ${checkList}
 </ul>
- <p>Claiming gives you control of the page: correct the wording, add the public publication link (for example your Product Hunt, Uneed, or launch page), and complete the remaining details yourself. It also keeps the permanent dofollow backlink from <strong>strategicflow.tech</strong>.</p>
+ <p>Claiming gives you control of the page: correct the wording, add the public publication link (for example your Product Hunt, Uneed, or launch page), and complete the remaining details yourself. The listing page includes a dofollow link to your product.</p>
 <p>This is free. There is no subscription or payment required.</p>
 <p style="margin:28px 0;"><a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:13px 28px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Take ownership of ${safeName}'s profile &rarr;</a></p>
 <p>If you are not the right person, forwarding this note to whoever manages ${safeName} is enough.</p>
@@ -4885,7 +4885,7 @@ ${buildUnsubFooterHtml(email || '')}
   textParts.push(
     '',
      `Claiming gives you control of the page: correct the wording, add the public publication link (for example your Product Hunt, Uneed, or launch page), and complete the remaining details yourself.`,
-    `It also keeps the permanent dofollow backlink from strategicflow.tech.`,
+    `The listing page includes a dofollow link to your product.`,
     '',
     'This is free. There is no subscription or payment required.',
     '',
@@ -4921,7 +4921,7 @@ function buildClaimFollowupEmail(name, listingUrl, email) {
    <ul style="margin:0 0 22px;padding-left:20px;color:#334155;line-height:1.9;">
      <li>replace inference with your own positioning and facts;</li>
      <li>control the logo and destination links attached to the profile;</li>
-     <li>keep the permanent DR 86 dofollow backlink from strategicflow.tech.</li>
+     <li>keep the dofollow link to your product on the listing page.</li>
    </ul>
    <p>This is free. No subscription. No payment. Just ownership of the page that represents your product.</p>
    <p style="margin:26px 0 10px;"><a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#06131d;padding:14px 30px;text-decoration:none;font-weight:800;border-radius:7px;font-size:15px;">Close the ownership gap &rarr;</a></p>
@@ -4940,7 +4940,7 @@ The description, facts, logo and links remain an approximation while your produc
 Claiming closes that gap. In about 60 seconds, you can:
 ✓ Replace inference with your own positioning and facts
 ✓ Control the logo and destination links attached to the profile
-✓ Keep the permanent DR 86 dofollow backlink from strategicflow.tech
+✓ Keep the dofollow link to your product on the listing page
 
 This is free. No subscription. No payment. Just ownership of the page that represents your product.
 
@@ -4965,7 +4965,7 @@ function buildClaimFinalFollowupEmail(name, listingUrl, email) {
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#1a1a2e;line-height:1.7;font-size:15px;">
 <p>Hi,</p>
 <p>This is my last note about <strong>${safeName}'s ToolIndex profile</strong> unless you claim or reply.</p>
-<p>The profile is still private and unclaimed. Taking ownership lets your team correct the wording, links and logo, while keeping the permanent dofollow backlink from strategicflow.tech.</p>
+<p>The profile is still private and unclaimed. Taking ownership lets your team correct the wording, links and logo. The listing page includes a dofollow link to your product.</p>
 <p style="margin:28px 0;"><a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:14px 32px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Take ownership of ${safeName}'s profile &rarr;</a></p>
 <p style="font-size:13px;color:#6b7280;">Claiming is free. If the profile is already accurate, no action is needed.</p>
 <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">strategic-flow-audit.replit.app/directory</a><br>Tenerife, Spain</p>
@@ -4974,7 +4974,7 @@ ${buildUnsubFooterHtml(email || '')}</div>`;
 
 This is my last note about ${name}'s ToolIndex profile unless you claim or reply.
 
-The profile is still private and unclaimed. Taking ownership lets your team correct the wording, links and logo, while keeping the permanent dofollow backlink from strategicflow.tech.
+The profile is still private and unclaimed. Taking ownership lets your team correct the wording, links and logo. The listing page includes a dofollow link to your product.
 
 Take ownership of ${name}'s profile: ${listingUrl}
 
@@ -5774,7 +5774,7 @@ function buildImportedDraftClaimEmail(listing) {
   <ul style="margin:0;padding-left:20px;color:#374151;line-height:1.8;">
     <li>The description and product facts</li>
     <li>The logo and links attached to the profile</li>
-    <li>A permanent dofollow backlink from strategicflow.tech</li>
+    <li>A dofollow link to your product on the listing page</li>
   </ul>
 </div>
 <p style="margin:28px 0;"><a href="${listingUrl}" style="display:inline-block;background:#00bfb4;color:#06201f;padding:13px 24px;text-decoration:none;font-weight:700;border-radius:7px;font-size:15px;">Take ownership of ${safeName}'s draft &rarr;</a></p>
@@ -5792,7 +5792,7 @@ ${buildUnsubFooterHtml(listing.contact_email || '')}
     'What you control:',
     '- The description and product facts',
     '- The logo and links attached to the profile',
-    '- A permanent dofollow backlink from strategicflow.tech',
+    '- A dofollow link to your product on the listing page',
     '',
     `Take ownership of ${listing.name}'s draft: ${listingUrl}`,
     '',
@@ -6506,7 +6506,7 @@ The painful part of a Product Hunt launch is usually not the launch day itself. 
 I found {{app_name}} in Product Hunt and created a private ToolIndex draft for it. You have three simple options:
 
 • Claim the draft — correct the description, add the right logo and control how the page represents your product.
-• Keep the free listing — get a permanent dofollow backlink from a DR 86 domain, plus category and leaderboard visibility.
+• Keep the free listing — its page includes a dofollow link to your product, plus category and leaderboard visibility.
 • Add optional visibility later — featured placement can put the product in front of more founders, but it is not required.
 
 There is no payment or account required to claim the draft or keep the free listing. The important part is not leaving the product invisible after its launch window closes.
@@ -6525,7 +6525,7 @@ After a Product Hunt launch, the visibility problem usually starts when the laun
 I found {{app_name}} in Product Hunt and created a private ToolIndex draft. You can:
 
 • Claim it and correct the product facts, description and logo.
-• Keep the free listing with a permanent dofollow backlink from a DR 86 domain.
+• Keep the free listing with a dofollow link to your product on its listing page.
 • Gain category, upvote and leaderboard visibility, with optional featured placement if you want more exposure later.
 
 Claiming and the free listing cost nothing. The page stays private until you decide how it should represent {{app_name}}.
@@ -6541,7 +6541,7 @@ Strategic Flow / ToolIndex`,
 
 Following up because the costly part of a launch is often the quiet period after it: people can still be looking for the problem {{app_name}} solves, but the launch page is no longer putting the product in front of them.
 
-The ToolIndex draft is still available. Claim it to control the page, keep the free DR 86 dofollow backlink and appear in the relevant category and leaderboard. Optional featured visibility is available later, but the free listing is enough to start.
+The ToolIndex draft is still available. Claim it to control the page, keep the free listing and its dofollow link, and appear in the relevant category and leaderboard. Optional featured visibility is available later.
 
 Review the draft: {{listing_url}}
 
@@ -8634,26 +8634,26 @@ app.post('/admin/run-followup2-batch', async (req, res) => {
           `https://strategic-flow-audit.replit.app/directory/${slug}`;
         const name = listing.name;
         const subject =
-          `${name} is missing a DR 86 backlink every day it stays unclaimed`;
+          `${name}'s ToolIndex listing is ready to claim`;
         const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#1a1a2e;line-height:1.7;font-size:15px;">
  <p>Hi,</p>
- <p>Two weeks ago we built <strong>${name}'s full ToolIndex profile</strong>. It's still unclaimed — which means it's still missing a permanent <strong>DR 86 dofollow backlink</strong> from strategicflow.tech.</p>
+ <p>We prepared a ToolIndex listing for <strong>${name}</strong>. It is still unclaimed, so your team can review the description, links, and logo.</p>
  <p style="background:#fff8ed;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:14px;color:#92400e;margin:20px 0;">
-   Every week unclaimed = a week your competitors are building domain authority you're not.
+    Claim the listing to review and edit the public product details.
  </p>
  <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;">Here's what claiming actually gives you:</p>
  <table style="width:100%;border-collapse:collapse;margin:0 0 24px;font-size:14px;">
    <tr style="border-bottom:1px solid #e5e7eb;">
-     <td style="padding:10px 0;color:#374151;"><strong>✓ DR 86 dofollow backlink</strong></td>
-     <td style="padding:10px 0;color:#6b7280;text-align:right;">permanent, free</td>
+      <td style="padding:10px 0;color:#374151;"><strong>✓ Dofollow link to your product</strong></td>
+      <td style="padding:10px 0;color:#6b7280;text-align:right;">shown on the listing page</td>
    </tr>
    <tr style="border-bottom:1px solid #e5e7eb;">
      <td style="padding:10px 0;color:#374151;"><strong>✓ Edit your profile</strong></td>
      <td style="padding:10px 0;color:#6b7280;text-align:right;">description, logo, links</td>
    </tr>
    <tr style="border-bottom:1px solid #e5e7eb;">
-     <td style="padding:10px 0;color:#374151;"><strong>✓ Appear in AI answers</strong></td>
-     <td style="padding:10px 0;color:#6b7280;text-align:right;">Perplexity, ChatGPT</td>
+      <td style="padding:10px 0;color:#374151;"><strong>✓ Public product listing</strong></td>
+      <td style="padding:10px 0;color:#6b7280;text-align:right;">with product details</td>
    </tr>
    <tr>
      <td style="padding:10px 0;color:#374151;"><strong>✓ Leaderboard visibility</strong></td>
@@ -8676,7 +8676,7 @@ app.post('/admin/run-followup2-batch', async (req, res) => {
  <p style="margin:28px 0;">
    <a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:14px 32px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Claim ${name} free — 60 seconds &rarr;</a>
  </p>
- <p style="font-size:13px;color:#6b7280;">No payment needed to claim. The backlink and profile editing are permanently free.</p>
+  <p style="font-size:13px;color:#6b7280;">No payment is needed to claim the basic listing or edit its profile.</p>
  <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;">
    <strong>Alex Iliescu</strong><br>
    Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>
@@ -8686,7 +8686,7 @@ app.post('/admin/run-followup2-batch', async (req, res) => {
  </p>
  ${buildUnsubFooterHtml(listing.contact_email)}
  </div>`;
-        const text = `Hi,\n\nTwo weeks ago we built ${name}'s full ToolIndex profile. It's still unclaimed — missing a permanent DR 86 dofollow backlink from strategicflow.tech.\n\nEvery week unclaimed = a week your competitors are building domain authority you're not.\n\nWhat claiming gives you (free):\n  ✓ DR 86 dofollow backlink — permanent\n  ✓ Edit your profile (description, logo, links)\n  ✓ Appear in AI answers (Perplexity, ChatGPT)\n  ✓ Leaderboard visibility — votes compound over time\n\nOptional upgrades after claiming:\n  → Featured: pinned at top of directory, from $9/mo\n  → Boost: 24h jump to top of leaderboard, one-time\n\nClaim ${name} free (60 seconds): ${listingUrl}\n\nNo payment needed to claim. The backlink and profile editing are permanently free.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
+        const text = `Hi,\n\nWe prepared a ToolIndex listing for ${name}. It is still unclaimed, so your team can review the description, links, and logo.\n\nClaiming lets you:\n  ✓ Edit your profile (description, logo, links)\n  ✓ Keep a public product listing with a dofollow link to your site\n  ✓ Receive leaderboard visibility from visitor votes\n\nOptional upgrades after claiming:\n  → Featured: pinned at top of directory, from $9/mo\n  → Boost: 24h jump to top of leaderboard, one-time\n\nReview the ${name} listing: ${listingUrl}\n\nNo payment is needed to claim the basic listing or edit its profile.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
 
         await resend.emails.send({
           from: SENDER,
@@ -14139,7 +14139,7 @@ async function checkBlogNewsletters() {
 
 // ── Weekly Spotlight Newsletter — 4-template rotation ─────────────────────────
 // Sends every Tuesday 08:00 UTC to all claimed-listing owners.
-// Offer: Weekly Feature ($19) = 14-day Featured Slot + permanent Spotlight article.
+// Offer: Weekly Feature ($19) = 14-day Featured Slot + Spotlight Article.
 // Templates rotate per contact so no two consecutive weeks look the same.
 // All do-not-contact rules (isBlockedOutreachTarget, isUnsubscribed, BYPASS_EMAILS) apply.
 
@@ -14159,14 +14159,14 @@ function buildWeeklySpotlightEmail(templateId, toolName, listingUrl, email, week
   const templates = [
     // ── 0: "Two things for one price" (user Template A) ──────────────────────
     {
-      subject: `14 days featured + a permanent dofollow article — one price`,
+      subject: `14 days featured + Spotlight Article — one price`,
       html: `${WRAP_OPEN}
 <p>Hi,</p>
 <p style="color:#94a3b8;">Your <strong style="color:#fff;">${toolName}</strong> listing is live — that's the hard part done. The next question is simple: how do more of the right people see it?</p>
 <p style="color:#94a3b8;">The <strong style="color:#fff;">Weekly Feature</strong> is one price with two deliverables:</p>
 <div style="background:#0d2137;border:1px solid rgba(0,212,200,.2);border-radius:10px;padding:20px 24px;margin:24px 0;">
   <p style="margin:0 0 14px;"><strong style="color:#00d4c8;">① Featured Slot — 14 days</strong><br><span style="color:#94a3b8;font-size:14px;">Your tool takes the ToolIndex homepage Featured position, seen by every founder and developer who browses the directory.</span></p>
-  <p style="margin:0;"><strong style="color:#00d4c8;">② Permanent Spotlight Article</strong><br><span style="color:#94a3b8;font-size:14px;">We write and publish a dedicated article about <strong style="color:#fff;">${toolName}</strong> on the ToolIndex blog — dofollow link back to your listing and your site. The week ends. The article keeps working.</span></p>
+  <p style="margin:0;"><strong style="color:#00d4c8;">② Spotlight Article</strong><br><span style="color:#94a3b8;font-size:14px;">We write and publish a dedicated article about <strong style="color:#fff;">${toolName}</strong> on the ToolIndex blog, with a link to your site.</span></p>
 </div>
 <p style="color:#94a3b8;font-size:14px;">$19 for the week.</p>
 <p style="margin:28px 0;">${CTA(`Feature ${toolName} for $19 →`)}</p>
@@ -14179,7 +14179,7 @@ The Weekly Feature is one price, two deliverables:
 
 ① Featured Slot (14 days) — your tool takes the ToolIndex homepage Featured position.
 
-② Permanent Spotlight Article — we write and publish a dedicated article about ${toolName} on the ToolIndex blog, dofollow link included. The week ends, the article keeps working.
+② Spotlight Article — we write and publish a dedicated article about ${toolName} on the ToolIndex blog, with a link to your site.
 
 $19 for the week.
 
@@ -14194,28 +14194,28 @@ ${FOOTER_T}`,
 <p style="color:#94a3b8;">${n > 0 ? `<strong style="color:#fff;">${n} tools</strong> joined ToolIndex this week alone.` : `New tools join ToolIndex every week.`} Yours is live — but the homepage Featured slot only fits a few at a time.</p>
 <p style="color:#94a3b8;">This week's <strong style="color:#fff;">Weekly Feature</strong> includes something the standard boost alone doesn't:</p>
 <div style="background:#0d2137;border-left:3px solid #00d4c8;padding:16px 20px;margin:20px 0;border-radius:0 8px 8px 0;">
-  <p style="margin:0;font-size:14px;">A <strong style="color:#00d4c8;">permanent Spotlight Article</strong> on the ToolIndex blog — dofollow link included — live long after your featured week ends.</p>
+  <p style="margin:0;font-size:14px;">A <strong style="color:#00d4c8;">Spotlight Article</strong> on the ToolIndex blog with a link to your site.</p>
 </div>
-<p style="color:#94a3b8;font-size:14px;">$19, one time. The feature fades. The article doesn't.</p>
+<p style="color:#94a3b8;font-size:14px;">$19, one time, for the 14-day featured slot and a Spotlight Article.</p>
 <p style="margin:28px 0;">${CTA(`Claim this week's spotlight →`)}</p>
 ${FOOTER_H}${WRAP_CLOSE}`,
       text: `Hi,
 
 ${n > 0 ? `${n} tools joined ToolIndex this week alone.` : `New tools join ToolIndex every week.`} Yours is live — but the homepage Featured slot only fits a few at a time.
 
-This week's Weekly Feature includes something the standard boost alone doesn't: a permanent Spotlight Article on the ToolIndex blog — dofollow link included — live long after your featured week ends.
+This week's Weekly Feature includes something the standard boost alone doesn't: a Spotlight Article on the ToolIndex blog with a link to your site.
 
-$19, one time. The feature fades. The article doesn't.
+$19, one time, for the 14-day featured slot and a Spotlight Article.
 
 Claim this week's spotlight: ${boostUrl}
 ${FOOTER_T}`,
     },
     // ── 2: "The article doesn't fade" (Template C) ───────────────────────────
     {
-      subject: `The featured week ends. The article doesn't.`,
+      subject: `The featured week and Spotlight Article`,
       html: `${WRAP_OPEN}
 <p>Hi,</p>
-<p style="color:#94a3b8;">Most directory boosts are rented attention. Your ranking goes up, the week ends, you're back where you started. The ToolIndex Weekly Feature is different because one half of it is permanent.</p>
+<p style="color:#94a3b8;">The ToolIndex Weekly Feature combines a 14-day Featured Slot with a Spotlight Article on the ToolIndex blog.</p>
 <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:14px;">
   <tr style="border-bottom:1px solid rgba(255,255,255,.06);">
     <td style="padding:12px 0;"><strong style="color:#e2e8f0;">Featured Slot — 14 days</strong></td>
@@ -14223,29 +14223,27 @@ ${FOOTER_T}`,
   </tr>
   <tr>
     <td style="padding:12px 0;"><strong style="color:#00d4c8;">Spotlight Article</strong></td>
-    <td style="padding:12px 0;color:#00d4c8;font-weight:700;text-align:right;">permanent · dofollow · forever</td>
+    <td style="padding:12px 0;color:#00d4c8;font-weight:700;text-align:right;">published article · link included</td>
   </tr>
 </table>
-<p style="color:#94a3b8;font-size:14px;">One price — $19 — covers both. We write the article. You get the backlink.</p>
+<p style="color:#94a3b8;font-size:14px;">One price — $19 — covers both. We write the article, which includes a link to your site.</p>
 <p style="margin:28px 0;">${CTA(`Get the featured week + article →`)}</p>
 ${FOOTER_H}${WRAP_CLOSE}`,
       text: `Hi,
 
-Most directory boosts are rented attention. Your ranking goes up, the week ends, you're back where you started.
-
-The ToolIndex Weekly Feature is different because one half of it is permanent:
+The ToolIndex Weekly Feature combines a 14-day Featured Slot with a Spotlight Article on the ToolIndex blog:
 
   Featured Slot — 14 days   → temporary
-  Spotlight Article          → permanent · dofollow · forever
+  Spotlight Article          → published article · link included
 
-One price — $19 — covers both. We write the article. You get the backlink.
+One price — $19 — covers both. We write the article, which includes a link to your site.
 
 Get the featured week + article: ${boostUrl}
 ${FOOTER_T}`,
     },
-    // ── 3: "$19 once. Permanent DR 86 backlink." (Template D) ────────────────
+    // ── 3: "$19 once. Spotlight Article included." (Template D) ─────────────
     {
-      subject: `$19 once. DR 86 backlink, permanently.`,
+      subject: `$19 once. Spotlight Article included.`,
       html: `${WRAP_OPEN}
 <p>Hi,</p>
 <p style="color:#94a3b8;">Most SaaS marketing spend is rented — ads, sponsored slots, promoted placements. When the budget stops, so does the traffic.</p>
@@ -14253,7 +14251,7 @@ ${FOOTER_T}`,
 <div style="background:#0d2137;border:1px solid rgba(0,212,200,.15);border-radius:10px;padding:20px 24px;margin:24px 0;">
   <p style="margin:0 0 6px;font-size:10px;font-family:monospace;letter-spacing:.12em;text-transform:uppercase;color:#00d4c8;">What you get for $19</p>
   <p style="margin:10px 0;color:#e2e8f0;font-size:14px;">✓ <strong>14-day Featured placement</strong> on the ToolIndex homepage</p>
-  <p style="margin:0;color:#e2e8f0;font-size:14px;">✓ <strong>Permanent Spotlight Article</strong> published on the ToolIndex blog (DR 86) — a dofollow backlink to your site that keeps sending authority indefinitely</p>
+  <p style="margin:0;color:#e2e8f0;font-size:14px;">✓ <strong>Spotlight Article</strong> published on the ToolIndex blog with a link to your site</p>
 </div>
 <p style="color:#94a3b8;font-size:14px;">One payment. Two deliverables. One of them never expires.</p>
 <p style="margin:28px 0;">${CTA(`Feature ${toolName} this week →`)}</p>
@@ -14265,7 +14263,7 @@ Most SaaS marketing spend is rented. When the budget stops, so does the traffic.
 The ToolIndex Weekly Feature + Spotlight bundle works differently:
 
   ✓ 14-day Featured placement on the ToolIndex homepage
-  ✓ Permanent Spotlight Article on ToolIndex blog (DR 86) — dofollow backlink, forever
+  ✓ Spotlight Article on the ToolIndex blog with a link to your site
 
 One payment. Two deliverables. One of them never expires.
 
@@ -14514,10 +14512,10 @@ async function sendStartupOfWeekEmail(listingId) {
     const imageUrl   = `https://strategic-flow-audit.replit.app/api/startup-of-the-week/${listing.id}.svg`;
     const subject    = `🏆 ${listing.name} is this week's Startup of the Week on ToolIndex`;
     const promoHtml  = listing.marketing_eligible
-      ? `<p style="margin:0 0 8px;font-size:13px;color:#556677;line-height:1.6;">Want to lock in more visibility? <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;text-decoration:none;">Weekly Feature</a> keeps your listing at the top for 14 days + adds a permanent dofollow article on the ToolIndex blog.</p>`
+      ? `<p style="margin:0 0 8px;font-size:13px;color:#556677;line-height:1.6;">Want to lock in more visibility? <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;text-decoration:none;">Weekly Feature</a> keeps your listing at the top for 14 days and adds a Spotlight Article on the ToolIndex blog with a link to your site.</p>`
       : '';
     const promoText  = listing.marketing_eligible
-      ? `\nWant to lock in more visibility? Weekly Feature keeps your listing at the top for 14 days + adds a permanent dofollow article: https://strategic-flow-audit.replit.app/directory\n`
+      ? `\nWant to lock in more visibility? Weekly Feature keeps your listing at the top for 14 days and adds a Spotlight Article on the ToolIndex blog with a link to your site: https://strategic-flow-audit.replit.app/directory\n`
       : '';
     const footerHtml = listing.marketing_eligible
       ? buildUnsubFooterHtml(email)
@@ -18528,17 +18526,17 @@ let buildBlogPage;
 // ── GET /api/blog/latest — returns the most recently published readable post ─
 const BLOG_POSTS = [
   { slug: 'audit-saas-product-emails-checklist', title: 'How to Audit SaaS Product Emails for Structural and Conversion Issues (7-Point Checklist)', excerpt: 'Opens are fine. Clicks aren\'t. A practical framework for diagnosing structural vs. deliverability failures in onboarding, trial, and promo emails — before touching a word of copy.', date: '2026-08-15', dateLabel: 'Aug 15, 2026 · 7 min read' },
-  { slug: 'saas-directory-submission-2026', title: 'SaaS Directory Submission 2026: The Highest-DR Backlinks, Fastest Approvals, and Real Referral Traffic', excerpt: 'We tested SaaS directory submissions in 2026 for DR, approval speed, and referral traffic. Here\'s which directories actually move the needle for founders.', date: '2026-08-14', dateLabel: 'Aug 14, 2026 · 8 min read' },
+  { slug: 'saas-directory-submission-2026', title: 'SaaS Directory Submission 2026: Link Attributes, Approval, and Referral Traffic', excerpt: 'Compare SaaS directory submissions by link attributes, approval speed, and referral traffic. Review each listing and source before drawing conclusions.', date: '2026-08-14', dateLabel: 'Aug 14, 2026 · 8 min read' },
   { slug: 'ai-search-visibility-case-study-toolindex', title: 'I Asked Perplexity What It Knew About My SaaS Directory. Here\'s What Came Back — and What I Fixed.', excerpt: 'A live Perplexity test on "best free SaaS directories 2026" returned 10 cited sources. ToolIndex wasn\'t one of them. Here\'s what all 10 had in common, the structured-content fix that changed our citability, and the unexpected named-entity collision that almost mislabeled our own methodology.', date: '2026-08-12', dateLabel: 'Aug 12, 2026 · 8 min read' },
-  { slug: 'domain-rating-explained-dr86-vs-low-dr-backlinks', title: 'Domain Rating Explained: Why One DR 86 Backlink Beats 50 Low-DR Directory Listings', excerpt: 'Domain rating is the single most misunderstood metric in SaaS backlink strategy. Here is what it actually measures, why it does not scale linearly, and what that means for where you submit your product.', date: '2026-08-10', dateLabel: 'Aug 10, 2026 · 8 min read' },
+  { slug: 'domain-rating-explained-dr86-vs-low-dr-backlinks', title: 'Domain Rating Explained: How Backlink Scores Work', excerpt: 'A practical explanation of Domain Rating, what it measures, why it operates on a logarithmic scale, and how to evaluate backlink sources.', date: '2026-08-10', dateLabel: 'Aug 10, 2026 · 8 min read' },
   { slug: 'directory-submission-times-2026',           title: 'Directory Submission Times in 2026: Which SaaS Directories Approve Instantly, and Which Make You Wait Weeks', excerpt: 'A real comparison of approval speed across the top SaaS directories in 2026. Some list your product in seconds. Others leave founders checking a status page for over a week with no answer.', date: '2026-08-09', dateLabel: 'Aug 9, 2026 · 9 min read' },
   { slug: 'do-ai-search-engines-crawl-saas-directories', title: 'Do AI Search Engines Actually Crawl SaaS Directories? What ChatGPT, Perplexity and Claude Cite in 2026', excerpt: 'AI answer engines cite sources differently than Google. Here is what actually gets pulled into an AI answer when someone asks about SaaS tools, and where directory listings fit in.', date: '2026-08-09', dateLabel: 'Aug 9, 2026 · 8 min read' },
-  { slug: 'best-free-saas-directories-2026',        title: 'The 9 Best Free SaaS Directories in 2026 — Ranked by Domain Rating', excerpt: 'One of them gives you a DR 86 dofollow backlink in under 60 seconds — no account required. We ranked every major free SaaS directory by real domain authority so you know which to hit first.', date: '2026-08-08', dateLabel: 'Aug 8, 2026 · 8 min read' },
+  { slug: 'best-free-saas-directories-2026',        title: 'Free SaaS Directories in 2026: A Comparison', excerpt: 'Compare free directories for SaaS founders, including submission processes, link attributes, and community discovery options.', date: '2026-08-08', dateLabel: 'Aug 8, 2026 · 8 min read' },
   { slug: 'ai-overviews-saas-discovery-2026',       title: 'How AI Overviews Are Reshaping SaaS Discovery in 2026',             excerpt: 'Google AI Overviews now appear in 55%+ of SaaS-related searches. How they choose sources, why directories matter, and the 4 steps to get your product cited in AI-generated answers.', date: '2026-08-07', dateLabel: 'Aug 7, 2026 \u00b7 9 min read' },
-  { slug: 'free-saas-backlinks-2026',               title: 'How to Get Your First 100 Backlinks as a SaaS Startup \u2014 Without Paying', excerpt: '5 proven sources of free high-DR backlinks for new SaaS products \u2014 with effort levels and realistic timelines. A focused founder can generate 20-40 high-DR backlinks in the first week.', date: '2026-08-06', dateLabel: 'Aug 6, 2026 \u00b7 10 min read' },
-  { slug: 'answer-engine-optimization-saas-2026',   title: 'What Is AEO? Answer Engine Optimization for SaaS Founders in 2026',  excerpt: 'AEO is how you get ChatGPT, Perplexity, and Google AI Overviews to cite your SaaS. The 5 signals AI engines use to pick sources and a 4-step framework to optimize for them.', date: '2026-08-05', dateLabel: 'Aug 5, 2026 \u00b7 10 min read' },
-  { slug: 'product-hunt-vs-saas-directories-2026',  title: 'Product Hunt vs. SaaS Directories: Which Drives More Signups in 2026?', excerpt: 'Product Hunt gives you a launch-day spike. Directories give you compounding backlinks for years. The data-driven comparison and the exact sequence to maximize both channels.', date: '2026-08-04', dateLabel: 'Aug 4, 2026 \u00b7 9 min read' },
-  { slug: 'saas-launch-directory-checklist-2026',   title: 'SaaS Launch Checklist: 23 Directories to Submit to Before You Go Live', excerpt: 'Before your public launch, submit to at least 10 high-DR directories. The full ranked list with submission tips, expected approval times, and a prep template that cuts total time in half.', date: '2026-08-03', dateLabel: 'Aug 3, 2026 \u00b7 10 min read' },
+  { slug: 'free-saas-backlinks-2026',               title: 'How to Get Your First 100 Backlinks as a SaaS Startup \u2014 Without Paying', excerpt: 'A comparison of free directory, community, and editorial backlink sources for SaaS products, with effort levels and practical submission steps.', date: '2026-08-06', dateLabel: 'Aug 6, 2026 \u00b7 10 min read' },
+  { slug: 'answer-engine-optimization-saas-2026',   title: 'What Is AEO? Answer Engine Optimization for SaaS Founders in 2026',  excerpt: 'An overview of answer engine optimization, structured product information, and realistic limits on search and AI citations.', date: '2026-08-05', dateLabel: 'Aug 5, 2026 \u00b7 10 min read' },
+  { slug: 'product-hunt-vs-saas-directories-2026',  title: 'Product Hunt vs. SaaS Directories: Which Drives More Signups in 2026?', excerpt: 'A comparison of Product Hunt and SaaS directory listings, including launch timing, link attributes, and what each channel offers.', date: '2026-08-04', dateLabel: 'Aug 4, 2026 \u00b7 9 min read' },
+  { slug: 'saas-launch-directory-checklist-2026',   title: 'SaaS Launch Checklist: 23 Directories to Submit to Before You Go Live', excerpt: 'Before your public launch, review relevant directory submissions. The list includes submission tips, expected approval times, and a prep template.', date: '2026-08-03', dateLabel: 'Aug 3, 2026 \u00b7 10 min read' },
 ];
 // This former generated card has no persisted article body. Keep its inbound
 // URL useful, but never advertise a redirect/404 as a crawlable article.
@@ -33576,24 +33574,24 @@ ${content}
 
   // ── Blog auto-generation: topic list + core function ────────────────────────
   const BLOG_TOPICS = [
-    { kw: 'saas directory submission 2026',          topic: 'which SaaS directories in 2026 give the highest-DR dofollow backlinks, fastest approval, and most referral traffic — data and founder experience' },
-    { kw: 'product hunt alternative 2026',           topic: 'why Product Hunt alone is not enough for SaaS distribution in 2026 and which directory alternatives compound better over time' },
-    { kw: 'ai tools directory listing benefits',     topic: 'how getting listed on AI tool directories drives discovery through LLM citations, referral traffic, and structured data crawling' },
+    { kw: 'saas directory submission 2026',          topic: 'how to compare SaaS directory submission processes, link attributes, approval speed, and measurable referral traffic' },
+    { kw: 'product hunt alternative 2026',           topic: 'how to compare Product Hunt and directory listing processes without promising long-term traffic or ranking outcomes' },
+    { kw: 'ai tools directory listing benefits',     topic: 'how directory pages present public product information and the limits of claims about AI citations and search visibility' },
     { kw: 'saas backlink strategy free',             topic: 'a systematic free backlink strategy for early-stage SaaS founders using directory listings as the foundation' },
     { kw: 'how to write saas directory description', topic: 'the structural elements of a directory listing description that converts visitors to signups — what to include and what to cut' },
-    { kw: 'ai search saas discovery 2026',           topic: 'how ChatGPT, Perplexity, and Claude decide which SaaS tools to cite in answers and what structured signals directories provide' },
-    { kw: 'domain rating saas backlinks',            topic: 'why domain rating matters more than link quantity for early SaaS SEO and how to prioritize high-DR directory submissions' },
+    { kw: 'ai search saas discovery 2026',           topic: 'how users can evaluate AI search answers and why no directory listing guarantees a citation' },
+    { kw: 'domain rating saas backlinks',            topic: 'what Domain Rating measures and how to evaluate individual listing pages, link attributes, and relevance without assigning a rating to ToolIndex' },
     { kw: 'micro saas distribution channels',        topic: 'the distribution playbook for micro-SaaS and solo-founder tools with no marketing budget — starting with directories' },
-    { kw: 'toolindex claim listing benefits',        topic: 'what happens to SaaS traffic and backlinks after claiming a ToolIndex listing — the specific advantages of a verified listing' },
+    { kw: 'toolindex claim listing benefits',        topic: 'what founders can edit after claiming a ToolIndex listing and how to verify the listing link markup, without promising SEO outcomes' },
     { kw: 'saas launch distribution checklist 2026', topic: 'the exact sequence for distributing a new SaaS product at launch, starting with no-code directory submissions' },
     { kw: 'directory listing conversion optimization',topic: 'how to optimize a SaaS directory listing for clicks and conversions — title, description, screenshots, and category' },
     { kw: 'b2b saas discovery channels 2026',        topic: 'which discovery channels actually drive B2B SaaS signups in 2026 — comparing directories, communities, cold email, and SEO' },
     { kw: 'link velocity saas seo',                  topic: 'how many directory submissions per week is safe for SaaS SEO link velocity without triggering spam signals' },
-    { kw: 'perplexity cites saas tools',             topic: 'why Perplexity cites some SaaS tools in AI answers and ignores others — the structured data and authority signals that matter' },
+    { kw: 'perplexity cites saas tools',             topic: 'how Perplexity may retrieve public SaaS product pages and why no listing guarantees a citation' },
     { kw: 'saas zero budget marketing',              topic: 'the zero-budget marketing playbook for bootstrapped SaaS: directories, communities, cold DMs, and content — in the right order' },
-    { kw: 'saas backlink compounding effect',        topic: 'how early-stage SaaS directory backlinks compound over 12-18 months and why founders who delay lose the most ground' },
+    { kw: 'saas backlink compounding effect',        topic: 'how to measure directory link attributes and referral activity without assuming backlinks compound or guarantee rankings' },
     { kw: 'high converting saas directory listing',  topic: 'the anatomy of a high-converting SaaS directory listing from title to CTA with real before/after examples' },
-    { kw: 'saas directories vs guest posts seo',     topic: 'a direct comparison of directory backlinks vs guest post backlinks for early-stage SaaS — effort, DR, and traffic impact' },
+    { kw: 'saas directories vs guest posts seo',     topic: 'a comparison of directory and guest-post submission processes, link markup, effort, and measurable referral activity' },
     { kw: 'indie hacker distribution playbook',      topic: 'how indie hackers and solo founders get their first 100 users without paid ads — directories as the first channel' },
     { kw: 'saas idea validation using directories',  topic: 'how to validate a SaaS idea using directory listing traffic and engagement before writing a line of code' },
     { kw: 'ai tool discovery 2026 trends',           topic: 'how AI tools are discovered in 2026 — the shift from Google to LLM recommendations and what it means for tool founders' },
@@ -33614,7 +33612,7 @@ ${content}
     const today = new Date().toISOString().split('T')[0];
     console.log(`[blog-auto] Generating article — keyword: "${topic.kw}"`);
 
-    const prompt = `You are writing a long-form SEO article for the ToolIndex blog. ToolIndex is a SaaS tool directory at https://audit.strategicflow.tech/directory that gives founders a free DR86 dofollow backlink when they claim their listing.
+    const prompt = `You are writing a long-form SEO article for the ToolIndex blog. ToolIndex is a SaaS tool directory at https://audit.strategicflow.tech/directory. Listing pages include dofollow links to listed products. Do not claim a Domain Rating for ToolIndex, permanent placement, search indexing, ranking outcomes, or AI citations.
 
 Write an article about: ${topic.topic}
 Primary keyword: "${topic.kw}"
@@ -34248,24 +34246,24 @@ full HTML body here
           const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#1a1a2e;line-height:1.7;font-size:15px;">
 <p>Hi,</p>
  <p>Two weeks ago we drafted <strong>${name}'s ToolIndex profile</strong> from public information. It is still unclaimed, so the people behind the product have not had a chance to correct or complete it.</p>
- <p style="margin:20px 0;">If you take ownership of the profile, you can set the wording, links, and logo yourself. The permanent dofollow backlink from <strong>strategicflow.tech</strong> remains part of the free listing.</p>
+ <p style="margin:20px 0;">If you take ownership of the profile, you can set the wording, links, and logo yourself. The listing page includes a dofollow link to your product.</p>
  <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280;">What you can control:</p>
 <table style="width:100%;border-collapse:collapse;margin:0 0 24px;font-size:14px;">
   <tr style="border-bottom:1px solid #e5e7eb;">
-    <td style="padding:10px 0;color:#374151;"><strong>✓ DR 86 dofollow backlink</strong></td>
-    <td style="padding:10px 0;color:#6b7280;text-align:right;">permanent, free</td>
+    <td style="padding:10px 0;color:#374151;"><strong>✓ Dofollow link to your product</strong></td>
+     <td style="padding:10px 0;color:#6b7280;text-align:right;">on the listing page</td>
   </tr>
   <tr style="border-bottom:1px solid #e5e7eb;">
     <td style="padding:10px 0;color:#374151;"><strong>✓ Edit your profile</strong></td>
     <td style="padding:10px 0;color:#6b7280;text-align:right;">description, logo, links</td>
   </tr>
   <tr style="border-bottom:1px solid #e5e7eb;">
-    <td style="padding:10px 0;color:#374151;"><strong>✓ Appear in AI answers</strong></td>
-    <td style="padding:10px 0;color:#6b7280;text-align:right;">Perplexity, ChatGPT</td>
+     <td style="padding:10px 0;color:#374151;"><strong>✓ Public product listing</strong></td>
+     <td style="padding:10px 0;color:#6b7280;text-align:right;">with product details</td>
   </tr>
   <tr>
     <td style="padding:10px 0;color:#374151;"><strong>✓ Leaderboard visibility</strong></td>
-    <td style="padding:10px 0;color:#6b7280;text-align:right;">votes compound over time</td>
+     <td style="padding:10px 0;color:#6b7280;text-align:right;">updated by visitor votes</td>
   </tr>
 </table>
 <p style="margin:28px 0;">
@@ -34281,7 +34279,7 @@ full HTML body here
 </p>
 ${buildUnsubFooterHtml(listing.contact_email)}
 </div>`;
-          const text = `Hi,\n\nTwo weeks ago we drafted ${name}'s ToolIndex profile from public information. It is still unclaimed, so the people behind the product have not had a chance to correct or complete it.\n\nIf you take ownership of the profile, you can set the wording, links, and logo yourself. The permanent dofollow backlink from strategicflow.tech remains part of the free listing.\n\nWhat you can control:\n  ✓ The description and product facts\n  ✓ The logo and links attached to the profile\n  ✓ The permanent dofollow backlink from strategicflow.tech\n\nTake ownership of ${name}'s profile: ${listingUrl}\n\nClaiming is free. If the profile is already accurate, no action is needed.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
+          const text = `Hi,\n\nTwo weeks ago we drafted ${name}'s ToolIndex profile from public information. It is still unclaimed, so the people behind the product have not had a chance to correct or complete it.\n\nIf you take ownership of the profile, you can set the wording, links, and logo yourself. The listing page includes a dofollow link to your product.\n\nWhat you can control:\n  ✓ The description and product facts\n  ✓ The logo and links attached to the profile\n  ✓ The public listing link to your product\n\nTake ownership of ${name}'s profile: ${listingUrl}\n\nClaiming is free. If the profile is already accurate, no action is needed.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
           await resend.emails.send({
             from: SENDER, to: listing.contact_email, replyTo: 'strategicflow@proton.me',
             subject, html, text,

@@ -61,7 +61,7 @@
           "name": "Why don't AI search engines cite most SaaS directories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most SaaS directories present information in narrative prose or visually rich card grids. AI answer engines like Perplexity extract facts from structured, scannable content — explicit comparison tables, numbered lists, methodology sections, and pages where specific claims (like 'approves listings in 48 hours' or 'domain rating: 86') appear in labeled, parseable form. Narrative prose buries those facts. A directory that describes itself as 'a place to discover great tools' gives an AI engine nothing concrete to cite. A directory that states 'listings go live in under 60 seconds, no approval queue, DR 86 dofollow backlink' gives the engine five citable facts in one sentence."
+            "text": "Most SaaS directories present information in narrative prose or visually rich card grids. AI answer engines like Perplexity can extract facts from structured, scannable content — explicit comparison tables, numbered lists, and methodology sections. A page that describes itself as 'a place to discover great tools' gives an AI engine little concrete information to cite. Clear product descriptions and labeled fields make page content easier to interpret, but do not guarantee a citation."
           }
         },
         {
@@ -69,7 +69,7 @@
           "name": "What is AEO or GEO friction in the context of directory content?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "AEO friction (also called GEO friction in the context of generative engine optimization) refers to the structural gap between what a page says and what an AI engine can confidently extract as a standalone fact. High-friction directory content uses vague descriptors ('comprehensive,' 'fast,' 'trusted'), embeds key facts inside paragraphs rather than in labeled fields, and lacks a methodology section explaining how claimed numbers were derived. Low-friction content states facts explicitly with units ('approval: same day,' 'domain rating: 86,' 'founded: 2023'), groups them in structured tables or lists, and includes a clearly labeled section explaining the verification method. AI engines resolve friction by skipping the high-friction source and citing the next most structured result."
+            "text": "AEO friction (also called GEO friction in the context of generative engine optimization) refers to the structural gap between what a page says and what an AI engine can confidently extract as a standalone fact. High-friction directory content uses vague descriptors ('comprehensive,' 'fast,' 'trusted'), embeds key facts inside paragraphs rather than in labeled fields, and lacks a methodology section explaining how claims were derived. Low-friction content states verifiable facts with clear labels and includes a section explaining the verification method. AI engines may skip content that is difficult to parse, but structured formatting does not guarantee a citation."
           }
         },
         {
@@ -296,12 +296,12 @@ footer a:hover{color:var(--teal);}
         <tr>
           <td>How facts appear</td>
           <td class="bad">Buried in descriptive paragraphs ("we have a strong domain rating and fast approvals")</td>
-          <td class="good">In labeled rows or cells ("Domain Rating: 86 · Approval: instant")</td>
+          <td class="good">In labeled rows or cells (for example, "approval: same day")</td>
         </tr>
         <tr>
           <td>Metric format</td>
           <td class="bad">Qualitative descriptors: "high," "fast," "trusted," "comprehensive"</td>
-          <td class="good">Quantified with units: "DR 86," "live in &lt;60 seconds," "founded 2023"</td>
+          <td class="good">Verifiable facts with clear labels and units</td>
         </tr>
         <tr>
           <td>Methodology</td>
@@ -331,23 +331,23 @@ footer a:hover{color:var(--teal);}
 
   <div class="definition-block">
     <div class="definition-label">Definition — AEO / GEO Friction in Directory Content</div>
-    <p><strong>AEO friction</strong> (in the context of answer engine optimization and generative engine optimization) is the gap between what a page says and what an AI engine can confidently extract as a standalone, citable fact. A high-friction directory page uses vague descriptors ("comprehensive," "fast," "trusted"), embeds key metrics inside paragraphs, and has no methodology section. A low-friction page states claims explicitly with units ("approval: same day," "domain rating: 86," "dofollow: yes"), groups them in a structured table or labeled list, and includes a clearly labeled methodology section explaining how each figure was verified. AI engines resolve friction by skipping the high-friction source and retrieving the next most structured result — regardless of which site is technically more authoritative on the topic.</p>
+     <p><strong>AEO friction</strong> (in the context of answer engine optimization and generative engine optimization) is the gap between what a page says and what an AI engine can confidently extract as a standalone, citable fact. A high-friction directory page uses vague descriptors ("comprehensive," "fast," "trusted"), embeds key information inside paragraphs, and has no methodology section. A low-friction page states verifiable facts with clear labels, groups them in a structured table or list, and explains how each figure was checked. Structured content can be easier to parse, but does not guarantee retrieval or citation.</p>
   </div>
 
-  <p>This is the specific mechanism that explains why ToolIndex wasn't cited even though it had real, accurate information on the same topic. The facts existed. The extraction cost was too high. The competing pages had lower extraction cost, so Perplexity cited those instead.</p>
+   <p>This is one possible reason a structured page may be easier to interpret, but no specific cause can be assigned without evidence from the search system. A page's structure alone does not show why a system did or did not cite it.</p>
 
   <h2>The Fix That Changed the Citability</h2>
 
   <p>The change was targeted: we rebuilt the comparison content with three specific additions that the cited pages all had.</p>
 
   <h3>1. A real HTML comparison table</h3>
-  <p>Not an image of a table, not a description of a table — an actual <code>&lt;table&gt;</code> element with labeled rows for domain rating, approval time, dofollow status, submission type, and listing permanence. Each cell contains a specific, verifiable value. The methodology section below the table explains exactly how each metric was measured.</p>
+   <p>Not an image of a table, not a description of a table — an actual <code>&lt;table&gt;</code> element with labeled rows for submission time, link attributes, submission type, and other verifiable details. Each cell contains a specific value, and a methodology section explains how it was checked.</p>
 
   <h3>2. Concrete units on every metric</h3>
-  <p>Every qualitative claim got replaced with a quantified equivalent. "Fast approval" became "listings go live in under 60 seconds." "High-authority backlink" became "DR 86 dofollow backlink." "Free" became "free, no account required, no approval queue." Qualitative claims aren't citable. Quantified claims are.</p>
+   <p>Qualitative descriptions can be replaced with clear, verifiable details. For example, a submission process can be described in plain language, and a listing can state whether it includes an account requirement or review queue. No wording guarantees that an AI system will cite a page.</p>
 
   <h3>3. An explicit methodology section</h3>
-  <p>A short, clearly labeled section explaining how the domain rating was verified (Ahrefs, snapshot date), how approval times were measured (personal submission tests, documented), and what "free" means in each case (free forever vs. free trial). Perplexity cites methodology sections disproportionately — they're the part of a comparison page an AI engine can treat as a reliability signal, not just a data source.</p>
+   <p>A short, clearly labeled section can explain how a figure was measured and what "free" means in context. A methodology section provides useful context, but no specific citation outcome is guaranteed.</p>
 
   <div class="takeaway">
     <p><strong>The structural change, not the content change, is what matters for AI citability.</strong> The facts were already accurate before the rebuild. The AI engines weren't finding them because the facts were written for human readers, not for machine extraction. Structured content is content that serves both audiences at once.</p>
@@ -386,7 +386,7 @@ footer a:hover{color:var(--teal);}
 
   <ul>
     <li><strong>Your homepage is not enough.</strong> Homepages are written for human visitors. AI engines prefer comparison pages, FAQ sections, and directory listings — content formats designed to answer specific questions with specific facts.</li>
-    <li><strong>Qualitative copy is invisible to AI engines.</strong> "The fastest and most comprehensive tool in its category" is not citable. "Approves listings in under 60 seconds, domain rating 86, dofollow backlink included" gives the engine five citations in one sentence.</li>
+    <li><strong>Clear copy is easier to interpret.</strong> "The fastest and most comprehensive tool in its category" is vague. A concise product description with labeled, verifiable details gives systems more specific information to parse.</li>
     <li><strong>Named-entity collisions are a real risk for any SaaS with proprietary terminology.</strong> If you've named a methodology, a framework, a scoring system, or a feature set with a name that's also used by any other company, check what AI engines actually produce when you query that name.</li>
     <li><strong>You can't out-argue AI confusion. You can only make the correct fact cheaper to extract than the incorrect one.</strong> Disambiguation content, structured data, and explicit methodology sections are the tools available to you.</li>
   </ul>
@@ -429,7 +429,7 @@ footer a:hover{color:var(--teal);}
 
   <div class="faq-item">
     <div class="faq-q">Why don't AI search engines cite most SaaS directories?</div>
-    <div class="faq-a">Most SaaS directories present information in narrative prose or visually rich card grids. AI answer engines like Perplexity extract facts from structured, scannable content — explicit comparison tables, numbered lists, methodology sections, and pages where specific claims (like "approves listings in 48 hours" or "domain rating: 86") appear in labeled, parseable form. Narrative prose buries those facts. A directory that describes itself as "a place to discover great tools" gives an AI engine nothing concrete to cite. A directory that states "listings go live in under 60 seconds, no approval queue, DR 86 dofollow backlink" gives the engine five citable facts in one sentence.</div>
+    <div class="faq-a">Most SaaS directories present information in narrative prose or visually rich card grids. AI answer engines like Perplexity can extract facts from structured, scannable content — explicit comparison tables, numbered lists, and methodology sections. A page that describes itself as "a place to discover great tools" gives an AI engine little concrete information to cite. Clear product descriptions and labeled fields make page content easier to interpret, but do not guarantee a citation.</div>
   </div>
 
   <div class="faq-item">
@@ -457,7 +457,7 @@ footer a:hover{color:var(--teal);}
 <div class="article-cta">
   <div class="cta-box">
     <h2>Check what AI engines say about your product</h2>
-    <p>Start with the 15-minute audit described above. If you want your product in the AI citation pool, a ToolIndex listing at DR 86 is the highest-authority structured reference you can create for free — in under 60 seconds.</p>
+    <p>Start with the 15-minute audit described above. If you want a public product reference, a ToolIndex listing provides structured product details and a dofollow link to the product site. It does not guarantee an AI citation.</p>
     <a href="/directory#submit" class="cta-btn">Submit your product free →</a>
   </div>
 </div>
