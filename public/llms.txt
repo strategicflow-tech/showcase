@@ -25,7 +25,7 @@ A publicly accessible directory of SaaS tools and AI products. Each free listing
 ## Blog — most recent articles
 
 ### Domain Rating Explained: How Backlink Scores Compare
-URL: https://audit.strategicflow.tech/blog/domain-rating-explained-dr86-vs-low-dr-backlinks
+URL: https://audit.strategicflow.tech/blog/domain-rating-explained-low-vs-high-dr-backlinks
 Published: 2026-08-10 · 8 min read · Category: SEO & Backlinks
 Explains what Domain Rating measures, how the Ahrefs logarithmic scale works, the dofollow vs nofollow distinction, and a practical 3-question framework for evaluating any directory submission.
 

@@ -1,6 +1,9 @@
 // server.js — Strategic Flow Multi-Tier SaaS Platform
 'use strict';
 
+// Public origin used in links we email. Stripe return URLs and redirects are configured separately.
+const PUBLIC_LINK_URL = 'https://audit.strategicflow.tech';
+const { removeDrClaims, DR_CLAIM, OLD_SLUG: DR_OLD_SLUG, NEW_SLUG: DR_NEW_SLUG } = require('./data-fixes/toolindex-dr-claims');
 const express    = require('express');
 const { Pool }   = require('pg');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
@@ -4071,7 +4074,7 @@ app.post('/api/directory/submit', async (req, res) => {
             <h2 style="font-size:22px;font-weight:800;color:#ffffff;margin:0 0 8px;">Your listing is live ✓</h2>
             <p style="font-size:14px;color:#7a9ab8;margin:0 0 6px;"><strong style="color:#e8f0fa;">${escHtml(name.slice(0,80))}</strong> has been added to ToolIndex.</p>
             <p style="font-size:13px;color:#7a9ab8;margin:0 0 16px;">To become the verified owner and edit this listing, complete the one-time-code claim flow from the listing card.</p>
-            <a href="https://strategic-flow-audit.replit.app/directory/${toListingSlug(name, id)}" style="display:inline-block;background:#00d4c8;color:#041214;font-weight:700;font-size:13px;padding:10px 20px;border-radius:8px;text-decoration:none;font-family:monospace;letter-spacing:.04em;">View my listing →</a>
+            <a href="https://audit.strategicflow.tech/directory/${toListingSlug(name, id)}" style="display:inline-block;background:#00d4c8;color:#041214;font-weight:700;font-size:13px;padding:10px 20px;border-radius:8px;text-decoration:none;font-family:monospace;letter-spacing:.04em;">View my listing →</a>
           </div>
           <p style="font-size:11px;color:#4a6a8a;margin-top:18px;font-family:monospace;">Questions? Reply to this email — we respond same day.</p>
         </div>`
@@ -4445,7 +4448,7 @@ app.get('/admin/submit-kit', async (req, res) => {
   const apps = [
     {
       name: 'ToolIndex',
-      url: 'https://strategic-flow-audit.replit.app/directory',
+      url: 'https://audit.strategicflow.tech/directory',
       tagline: 'The AI & SaaS tools directory that gives every listing a real dofollow backlink.',
       description: 'ToolIndex is a curated directory of 500+ AI and SaaS products. Every free listing includes a dofollow backlink to the product homepage. Makers can claim their listing, add screenshots, and get featured placement.',
       category: 'Directory / AI Tools',
@@ -4453,7 +4456,7 @@ app.get('/admin/submit-kit', async (req, res) => {
     },
     {
       name: 'WHY Audit™',
-      url: 'https://strategic-flow-audit.replit.app',
+      url: 'https://audit.strategicflow.tech',
       tagline: 'AI-powered email sequence auditor that finds friction bugs and rewrites them.',
       description: 'WHY Audit scans your email sequences for friction patterns — unclear CTAs, vague subject lines, missing urgency — and suggests specific rewrites powered by Claude AI.',
       category: 'Marketing / Email / AI Tools',
@@ -4682,7 +4685,7 @@ app.get('/admin/emails', async (req, res) => {
       const k = r.contact_email_status || 'pending';
       a[k] = (a[k] || 0) + 1; return a;
     }, {});
-    const baseUrl = 'https://strategic-flow-audit.replit.app';
+    const baseUrl = 'https://audit.strategicflow.tech';
     const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
     const rows_html = rows.map(r => {
@@ -4773,7 +4776,7 @@ app.get('/admin/emails.csv', async (req, res) => {
         CASE contact_email_status WHEN 'found' THEN 0 ELSE 1 END,
         name
     `);
-    const baseUrl = 'https://strategic-flow-audit.replit.app';
+    const baseUrl = 'https://audit.strategicflow.tech';
     const csvEsc = s => `"${(s||'').replace(/"/g,'""')}"`;
     const header = ['Name','Product URL','ToolIndex Listing','Email','Source Page','Status','Fetched At'].map(csvEsc).join(',');
     const body = rows.map(r => [
@@ -4800,7 +4803,7 @@ app.get('/admin/emails.csv', async (req, res) => {
 app.get('/api/directory/outreach-queue', async (req, res) => {
   if (req.query.key !== process.env.WHY_ADMIN_KEY) return res.status(403).json({ error: 'forbidden' });
   try {
-    const base = 'https://strategic-flow-audit.replit.app';
+    const base = 'https://audit.strategicflow.tech';
     const { rows } = await pool.query(`
       SELECT dl.id, dl.name, dl.category, dl.status,
              regexp_replace(lower(dl.name), '[^a-z0-9]+', '-', 'g') || '-' || dl.id::text AS slug,
@@ -4894,7 +4897,7 @@ ${checkList}
 <p>This is free. There is no subscription or payment required.</p>
 <p style="margin:28px 0;"><a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:13px 28px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Take ownership of ${safeName}'s profile &rarr;</a></p>
 <p>If you are not the right person, forwarding this note to whoever manages ${safeName} is enough.</p>
- <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">strategic-flow-audit.replit.app/directory</a><br>Tenerife, Spain</p>
+ <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;">audit.strategicflow.tech/directory</a><br>Tenerife, Spain</p>
 ${buildUnsubFooterHtml(email || '')}
 </div>`;
 
@@ -4926,7 +4929,7 @@ ${buildUnsubFooterHtml(email || '')}
     `If you are not the right person, forwarding this note to whoever manages ${name} is enough.`,
     '', '--', 'Alex Iliescu',
     'Strategic Flow — strategicflow.tech',
-    'ToolIndex — https://strategic-flow-audit.replit.app/directory',
+    'ToolIndex — https://audit.strategicflow.tech/directory',
     'Tenerife, Spain', '',
     buildUnsubFooterText(email || '')
   );
@@ -4958,7 +4961,7 @@ function buildClaimFollowupEmail(name, listingUrl, email) {
    <p>This is free. No subscription. No payment. Just ownership of the page that represents your product.</p>
    <p style="margin:26px 0 10px;"><a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#06131d;padding:14px 30px;text-decoration:none;font-weight:800;border-radius:7px;font-size:15px;">Close the ownership gap &rarr;</a></p>
    <p style="font-size:13px;color:#64748b;margin:0;">If the profile is already accurate, no action is needed. If you are not the right person, forward this to whoever owns your product's public presence.</p>
-   <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:13px;color:#64748b;line-height:2;"><strong style="color:#0f172a;">Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#009f96;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#009f96;">strategic-flow-audit.replit.app/directory</a><br>Tenerife, Spain</p>
+   <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:13px;color:#64748b;line-height:2;"><strong style="color:#0f172a;">Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#009f96;">strategicflow.tech</a><br>ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#009f96;">audit.strategicflow.tech/directory</a><br>Tenerife, Spain</p>
    ${buildUnsubFooterHtml(email || '')}
  </div>
  </div>`;
@@ -4983,7 +4986,7 @@ If the profile is already accurate, no action is needed. If you are not the righ
 --
 Alex Iliescu
 Strategic Flow — strategicflow.tech
-ToolIndex — https://strategic-flow-audit.replit.app/directory
+ToolIndex — https://audit.strategicflow.tech/directory
 Tenerife, Spain${buildUnsubFooterText(email || '')}`;
   return {
     subject: `${name}'s ToolIndex profile is still missing your voice`,
@@ -5000,7 +5003,7 @@ function buildClaimFinalFollowupEmail(name, listingUrl, email) {
 <p>The profile is still private and unclaimed. Taking ownership lets your team correct the wording, links and logo. The listing page includes a dofollow link to your product.</p>
 <p style="margin:28px 0;"><a href="${listingUrl}" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:14px 32px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Take ownership of ${safeName}'s profile &rarr;</a></p>
 <p style="font-size:13px;color:#6b7280;">Claiming is free. If the profile is already accurate, no action is needed.</p>
-<p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">strategic-flow-audit.replit.app/directory</a><br>Tenerife, Spain</p>
+<p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;">audit.strategicflow.tech/directory</a><br>Tenerife, Spain</p>
 ${buildUnsubFooterHtml(email || '')}</div>`;
   const text = `Hi,
 
@@ -5015,7 +5018,7 @@ Claiming is free. If the profile is already accurate, no action is needed.
 --
 Alex Iliescu
 Strategic Flow — strategicflow.tech
-ToolIndex — https://strategic-flow-audit.replit.app/directory
+ToolIndex — https://audit.strategicflow.tech/directory
 Tenerife, Spain${buildUnsubFooterText(email || '')}`;
   return {
     subject: `One final note about ${name}'s ToolIndex profile`,
@@ -5038,12 +5041,12 @@ function buildManualClaimConfirmationEmail(name, listingUrl, email) {
  <div style="background:#0d2137;border:1px solid rgba(167,139,250,.35);border-radius:10px;padding:20px 22px;margin:24px 0;">
    <p style="font-family:monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a78bfa;margin:0 0 8px;">Optional · Founder Pack — one-time $${founderPackAmount}</p>
    <p style="color:#cbd5e1;margin:0 0 12px;">Add 30 days of Premium visibility, unlimited relaunches, priority placement, and founder tools for your listing.</p>
-   <a href="https://strategic-flow-audit.replit.app/directory#packages" style="color:#c4b5fd;font-weight:700;text-decoration:underline;">See Founder Pack details →</a>
+   <a href="https://audit.strategicflow.tech/directory#packages" style="color:#c4b5fd;font-weight:700;text-decoration:underline;">See Founder Pack details →</a>
  </div>
  <div style="border-top:1px solid rgba(148,163,184,.18);padding-top:20px;margin-top:24px;">
    <p style="margin:0;color:#94a3b8;"><strong style="color:#fff;">Want founder updates and new ToolIndex articles?</strong><br>We sent a separate confirmation email. You will only be added to the newsletter after you click its confirmation link.</p>
  </div>
- <p style="margin-top:28px;padding-top:16px;border-top:1px solid rgba(148,163,184,.18);font-size:12px;color:#64748b;line-height:1.8;">Alex Iliescu<br>Strategic Flow · <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex · <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">directory</a></p>
+ <p style="margin-top:28px;padding-top:16px;border-top:1px solid rgba(148,163,184,.18);font-size:12px;color:#64748b;line-height:1.8;">Alex Iliescu<br>Strategic Flow · <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex · <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;">directory</a></p>
  ${unsubHtml}
  </div>`;
   const text = `Hi,
@@ -5056,14 +5059,14 @@ Optional — Founder Pack (one-time $${founderPackAmount})
   - 30 days of Premium visibility
   - Unlimited relaunches
   - Priority placement and founder tools
-See Founder Pack details: https://strategic-flow-audit.replit.app/directory#packages
+See Founder Pack details: https://audit.strategicflow.tech/directory#packages
 
 Want founder updates and new ToolIndex articles? We sent a separate confirmation email. You will only be added after clicking its confirmation link.
 
 --
 Alex Iliescu
 Strategic Flow — strategicflow.tech
-ToolIndex — https://strategic-flow-audit.replit.app/directory
+ToolIndex — https://audit.strategicflow.tech/directory
 
 ${unsubText}`;
   return {
@@ -5150,7 +5153,7 @@ async function sendClaimOutreachForListing(listingId, { policyOverride = null } 
   }
 
   const slug = toListingSlug(listing.name, listing.id);
-  const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+  const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
   const message = listing.status === 'draft'
     ? buildImportedDraftClaimEmail(listing)
     : buildClaimOutreachEmail(
@@ -5255,7 +5258,7 @@ async function runManualDraftClaimCampaign(source = 'cron') {
       result.total = rows.length;
 
       for (const listing of rows) {
-        const listingUrl = `https://strategic-flow-audit.replit.app/directory/${toListingSlug(listing.name, listing.id)}`;
+        const listingUrl = `https://audit.strategicflow.tech/directory/${toListingSlug(listing.name, listing.id)}`;
         try {
           const page = await safeFetchPublicUrl(listingUrl, {
             timeoutMs: 10_000,
@@ -5397,7 +5400,7 @@ async function runManualDraftFollowups(source = 'cron') {
         return;
       }
 
-      const listingUrl = `https://strategic-flow-audit.replit.app/directory/${toListingSlug(listing.name, listing.id)}`;
+      const listingUrl = `https://audit.strategicflow.tech/directory/${toListingSlug(listing.name, listing.id)}`;
       const message = kind === 'first'
         ? buildClaimFollowupEmail(listing.name, listingUrl, email)
         : buildClaimFinalFollowupEmail(listing.name, listingUrl, email);
@@ -5646,7 +5649,7 @@ app.post('/admin/manual-claim', async (req, res) => {
 
     let email = { skipped: 'already_sent' };
     if (notificationReserved) {
-      const listingUrl = `https://strategic-flow-audit.replit.app/directory/${toListingSlug(listing.name, listingId)}`;
+      const listingUrl = `https://audit.strategicflow.tech/directory/${toListingSlug(listing.name, listingId)}`;
       const message = buildManualClaimConfirmationEmail(listing.name, listingUrl, ownerEmail);
       try {
         const sendResult = await resend.emails.send({
@@ -5796,7 +5799,7 @@ function buildImportedDraftClaimEmail(listing) {
   const safeName = escapeHtml(listing.name || 'your product');
   const firstName = String(listing.founder_name || '').split(/[;,]/)[0].trim();
   const greeting = firstName ? `Hi ${escapeHtml(firstName)},` : 'Hi,';
-  const listingUrl = `https://strategic-flow-audit.replit.app/directory/${toListingSlug(listing.name, listing.id)}`;
+  const listingUrl = `https://audit.strategicflow.tech/directory/${toListingSlug(listing.name, listing.id)}`;
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#182235;line-height:1.7;font-size:15px;">
 <p>${greeting}</p>
 <p>I’m Alex from Strategic Flow. We drafted a <strong>private ToolIndex profile</strong> for <strong>${safeName}</strong> from the information on your public site.</p>
@@ -6361,7 +6364,7 @@ const SEQ_TEMPLATES = {
     2: { subject: 'same feature, two different reactions',
          body: `Hi {{first_name}},\n\nSame pattern, different company, every time.\n\nBEFORE: "New reporting dashboard is now available"\nAFTER: "Your weekly report just lost 4 manual steps"\n\nSame feature. Different decision.\n\nI've been documenting this across SaaS launch emails. Want to see 3 more rewrites? Reply and I'll send them over.` },
     3: { subject: '59 launches later, one recurring bug',
-         body: `Hi {{first_name}},\n\nLast note from me.\n\nI've audited 59 SaaS launch and product update emails this year. Average score before rebuild: 3.4/10. After: 9/10.\n\nSame structural bug almost every time: the CTA describes what the product does, not what the reader gets to fix, unlock, or avoid.\n\nBuilt a free diagnostic around it. Paste an email in — score and exact friction points in 60 seconds, no signup:\n\nstrategic-flow-audit.replit.app/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
+         body: `Hi {{first_name}},\n\nLast note from me.\n\nI've audited 59 SaaS launch and product update emails this year. Average score before rebuild: 3.4/10. After: 9/10.\n\nSame structural bug almost every time: the CTA describes what the product does, not what the reader gets to fix, unlock, or avoid.\n\nBuilt a free diagnostic around it. Paste an email in — score and exact friction points in 60 seconds, no signup:\n\naudit.strategicflow.tech/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
   },
   B_Lifecycle: {
     1: { subject: "day 7 still hasn't said why",
@@ -6369,7 +6372,7 @@ const SEQ_TEMPLATES = {
     2: { subject: 'same slot, different job',
          body: `Hi {{first_name}},\n\nSame gap, every lifecycle sequence I've audited this year.\n\nBEFORE (Day 3): "Here's how [Feature] works"\nAFTER (Day 3): "You haven't used [Feature] yet, here's what that's costing you"\n\nSame email slot. Different job.\n\nDocumenting these patterns across SaaS onboarding flows. Want to see 3 more from lifecycle sequences? Reply and I'll send them.` },
     3: { subject: 'the pattern across 59 sequences',
-         body: `Hi {{first_name}},\n\nLast note from me.\n\n59 email sequences audited this year, SaaS onboarding and product updates. Average score before: 3.4/10. After rebuild: 9/10.\n\nThe recurring bug in lifecycle sequences specifically: emails are ordered by feature, not by the moment the user is actually stuck.\n\nBuilt a free diagnostic. Paste an email in — score and exact friction points in 60 seconds, no signup:\n\nstrategic-flow-audit.replit.app/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
+         body: `Hi {{first_name}},\n\nLast note from me.\n\n59 email sequences audited this year, SaaS onboarding and product updates. Average score before: 3.4/10. After rebuild: 9/10.\n\nThe recurring bug in lifecycle sequences specifically: emails are ordered by feature, not by the moment the user is actually stuck.\n\nBuilt a free diagnostic. Paste an email in — score and exact friction points in 60 seconds, no signup:\n\naudit.strategicflow.tech/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
   },
   C_EmailMgr: {
     1: { subject: "it's rarely the subject line",
@@ -6377,7 +6380,7 @@ const SEQ_TEMPLATES = {
     2: { subject: "two paragraphs in, that's the bottleneck",
          body: `Hi {{first_name}},\n\nTeams spend weeks on subject lines. The bottleneck is usually two paragraphs in.\n\nBEFORE: "New reporting dashboard is now available"\nAFTER: "Your weekly report just lost 4 manual steps"\n\nSame feature. Different decision.\n\nDocumenting this across dozens of SaaS email programs. Want to see 3 more from SaaS email programs? Reply and I'll send them.` },
     3: { subject: '67 audits, one bug that keeps repeating',
-         body: `Hi {{first_name}},\n\nLast note from me.\n\n59 emails audited this year. Average score before: 3.4/10. After rebuild: 9/10. Same 3-4 structural bugs, almost every time.\n\nBuilt a free diagnostic around the pattern. Paste an email in — score and friction points in 60 seconds, no signup:\n\nstrategic-flow-audit.replit.app/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
+         body: `Hi {{first_name}},\n\nLast note from me.\n\n59 emails audited this year. Average score before: 3.4/10. After rebuild: 9/10. Same 3-4 structural bugs, almost every time.\n\nBuilt a free diagnostic around the pattern. Paste an email in — score and friction points in 60 seconds, no signup:\n\naudit.strategicflow.tech/why.html\n\nIt's also live now as an MCP tool, so if your workflow already runs on Claude or another AI agent, it can check emails automatically: https://mcp.strategicflow.tech\n\nEither way, appreciate the inbox space.` },
   },
 };
 
@@ -6394,8 +6397,8 @@ const SEQ_STEP3_AB = {
   },
 };
 
-const SEQ_SIG_HTML = `<p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">strategic-flow-audit.replit.app/directory</a><br>LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#00d4c8;">linkedin.com/in/strategic-flow-tech</a><br>Tenerife, Spain</p>`;
-const SEQ_SIG_TEXT = `\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain`;
+const SEQ_SIG_HTML = `<p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;">audit.strategicflow.tech/directory</a><br>LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#00d4c8;">linkedin.com/in/strategic-flow-tech</a><br>Tenerife, Spain</p>`;
+const SEQ_SIG_TEXT = `\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://audit.strategicflow.tech/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain`;
 
 // ── Unsubscribe helpers — used across all marketing email types ───────────────
 function unsubToken(email) {
@@ -6404,7 +6407,7 @@ function unsubToken(email) {
 }
 function unsubLink(email) {
   const e = encodeURIComponent((email || '').toLowerCase().trim());
-  return `https://strategic-flow-audit.replit.app/unsubscribe?email=${e}&token=${unsubToken(email)}`;
+  return `https://audit.strategicflow.tech/unsubscribe?email=${e}&token=${unsubToken(email)}`;
 }
 async function isUnsubscribed(email) {
   const norm = (email || '').toLowerCase().trim();
@@ -6609,7 +6612,7 @@ I run Strategic Flow, a structural diagnostic for SaaS emails built on 67 real t
 {{app_name}} is listed on ToolIndex, which I also run. The diagnostic is free, requires no signup, and shows exactly where an email loses people.
 
 Run the audit:
-https://strategic-flow-audit.replit.app/
+https://audit.strategicflow.tech/
 
 Best,
 Alex Iliescu
@@ -6626,7 +6629,7 @@ There is also one pattern worth checking in your outreach and upgrade emails: fe
 The free Strategic Flow diagnostic checks the structure, subject, CTA, and message hierarchy. No signup is required.
 
 Run the audit:
-https://strategic-flow-audit.replit.app/
+https://audit.strategicflow.tech/
 
 Best,
 Alex Iliescu
@@ -6641,7 +6644,7 @@ Following up in case the link got buried.
 If {{app_name}} sends outreach or upgrade nudges, this diagnostic takes less time than reading this email. It shows whether the subject, opening, and CTA make the next action obvious.
 
 Run the audit:
-https://strategic-flow-audit.replit.app/
+https://audit.strategicflow.tech/
 
 This is my last note on it either way.
 
@@ -6668,11 +6671,11 @@ function renderToolindexFoundersMessage(template, appName, email) {
       const escaped = escapeHtml(paragraph)
         .replace(
           /https:\/\/strategic-flow-audit\.replit\.app\//g,
-          '<a href="https://strategic-flow-audit.replit.app/" style="color:#0f766e;text-decoration:underline;">Run the Strategic Flow audit →</a>'
+          '<a href="https://audit.strategicflow.tech/" style="color:#0f766e;text-decoration:underline;">Run the Strategic Flow audit →</a>'
         )
         .replace(/\n/g, '<br>');
       if (/^https:\/\/strategic-flow-audit\.replit\.app\/$/i.test(paragraph.trim())) {
-        return `<p style="margin:0 0 18px;"><a href="https://strategic-flow-audit.replit.app/" style="display:inline-block;background:#00a99d;color:#ffffff;font-size:14px;font-weight:700;padding:13px 20px;border-radius:8px;text-decoration:none;">Run the free audit →</a></p>`;
+        return `<p style="margin:0 0 18px;"><a href="https://audit.strategicflow.tech/" style="display:inline-block;background:#00a99d;color:#ffffff;font-size:14px;font-weight:700;padding:13px 20px;border-radius:8px;text-decoration:none;">Run the free audit →</a></p>`;
       }
       return `<p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#334155;">${escaped}</p>`;
     })
@@ -7179,7 +7182,7 @@ function scheduleToolindexFoundersOneTimeJob(runKind) {
 
 function renderToolindexPhMessage(template, contact) {
   const appName = String(contact.app_name || 'your product').trim();
-  const listingUrl = `https://strategic-flow-audit.replit.app/directory/${toListingSlug(appName, contact.source_listing_id)}`;
+  const listingUrl = `https://audit.strategicflow.tech/directory/${toListingSlug(appName, contact.source_listing_id)}`;
   const replaceTokens = value => String(value || '')
     .replace(/\{\{app_name\}\}/g, appName)
     .replace(/\{\{listing_url\}\}/g, listingUrl);
@@ -7197,7 +7200,46 @@ function renderToolindexPhMessage(template, contact) {
   };
 }
 
+// Idempotent data fix, runs at every startup: stored blog posts and campaign
+// templates must not claim the old ToolIndex Domain Rating.
+async function removeStoredDrClaims() {
+  const fields = ['title', 'excerpt', 'meta_description', 'keyword', 'content'];
+  const { rows } = await pool.query(`SELECT id, ${fields.join(', ')} FROM blog_auto_posts`);
+  let posts = 0;
+  for (const row of rows) {
+    const next = fields.map(field => removeDrClaims(row[field]));
+    if (fields.every((field, i) => next[i] === String(row[field] || ''))) continue;
+    await pool.query(
+      `UPDATE blog_auto_posts SET ${fields.map((field, i) => `${field}=$${i + 2}`).join(', ')} WHERE id=$1`,
+      [row.id, ...next]
+    );
+    posts++;
+  }
+  let templates = 0;
+  const stored = await pool.query(
+    `SELECT template_kind, subject_template, body_template
+       FROM toolindex_outreach_campaign_templates WHERE campaign_key=$1`,
+    [TOOLINDEX_PH_CAMPAIGN_KEY]
+  );
+  for (const row of stored.rows) {
+    const current = TOOLINDEX_PH_TEMPLATES[row.template_kind];
+    if (!current || !DR_CLAIM.test(`${row.subject_template} ${row.body_template}`)) continue;
+    await pool.query(
+      `UPDATE toolindex_outreach_campaign_templates
+          SET subject_template=$3, body_template=$4, updated_at=NOW()
+        WHERE campaign_key=$1 AND template_kind=$2`,
+      [TOOLINDEX_PH_CAMPAIGN_KEY, row.template_kind, current.subject, current.body]
+    );
+    templates++;
+  }
+  if (posts || templates) console.log(`[dr-claims] cleaned ${posts} blog posts and ${templates} campaign templates`);
+}
+
 async function sendToolindexPhWithRetry(params) {
+  // Never send stored copy that still carries the outdated claim.
+  if (DR_CLAIM.test(`${params.subject} ${params.text}`)) {
+    return { error: { message: 'blocked: template still claims the old Domain Rating' } };
+  }
   const maxAttempts = 3;
   let lastResult = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -7556,7 +7598,7 @@ async function queueClaimNewsletterConfirmation(email, listingId, { newConsent =
       : { pending: true, skipped: 'confirmation_in_progress' };
   }
 
-  const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+  const baseUrl = PUBLIC_LINK_URL;
   const confirmUrl = `${baseUrl}/newsletter/confirm?token=${encodeURIComponent(token)}`;
   const hookHtml = hookPost
     ? `<div style="border-left:3px solid #00d4c8;padding:12px 16px;margin:0 0 22px;background:#0b1b2d;">
@@ -7766,7 +7808,7 @@ That silence scales with the team. Every new lifecycle campaign built on the sam
 
 Strategic Flow runs your last onboarding email through a 7-point Decision Friction Model to find the exact point the click breaks down, then rebuilds the asset around that specific fix instead of guessing at another redesign.
 
-See exactly where your last onboarding email lost the click: https://strategic-flow-audit.replit.app/`,
+See exactly where your last onboarding email lost the click: https://audit.strategicflow.tech/`,
   },
   2: {
     subject: 'Your onboarding emails are bleeding clicks the same way {{company}}\'s did',
@@ -7774,7 +7816,7 @@ See exactly where your last onboarding email lost the click: https://strategic-f
 
 Rewriting for tone won't close that gap. A softer sentence doesn't change whether the reader moves from open to click. Only a different sequence of consequence, proof, and action does that, which is why most rebuilds fail even when the copy reads better.
 
-The 7-point Decision Friction Model exists to find which of the 7 structural failures is blocking your click, then rebuild only that failure point. See the method applied, free, on your own sequence: https://strategic-flow-audit.replit.app/`,
+The 7-point Decision Friction Model exists to find which of the 7 structural failures is blocking your click, then rebuild only that failure point. See the method applied, free, on your own sequence: https://audit.strategicflow.tech/`,
   },
   3: {
     subject: 'Your open-to-click gap gets rebuilt into every new sequence you add',
@@ -7782,7 +7824,7 @@ The 7-point Decision Friction Model exists to find which of the 7 structural fai
 
 The gap between open and click in {{company}}'s onboarding emails doesn't close on its own. As your lifecycle team grows, that gap gets copied into every new sequence someone builds, so it compounds instead of shrinking.
 
-The audit takes less time than reading this email took. It shows exactly where the gap starts in your current flow and what to fix first: https://strategic-flow-audit.replit.app/
+The audit takes less time than reading this email took. It shows exactly where the gap starts in your current flow and what to fix first: https://audit.strategicflow.tech/
 
 If not, no more notes from me on this.`,
   },
@@ -8563,7 +8605,7 @@ app.get('/admin/run-followup-batch', async (req, res) => {
       }
       try {
         const slug = toListingSlug(listing.name, listing.id);
-        const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+        const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
         const { subject, html: followUpHtml, text: followUpText } = buildClaimFollowupEmail(listing.name, listingUrl, listing.contact_email);
         const sendResult = await resend.emails.send({
           from: SENDER, to: listing.contact_email, replyTo: 'strategicflow@proton.me',
@@ -8663,7 +8705,7 @@ app.post('/admin/run-followup2-batch', async (req, res) => {
       try {
         const slug = toListingSlug(listing.name, listing.id);
         const listingUrl =
-          `https://strategic-flow-audit.replit.app/directory/${slug}`;
+          `https://audit.strategicflow.tech/directory/${slug}`;
         const name = listing.name;
         const subject =
           `${name}'s ToolIndex listing is ready to claim`;
@@ -8712,13 +8754,13 @@ app.post('/admin/run-followup2-batch', async (req, res) => {
  <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;">
    <strong>Alex Iliescu</strong><br>
    Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>
-   ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">strategic-flow-audit.replit.app/directory</a><br>
+   ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;">audit.strategicflow.tech/directory</a><br>
    LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#00d4c8;">linkedin.com/in/strategic-flow-tech</a><br>
    Tenerife, Spain
  </p>
  ${buildUnsubFooterHtml(listing.contact_email)}
  </div>`;
-        const text = `Hi,\n\nWe prepared a ToolIndex listing for ${name}. It is still unclaimed, so your team can review the description, links, and logo.\n\nClaiming lets you:\n  ✓ Edit your profile (description, logo, links)\n  ✓ Keep a public product listing with a dofollow link to your site\n  ✓ Receive leaderboard visibility from visitor votes\n\nOptional upgrades after claiming:\n  → Featured: pinned at top of directory, from $9/mo\n  → Boost: 24h jump to top of leaderboard, one-time\n\nReview the ${name} listing: ${listingUrl}\n\nNo payment is needed to claim the basic listing or edit its profile.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
+        const text = `Hi,\n\nWe prepared a ToolIndex listing for ${name}. It is still unclaimed, so your team can review the description, links, and logo.\n\nClaiming lets you:\n  ✓ Edit your profile (description, logo, links)\n  ✓ Keep a public product listing with a dofollow link to your site\n  ✓ Receive leaderboard visibility from visitor votes\n\nOptional upgrades after claiming:\n  → Featured: pinned at top of directory, from $9/mo\n  → Boost: 24h jump to top of leaderboard, one-time\n\nReview the ${name} listing: ${listingUrl}\n\nNo payment is needed to claim the basic listing or edit its profile.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://audit.strategicflow.tech/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
 
         await resend.emails.send({
           from: SENDER,
@@ -8786,7 +8828,7 @@ app.get('/admin/send-claim-outreach-batch', async (req, res) => {
       }
       try {
         const slug = toListingSlug(listing.name, listing.id);
-        const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+        const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
         const { subject, html: htmlBody, text: textBody } = buildClaimOutreachEmail(listing.name, listingUrl, listing.ai_insights, listing.contact_email);
         await resend.emails.send({
           from: SENDER, to: listing.contact_email, replyTo: 'strategicflow@proton.me',
@@ -8887,7 +8929,7 @@ app.post('/admin/extract-contacts-deep', async (req, res) => {
             }
             try {
               const slug = toListingSlug(listing.name, listing.id);
-              const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+              const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
               const { subject, html: htmlBody, text: textBody } = buildClaimOutreachEmail(listing.name, listingUrl, listing.ai_insights);
               await resend.emails.send({ from: SENDER, to: listing.contact_email, replyTo: 'strategicflow@proton.me', subject, html: htmlBody, text: textBody });
               await pool.query(`UPDATE directory_listings SET outreach_emailed_at=NOW() WHERE id=$1`, [listing.id]);
@@ -9182,7 +9224,7 @@ app.post('/admin/send-blog-newsletter', async (req, res) => {
   if (input.test_to) {
     const testAddr = input.test_to;
     const { slug, title, excerpt, dateLabel } = post;
-    const postUrl = `https://strategic-flow-audit.replit.app/blog/${slug}`;
+    const postUrl = `https://audit.strategicflow.tech/blog/${slug}`;
     try {
       await resend.emails.send({
         from: SENDER, replyTo: 'strategicflow@proton.me', to: testAddr,
@@ -9193,7 +9235,7 @@ app.post('/admin/send-blog-newsletter', async (req, res) => {
           <p style="font-size:13px;font-family:monospace;color:#4a7a9a;margin:0 0 16px;">${dateLabel}</p>
           <p style="font-size:15px;color:#94a3b8;line-height:1.7;margin:0 0 24px;">${excerpt}</p>
           <a href="${postUrl}" style="display:inline-block;background:#00d4c8;color:#041214;font-weight:700;font-size:13px;padding:12px 26px;border-radius:8px;text-decoration:none;font-family:monospace;letter-spacing:.04em;">Read the full article →</a>
-          <p style="font-size:11px;color:#2a4a6a;margin-top:28px;line-height:1.5;">You're receiving this because your product has a verified claimed listing on ToolIndex. <a href="https://strategic-flow-audit.replit.app/directory" style="color:#2a6a6a;">View directory →</a></p>
+          <p style="font-size:11px;color:#2a4a6a;margin-top:28px;line-height:1.5;">You're receiving this because your product has a verified claimed listing on ToolIndex. <a href="https://audit.strategicflow.tech/directory" style="color:#2a6a6a;">View directory →</a></p>
           ${buildUnsubFooterHtml(testAddr)}
         </div>`
       });
@@ -11413,7 +11455,7 @@ ${nextBefore ? `<div class="pager"><a href="/admin/security-audit/view?before=${
 
 // ── Admin: Playbook launch campaign ──────────────────────────────────────────
 const PLAYBOOK_LAUNCH_SUBJECT = 'AI already decided if you\'re worth recommending';
-const BASE_URL = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+const BASE_URL = PUBLIC_LINK_URL;
 
 function buildPlaybookLaunchEmailHtml(previewOnly = false) {
   const chapterUrl = `${BASE_URL}/playbook/chapter-1`;
@@ -11895,7 +11937,7 @@ async function handleDirectoryPayment(session) {
           <h2 style="font-size:18px;margin:0 0 12px;"><strong>${escHtml(boostedName)}</strong> just purchased a <em>${escHtml(tierLabel)}</em> in <strong>${escHtml(category)}</strong></h2>
           <p style="color:#94a3b8;font-size:14px;line-height:1.6;margin:0 0 16px;">Your listing <strong>${escHtml(comp.name)}</strong> is now <strong>#${comp.cat_rank + 1}</strong> in the ${escHtml(category)} category.</p>
           <p style="font-size:13px;color:#94a3b8;">Want to reclaim the top spot? A Daily Boost ($9) pins you to #1 for 24 hours.</p>
-          <a href="https://strategic-flow-audit.replit.app/directory" style="display:inline-block;margin-top:16px;padding:10px 20px;background:#00d4c8;color:#041214;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">View Directory →</a>
+          <a href="https://audit.strategicflow.tech/directory" style="display:inline-block;margin-top:16px;padding:10px 20px;background:#00d4c8;color:#041214;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">View Directory →</a>
           ${buildUnsubFooterHtml(comp.owner_email)}
         </div>`
       }).catch(() => {});
@@ -13218,7 +13260,7 @@ async function notifyDailyLeaderboardFounders() {
       ? 21 - row.position
       : Math.min(DAILY_LEADERBOARD_SEED_MAX, Number(row.raw_period_votes || 0));
     const slug = toListingSlug(row.name, row.listing_id);
-    const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+    const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
     try {
       const sendResult = await resend.emails.send({
         _allowDailyLeaderboardNotification: true,
@@ -13456,7 +13498,7 @@ async function handleSponsorPayment(session) {
         <p>Your brand <strong>${sponsor_name}</strong> is now showing in the <strong>${sponsorCategory}</strong> sidebar placement on ToolIndex.</p>
         <p><strong>Expires:</strong> ${expires.toDateString()}</p>
         <p>To update your logo, tagline, or website at any time — no need to repurchase — visit the sponsor page and click <em>Manage my sponsorship</em>:</p>
-        <p><a href="https://strategic-flow-audit.replit.app/sponsor" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;">Manage sponsorship →</a></p>
+        <p><a href="https://audit.strategicflow.tech/sponsor" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;">Manage sponsorship →</a></p>
         <p style="color:#888;font-size:12px;">Questions? Reply to this email.</p>
       </div>`
     }).catch(() => {});
@@ -13527,7 +13569,7 @@ async function expireSponsors() {
             <h2 style="color:#00d4c8;">Your sponsorship has ended</h2>
             <p>Your ToolIndex sidebar slot for <strong>${s.sponsor_name}</strong> expired today.</p>
             <p>A new slot may be available — renew to get back in front of founders browsing 566+ SaaS tools:</p>
-            <p><a href="https://strategic-flow-audit.replit.app/sponsor" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;">Renew sponsorship →</a></p>
+            <p><a href="https://audit.strategicflow.tech/sponsor" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;">Renew sponsorship →</a></p>
             <p style="color:#888;font-size:12px;">Thanks for sponsoring ToolIndex.</p>
           </div>`
         }).catch(() => {});
@@ -13558,7 +13600,7 @@ async function checkSponsorRenewals() {
           <h2 style="color:#00d4c8;">Sponsorship expiring soon</h2>
           <p>Your ToolIndex sidebar slot for <strong>${s.sponsor_name}</strong> expires on <strong>${new Date(s.expires_at).toDateString()}</strong> — ${daysLeft} day${daysLeft !== 1 ? 's' : ''} from now.</p>
           <p>Renew now to stay visible across every ToolIndex listing page:</p>
-          <p><a href="https://strategic-flow-audit.replit.app/sponsor" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;">Renew sponsorship →</a></p>
+          <p><a href="https://audit.strategicflow.tech/sponsor" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;">Renew sponsorship →</a></p>
           <p style="color:#888;font-size:12px;">If you don't renew, your slot will open up after expiry.</p>
         </div>`
       }).catch(() => {});
@@ -13599,7 +13641,7 @@ async function checkRelaunchWindows() {
       if (BYPASS_EMAILS.has((row.claimed_by || '').toLowerCase())) continue;
 
       const slug    = toListingSlug(row.name, row.id);
-      const pageUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+      const pageUrl = `https://audit.strategicflow.tech/directory/${slug}`;
       const marketingEligible = await isConfirmedNewsletterContact(row.claimed_by);
 
       try {
@@ -13617,7 +13659,7 @@ async function checkRelaunchWindows() {
               <p style="margin:0 0 18px;font-size:14px;color:#1e3a5f;line-height:1.6;">Relaunching resets your listing to the top of the <strong>New Today</strong> feed, giving fresh visitors a first look at your product.</p>
               <a href="${pageUrl}" style="display:inline-block;background:#00d4c8;color:#0a1628;padding:12px 26px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;letter-spacing:.02em;">Relaunch ${row.name} now →</a>
               <p style="margin:20px 0 0;font-size:12px;color:#7a9ab8;line-height:1.5;">You'll see the Relaunch button on your listing page once you verify ownership. Your next window opens 30 days after you relaunch.</p>
-              ${marketingEligible ? `<p style="margin:12px 0 0;font-size:11px;color:#aabdd0;">Want unlimited relaunches with no 30-day wait? <a href="https://strategic-flow-audit.replit.app/directory#packages" style="color:#0ea5e9;">Upgrade to Founder Pack →</a></p>${buildUnsubFooterHtml(row.claimed_by)}` : ''}
+              ${marketingEligible ? `<p style="margin:12px 0 0;font-size:11px;color:#aabdd0;">Want unlimited relaunches with no 30-day wait? <a href="https://audit.strategicflow.tech/directory#packages" style="color:#0ea5e9;">Upgrade to Founder Pack →</a></p>${buildUnsubFooterHtml(row.claimed_by)}` : ''}
             </div>
           </div>`
         });
@@ -13733,7 +13775,7 @@ async function sendBlogNewsletter(post) {
     throw error;
   }
 
-  const postUrl = `https://strategic-flow-audit.replit.app/blog/${slug}`;
+  const postUrl = `https://audit.strategicflow.tech/blog/${slug}`;
   let sent = 0, skipped = 0, errors = 0;
   let suppressionSkipped = 0;
 
@@ -13762,7 +13804,7 @@ async function sendBlogNewsletter(post) {
           <p style="font-size:13px;font-family:monospace;color:#4a7a9a;margin:0 0 16px;">${dateLabel}</p>
           <p style="font-size:15px;color:#94a3b8;line-height:1.7;margin:0 0 24px;">${excerpt}</p>
           <a href="${postUrl}" style="display:inline-block;background:#00d4c8;color:#041214;font-weight:700;font-size:13px;padding:12px 26px;border-radius:8px;text-decoration:none;font-family:monospace;letter-spacing:.04em;">Read the full article →</a>
-          <p style="font-size:11px;color:#2a4a6a;margin-top:28px;line-height:1.5;">You're receiving this because ${escapeHtml(listingNames || 'your product')} has a verified claimed listing on ToolIndex. <a href="https://strategic-flow-audit.replit.app/directory" style="color:#2a6a6a;">View directory →</a></p>
+          <p style="font-size:11px;color:#2a4a6a;margin-top:28px;line-height:1.5;">You're receiving this because ${escapeHtml(listingNames || 'your product')} has a verified claimed listing on ToolIndex. <a href="https://audit.strategicflow.tech/directory" style="color:#2a6a6a;">View directory →</a></p>
           ${buildUnsubFooterHtml(email)}
         </div>`
       });
@@ -14367,7 +14409,7 @@ async function runWeeklySpotlightNewsletter() {
     const templateId = (c || 0) % 4;
 
     const slug       = toListingSlug(listing.name, listing.id);
-    const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+    const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
     const { subject, html, text } = buildWeeklySpotlightEmail(
       templateId, listing.name, listingUrl, email, weeklyNewCount
     );
@@ -14486,7 +14528,7 @@ function buildStartupOfWeekSvg(listing) {
   <rect x="60" y="600" width="1080" height="1" fill="#f5c842" opacity=".1"/>
 
   <!-- Corner mark -->
-  <text x="60" y="592" font-family="Arial,sans-serif" font-size="13" fill="#334455" opacity=".7">strategic-flow-audit.replit.app/directory</text>
+  <text x="60" y="592" font-family="Arial,sans-serif" font-size="13" fill="#334455" opacity=".7">audit.strategicflow.tech/directory</text>
 </svg>`;
 }
 
@@ -14540,14 +14582,14 @@ async function sendStartupOfWeekEmail(listingId) {
 
     // ── Build email ────────────────────────────────────────────────────────
     const slug       = toListingSlug(listing.name, listing.id);
-    const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
-    const imageUrl   = `https://strategic-flow-audit.replit.app/api/startup-of-the-week/${listing.id}.svg`;
+    const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
+    const imageUrl   = `https://audit.strategicflow.tech/api/startup-of-the-week/${listing.id}.svg`;
     const subject    = `🏆 ${listing.name} is this week's Startup of the Week on ToolIndex`;
     const promoHtml  = listing.marketing_eligible
-      ? `<p style="margin:0 0 8px;font-size:13px;color:#556677;line-height:1.6;">Want to lock in more visibility? <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;text-decoration:none;">Weekly Feature</a> keeps your listing at the top for 14 days and adds a Spotlight Article on the ToolIndex blog with a link to your site.</p>`
+      ? `<p style="margin:0 0 8px;font-size:13px;color:#556677;line-height:1.6;">Want to lock in more visibility? <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;text-decoration:none;">Weekly Feature</a> keeps your listing at the top for 14 days and adds a Spotlight Article on the ToolIndex blog with a link to your site.</p>`
       : '';
     const promoText  = listing.marketing_eligible
-      ? `\nWant to lock in more visibility? Weekly Feature keeps your listing at the top for 14 days and adds a Spotlight Article on the ToolIndex blog with a link to your site: https://strategic-flow-audit.replit.app/directory\n`
+      ? `\nWant to lock in more visibility? Weekly Feature keeps your listing at the top for 14 days and adds a Spotlight Article on the ToolIndex blog with a link to your site: https://audit.strategicflow.tech/directory\n`
       : '';
     const footerHtml = listing.marketing_eligible
       ? buildUnsubFooterHtml(email)
@@ -14574,7 +14616,7 @@ async function sendStartupOfWeekEmail(listingId) {
 
   <!-- Body -->
   <tr><td style="background:#111820;border:1px solid rgba(245,200,66,.25);border-top:none;border-radius:0 0 16px 16px;padding:28px 36px 36px;">
-    <p style="margin:0 0 18px;font-size:15px;color:#c8d4e0;line-height:1.7;">Congratulations — your listing earned <strong style="color:#f5c842;">Startup of the Week</strong> on <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;text-decoration:none;">ToolIndex</a> based entirely on real votes from real people. No purchased placement, no algorithm boost — just the community picking you.</p>
+    <p style="margin:0 0 18px;font-size:15px;color:#c8d4e0;line-height:1.7;">Congratulations — your listing earned <strong style="color:#f5c842;">Startup of the Week</strong> on <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;text-decoration:none;">ToolIndex</a> based entirely on real votes from real people. No purchased placement, no algorithm boost — just the community picking you.</p>
 
     <p style="margin:0 0 18px;font-size:15px;color:#c8d4e0;line-height:1.7;">A new week starts Monday. Share your win before then — the badge above is yours to post anywhere.</p>
 
@@ -15466,7 +15508,7 @@ app.post('/api/directory/vote/:id', directoryEventCors, async (req, res) => {
         to:      claimedBy,
         subject: `Your listing "${listingName}" just got its first vote 🎉`,
         html: `<p>Good news — someone upvoted your listing <strong>${listingName}</strong> on the Strategic Flow directory.</p>
-               <p><a href="https://strategic-flow-audit.replit.app/directory">View the directory →</a></p>
+               <p><a href="https://audit.strategicflow.tech/directory">View the directory →</a></p>
                <p style="color:#888;font-size:12px;">You're receiving this because you claimed this listing.</p>`
       }).catch(() => {});
     }
@@ -15517,7 +15559,7 @@ app.post('/api/directory/vote/:id', directoryEventCors, async (req, res) => {
               <p style="color:#00d4c8;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px;">ToolIndex — Rank Change Alert</p>
               <h2 style="font-size:18px;margin:0 0 12px;"><strong>${escHtml(listingName)}</strong> moved ahead of <strong>${escHtml(comp.name)}</strong> in <strong>${escHtml(category)}</strong></h2>
               <p style="color:#94a3b8;font-size:14px;line-height:1.6;margin:0 0 16px;">Your listing is now <strong>#${comp.their_rank}</strong> in this category. A Daily Boost ($9) pins you back to #1 for 24 hours.</p>
-              <a href="https://strategic-flow-audit.replit.app/directory" style="display:inline-block;margin-top:8px;padding:10px 20px;background:#00d4c8;color:#041214;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">Reclaim your spot →</a>
+              <a href="https://audit.strategicflow.tech/directory" style="display:inline-block;margin-top:8px;padding:10px 20px;background:#00d4c8;color:#041214;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">Reclaim your spot →</a>
               ${buildUnsubFooterHtml(comp.owner_email)}
             </div>`
           }).catch(() => {});
@@ -16211,7 +16253,7 @@ Screenshots: ${listingState.screenshot_count}`;
 
 async function sendFounderPackHealthAlert(listing, changes) {
   const slug = toListingSlug(listing.name, listing.id);
-  const pageUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+  const pageUrl = `https://audit.strategicflow.tech/directory/${slug}`;
   const rows = changes.map(change =>
     `<tr><td style="padding:8px 10px;border-bottom:1px solid #dbe5ef;color:#52657a;">${escHtml(change.label)}</td>` +
     `<td style="padding:8px 10px;border-bottom:1px solid #dbe5ef;color:#9b3348;">${escHtml(String(change.before || '—').slice(0, 260))}</td>` +
@@ -16935,7 +16977,7 @@ app.post('/api/directory/claim/confirm-backlink', async (req, res) => {
                     <div style="font-size:24px;font-weight:800;color:#00d4c8;font-family:monospace;line-height:1;">$9</div>
                     <div style="font-size:11px;color:#7a9ab8;margin-bottom:10px;">one time</div>
                     <ul style="font-size:11px;color:#7a9ab8;padding-left:14px;margin:0 0 12px;line-height:1.7;"><li>24h #1 slot in grid</li><li>Instant activation</li><li>No subscription</li></ul>
-                    <a href="https://strategic-flow-audit.replit.app/directory#packages" style="display:block;text-align:center;background:#00d4c8;color:#041214;font-weight:700;font-size:11px;padding:8px 4px;border-radius:7px;text-decoration:none;font-family:monospace;">Boost now →</a>
+                    <a href="https://audit.strategicflow.tech/directory#packages" style="display:block;text-align:center;background:#00d4c8;color:#041214;font-weight:700;font-size:11px;padding:8px 4px;border-radius:7px;text-decoration:none;font-family:monospace;">Boost now →</a>
                   </div>
                 </td>
                 <td width="36%" valign="top" style="padding-right:8px;">
@@ -16945,7 +16987,7 @@ app.post('/api/directory/claim/confirm-backlink', async (req, res) => {
                     <div style="font-size:24px;font-weight:800;color:#f59e0b;font-family:monospace;line-height:1;">$19</div>
                     <div style="font-size:11px;color:#7a9ab8;margin-bottom:10px;">14 days</div>
                     <ul style="font-size:11px;color:#7a9ab8;padding-left:14px;margin:0 0 12px;line-height:1.7;"><li>Featured spotlight section</li><li>Gold badge on card</li><li>Priority placement in grid</li></ul>
-                    <a href="https://strategic-flow-audit.replit.app/directory#packages" style="display:block;text-align:center;background:#f59e0b;color:#000;font-weight:700;font-size:11px;padding:8px 4px;border-radius:7px;text-decoration:none;font-family:monospace;">Feature my listing →</a>
+                    <a href="https://audit.strategicflow.tech/directory#packages" style="display:block;text-align:center;background:#f59e0b;color:#000;font-weight:700;font-size:11px;padding:8px 4px;border-radius:7px;text-decoration:none;font-family:monospace;">Feature my listing →</a>
                   </div>
                 </td>
                 <td width="32%" valign="top">
@@ -16954,7 +16996,7 @@ app.post('/api/directory/claim/confirm-backlink', async (req, res) => {
                     <div style="font-size:24px;font-weight:800;color:#a78bfa;font-family:monospace;line-height:1;">$49</div>
                     <div style="font-size:11px;color:#7a9ab8;margin-bottom:10px;">one time</div>
                     <ul style="font-size:11px;color:#7a9ab8;padding-left:14px;margin:0 0 12px;line-height:1.7;"><li>10–15 votes/day automatic</li><li>Premium badge + top placement</li><li>Unlimited relaunches</li></ul>
-                    <a href="https://strategic-flow-audit.replit.app/directory#packages" style="display:block;text-align:center;background:rgba(167,139,250,.18);color:#a78bfa;font-weight:700;font-size:11px;padding:8px 4px;border-radius:7px;text-decoration:none;font-family:monospace;border:1px solid rgba(167,139,250,.4);">Go Founder Pack →</a>
+                    <a href="https://audit.strategicflow.tech/directory#packages" style="display:block;text-align:center;background:rgba(167,139,250,.18);color:#a78bfa;font-weight:700;font-size:11px;padding:8px 4px;border-radius:7px;text-decoration:none;font-family:monospace;border:1px solid rgba(167,139,250,.4);">Go Founder Pack →</a>
                   </div>
                 </td>
               </tr>
@@ -16973,7 +17015,7 @@ app.post('/api/directory/claim/confirm-backlink', async (req, res) => {
             <h2 style="font-size:22px;font-weight:800;color:#ffffff;margin:0 0 8px;">Listing claimed ✓</h2>
             <p style="font-size:14px;color:#7a9ab8;margin:0 0 6px;">You're now the verified owner of <strong style="color:#e8f0fa;">${name}</strong>.</p>
             <p style="font-size:13px;color:#7a9ab8;margin:0 0 16px;">Your dofollow backlink from ToolIndex is live. You can edit your description, logo, and screenshots directly on your listing card.</p>
-            <a href="https://strategic-flow-audit.replit.app/directory/${toListingSlug(name, listing_id)}" style="display:inline-block;background:#00d4c8;color:#041214;font-weight:700;font-size:13px;padding:10px 20px;border-radius:8px;text-decoration:none;font-family:monospace;letter-spacing:.04em;">View my listing →</a>
+            <a href="https://audit.strategicflow.tech/directory/${toListingSlug(name, listing_id)}" style="display:inline-block;background:#00d4c8;color:#041214;font-weight:700;font-size:13px;padding:10px 20px;border-radius:8px;text-decoration:none;font-family:monospace;letter-spacing:.04em;">View my listing →</a>
           </div>
           ${promotionHtml}
         </div>`
@@ -17901,15 +17943,15 @@ app.post('/api/friction-model/subscribe', async (req, res) => {
       [trimmed]
     );
 
-    const guideUrl = 'https://strategic-flow-audit.replit.app/friction-model/guide';
+    const guideUrl = 'https://audit.strategicflow.tech/friction-model/guide';
     const htmlBody = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#1a1a2e;line-height:1.7;font-size:15px;">
 <p>Hi,</p>
 <p>Here's your copy of <strong>The Decision Friction Model</strong> — the 7-point framework and 7 failure patterns behind 67 real SaaS email teardowns.</p>
 <p style="margin:28px 0;"><a href="${guideUrl}" style="display:inline-block;background:#34D399;color:#06231A;padding:13px 28px;text-decoration:none;font-weight:700;border-radius:6px;font-size:15px;">Read the guide →</a></p>
 <p style="font-size:14px;color:#555;">Or copy this link: <a href="${guideUrl}" style="color:#22D3EE;">${guideUrl}</a></p>
-<p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#22D3EE;">strategicflow.tech</a><br>ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#22D3EE;">strategic-flow-audit.replit.app/directory</a><br>LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#22D3EE;">linkedin.com/in/strategic-flow-tech</a><br>Tenerife, Spain</p>
+<p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;"><strong>Alex Iliescu</strong><br>Strategic Flow — <a href="https://strategicflow.tech" style="color:#22D3EE;">strategicflow.tech</a><br>ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#22D3EE;">audit.strategicflow.tech/directory</a><br>LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#22D3EE;">linkedin.com/in/strategic-flow-tech</a><br>Tenerife, Spain</p>
 </div>`;
-    const textBody = `Hi,\n\nHere's your copy of The Decision Friction Model — the 7-point framework and 7 failure patterns behind 67 real SaaS email teardowns.\n\nRead the guide here: ${guideUrl}\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain`;
+    const textBody = `Hi,\n\nHere's your copy of The Decision Friction Model — the 7-point framework and 7 failure patterns behind 67 real SaaS email teardowns.\n\nRead the guide here: ${guideUrl}\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://audit.strategicflow.tech/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain`;
 
     await resend.emails.send({
       from:    SENDER,
@@ -18333,7 +18375,7 @@ a{color:#00d4c8;text-decoration:none;}a:hover{text-decoration:underline;}</style
   <h1>You're unsubscribed</h1>
   <p class="email">${norm}</p>
   <p>You won't receive any more marketing emails from ToolIndex or Strategic Flow.</p>
-  <p style="margin-top:24px;font-size:13px;">Changed your mind? <a href="https://strategic-flow-audit.replit.app/directory">Visit ToolIndex →</a></p>
+  <p style="margin-top:24px;font-size:13px;">Changed your mind? <a href="https://audit.strategicflow.tech/directory">Visit ToolIndex →</a></p>
 </div>
 </body></html>`);
 });
@@ -18560,7 +18602,7 @@ const BLOG_POSTS = [
   { slug: 'audit-saas-product-emails-checklist', title: 'How to Audit SaaS Product Emails for Structural and Conversion Issues (7-Point Checklist)', excerpt: 'Opens are fine. Clicks aren\'t. A practical framework for diagnosing structural vs. deliverability failures in onboarding, trial, and promo emails — before touching a word of copy.', date: '2026-08-15', dateLabel: 'Aug 15, 2026 · 7 min read' },
   { slug: 'saas-directory-submission-2026', title: 'SaaS Directory Submission 2026: Link Attributes, Approval, and Referral Traffic', excerpt: 'Compare SaaS directory submissions by link attributes, approval speed, and referral traffic. Review each listing and source before drawing conclusions.', date: '2026-08-14', dateLabel: 'Aug 14, 2026 · 8 min read' },
   { slug: 'ai-search-visibility-case-study-toolindex', title: 'I Asked Perplexity What It Knew About My SaaS Directory. Here\'s What Came Back — and What I Fixed.', excerpt: 'A live Perplexity test on "best free SaaS directories 2026" returned 10 cited sources. ToolIndex wasn\'t one of them. Here\'s what all 10 had in common, the structured-content fix that changed our citability, and the unexpected named-entity collision that almost mislabeled our own methodology.', date: '2026-08-12', dateLabel: 'Aug 12, 2026 · 8 min read' },
-  { slug: 'domain-rating-explained-dr86-vs-low-dr-backlinks', title: 'Domain Rating Explained: How Backlink Scores Work', excerpt: 'A practical explanation of Domain Rating, what it measures, why it operates on a logarithmic scale, and how to evaluate backlink sources.', date: '2026-08-10', dateLabel: 'Aug 10, 2026 · 8 min read' },
+  { slug: 'domain-rating-explained-low-vs-high-dr-backlinks', title: 'Domain Rating Explained: How Backlink Scores Work', excerpt: 'A practical explanation of Domain Rating, what it measures, why it operates on a logarithmic scale, and how to evaluate backlink sources.', date: '2026-08-10', dateLabel: 'Aug 10, 2026 · 8 min read' },
   { slug: 'directory-submission-times-2026',           title: 'Directory Submission Times in 2026: Which SaaS Directories Approve Instantly, and Which Make You Wait Weeks', excerpt: 'A real comparison of approval speed across the top SaaS directories in 2026. Some list your product in seconds. Others leave founders checking a status page for over a week with no answer.', date: '2026-08-09', dateLabel: 'Aug 9, 2026 · 9 min read' },
   { slug: 'do-ai-search-engines-crawl-saas-directories', title: 'Do AI Search Engines Actually Crawl SaaS Directories? What ChatGPT, Perplexity and Claude Cite in 2026', excerpt: 'AI answer engines cite sources differently than Google. Here is what actually gets pulled into an AI answer when someone asks about SaaS tools, and where directory listings fit in.', date: '2026-08-09', dateLabel: 'Aug 9, 2026 · 8 min read' },
   { slug: 'best-free-saas-directories-2026',        title: 'Free SaaS Directories in 2026: A Comparison', excerpt: 'Compare free directories for SaaS founders, including submission processes, link attributes, and community discovery options.', date: '2026-08-08', dateLabel: 'Aug 8, 2026 · 8 min read' },
@@ -18573,6 +18615,7 @@ const BLOG_POSTS = [
 // This former generated card has no persisted article body. Keep its inbound
 // URL useful, but never advertise a redirect/404 as a crawlable article.
 const BLOG_LEGACY_REDIRECTS = Object.freeze({
+  [DR_OLD_SLUG]: DR_NEW_SLUG,
   'saas-directory-submission-2026-best-backlinks': 'saas-directory-submission-2026',
 });
 async function getLatestReadableBlogPost(queryable = pool, requestId = null, onError = null) {
@@ -18803,7 +18846,7 @@ app.post('/auth/magic', async (req, res) => {
     [token, email, expiresAt]
   );
 
-  const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+  const baseUrl = PUBLIC_LINK_URL;
   const magicLink = `${baseUrl}/auth/verify/${token}`;
 
   try {
@@ -20397,6 +20440,8 @@ async function setupDB() {
     )
   `).catch(e => console.error('[DB] blog_auto_posts:', e.message));
 
+  await removeStoredDrClaims().catch(e => console.error('[dr-claims] cleanup failed:', e.message));
+
   // Load previously auto-generated posts into in-memory BLOG_POSTS (prepend newest first)
   try {
     const { rows: autoPosts } = await pool.query(`
@@ -21902,7 +21947,7 @@ function buildNewsletterHTML(company, subject, body, brandDNA, options = {}) {
   body    = safeVal(body);
   // Abort immediately if either critical field is blank — caller should have already validated
   if (!subject && !body) return '<!-- buildNewsletterHTML: missing subject and body -->';
-  const { tier = 'free_trial', originalBody = '', ctaHref = 'https://strategic-flow-audit.replit.app', heroKeyword = '', contentStyle = '', flatFields = null, sourceHtml = '', featureCards = null, emailType: htmlEmailType = '', labelBefore = 'Before', labelAfter = 'After' } = options;
+  const { tier = 'free_trial', originalBody = '', ctaHref = 'https://audit.strategicflow.tech', heroKeyword = '', contentStyle = '', flatFields = null, sourceHtml = '', featureCards = null, emailType: htmlEmailType = '', labelBefore = 'Before', labelAfter = 'After' } = options;
 
   // Extract ONLY brand accent colors — the template always uses its own dark palette.
   const { primaryColor: rawPrimary, accentColor: rawAccent, primaryText, accentText } = getEmailColors(brandDNA);
@@ -22576,7 +22621,7 @@ function buildNewsletterHTML(company, subject, body, brandDNA, options = {}) {
     ${taglineText}
     ${['lite','growth','high_impact','architecture'].includes(tier)
       ? `<p style="font-size:11px;color:${footerMuted};margin:8px 0 0;"><a href="#" style="color:${footerMuted};text-decoration:underline;">Unsubscribe</a> &nbsp;·&nbsp; <a href="#" style="color:${footerMuted};text-decoration:underline;">Manage preferences</a></p>`
-      : `<p style="font-size:11px;color:${footerText};margin:8px 0 4px;">Rebuilt by <a href="https://strategic-flow-audit.replit.app" style="color:${accentColor};text-decoration:none;">Strategic Flow</a></p><p style="font-size:11px;color:${footerMuted};margin:0;"><a href="#" style="color:${footerMuted};text-decoration:underline;">Unsubscribe</a></p>`}
+      : `<p style="font-size:11px;color:${footerText};margin:8px 0 4px;">Rebuilt by <a href="https://audit.strategicflow.tech" style="color:${accentColor};text-decoration:none;">Strategic Flow</a></p><p style="font-size:11px;color:${footerMuted};margin:0;"><a href="#" style="color:${footerMuted};text-decoration:underline;">Unsubscribe</a></p>`}
   </td></tr>
 </table></td></tr></table></body></html>`;
   return finalizeEmailHtml(_legacyHtml);
@@ -22651,7 +22696,7 @@ function stripMarkdown(text) {
 
 // Send the rebuilt newsletter to the user's email as an HTML attachment
 async function sendResultEmail(to, company, origSubject, rebuiltSubject, keyChanges, convHook, downloadHtml, labels = UI_LABELS.en) {
-  const APP_URL = 'https://strategic-flow-audit.replit.app';
+  const APP_URL = 'https://audit.strategicflow.tech';
   const changesHtml = (keyChanges || []).map(c => `<li style="margin-bottom:6px;">${c}</li>`).join('');
   const html = `
 <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#222;">
@@ -22673,7 +22718,7 @@ async function sendResultEmail(to, company, origSubject, rebuiltSubject, keyChan
         <a href="${APP_URL}" style="display:inline-block;color:#0a1628;font-weight:700;text-decoration:none;padding:12px 28px;font-size:14px;">Rebuild another newsletter →</a>
       </td></tr>
     </table>
-    <p style="font-size:11px;color:#aaa;margin-top:28px;border-top:1px solid #e0e0e0;padding-top:16px;">Strategic Flow · <a href="${APP_URL}" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+    <p style="font-size:11px;color:#aaa;margin-top:28px;border-top:1px solid #e0e0e0;padding-top:16px;">Strategic Flow · <a href="${APP_URL}" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
   </div>
 </div>`;
   try {
@@ -23191,7 +23236,7 @@ async function handleGenerate(req, res) {
               const downloadHtml = stripResendTracking(buildNewsletterHTML(
                 n.company || 'Your Company', n.rebuilt_subject, n.rebuilt_body, cachedDNA,
                 { tier: n.tier || 'free_trial', originalBody: n.original_body || '',
-                  ctaHref: cachedDNA?.url || 'https://strategic-flow-audit.replit.app',
+                  ctaHref: cachedDNA?.url || 'https://audit.strategicflow.tech',
                   heroImageUrl: cachedOgImage,
                   labelBefore: _cachedLabels.before, labelAfter: _cachedLabels.after }
               ));
@@ -23634,7 +23679,7 @@ async function handleGenerate(req, res) {
       || _extractCtaUrl(_pageRawHtml || '', pageUrl || '')
       || effectiveBrandDNA?.url
       || knownUrl
-      || 'https://strategic-flow-audit.replit.app';
+      || 'https://audit.strategicflow.tech';
 
     // Build HTML first, then strip any Resend tracking links before returning to frontend,
     // saving to DB, or attaching to email — must happen before res.json() and sendResultEmail().
@@ -24333,7 +24378,7 @@ async function sendMonthlyReportEmail(email) {
         </table>
       ` : ''}
 
-      <a href="https://strategic-flow-audit.replit.app/report.html" style="display:inline-block;background:#4A8FE7;color:#ffffff;padding:14px 28px;text-decoration:none;font-size:14px;font-weight:600;margin-bottom:32px;">
+      <a href="https://audit.strategicflow.tech/report.html" style="display:inline-block;background:#4A8FE7;color:#ffffff;padding:14px 28px;text-decoration:none;font-size:14px;font-weight:600;margin-bottom:32px;">
         View Full Report →
       </a>
 
@@ -25348,7 +25393,7 @@ app.get('/stripe/success', async (req, res) => {
   <p>Payment confirmed. Your Strategic Flow Architecture workspace is being set up.</p>
   <p><strong>Check your email</strong> — you'll receive a sign-in link within the next 2 minutes.</p>
   <div class="divider"></div>
-  <p class="note">strategicflow@proton.me · strategic-flow-audit.replit.app</p>
+  <p class="note">strategicflow@proton.me · audit.strategicflow.tech</p>
 </div>
 <!-- COOKIE CONSENT BANNER -->
 <div id="cookie-banner">
@@ -25398,7 +25443,7 @@ app.get('/stripe/success', async (req, res) => {
 // ─── WHY PRO ──────────────────────────────────────────────────────────────────
 
 async function sendWhyProMagicLink(email, token) {
-  const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+  const baseUrl = PUBLIC_LINK_URL;
   const link = `${baseUrl}/why/login?token=${token}`;
   const sendResult = await resend.emails.send({
     from: 'Strategic Flow <noreply@strategicflow.tech>',
@@ -25442,7 +25487,7 @@ app.get('/playbook', (req, res) => res.sendFile(path.join(__dirname, 'public', '
 // GET /playbook/chapter-1 — free chapter (directly shareable, not gated)
 app.get('/playbook/chapter-1', (req, res) => res.sendFile(path.join(__dirname, 'public', 'playbook', 'chapter1-free.html')));
 function playbookBaseUrl() {
-  return process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+  return PUBLIC_LINK_URL;
 }
 
 // GET /playbook/full — paid full playbook, gated by a verified purchase record.
@@ -25743,7 +25788,7 @@ app.get('/playbook-access', async (req, res) => {
   // Activate AI Visibility Pro for bundle purchasers
   if (isBundle && email) {
     try {
-      const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+      const baseUrl = PUBLIC_LINK_URL;
       await pool.query(`
         INSERT INTO ai_visibility_subscribers (email, company_slug, stripe_customer_id, stripe_subscription_id, status)
         VALUES ($1, NULL, $2, NULL, 'active')
@@ -26159,7 +26204,7 @@ app.post('/stripe/webhook', express.raw({ type: 'application/json' }), async (re
         [token, email, expiresAt]
       );
 
-      const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+      const baseUrl = PUBLIC_LINK_URL;
       const magicLink = `${baseUrl}/auth/verify/${token}`;
 
       await resend.emails.send({
@@ -26230,8 +26275,8 @@ const WELCOME_EMAIL_HTML = `
 <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#1a1a1a;padding:40px 32px;">
   <p style="margin:0 0 16px;">Hi,</p>
   <p style="margin:0 0 16px;">Your access is ready. Log in here:<br>
-    <a href="https://strategic-flow-audit.replit.app/login.html" style="color:#4A8FE7;">
-      https://strategic-flow-audit.replit.app/login.html
+    <a href="https://audit.strategicflow.tech/login.html" style="color:#4A8FE7;">
+      https://audit.strategicflow.tech/login.html
     </a>
   </p>
   <p style="margin:0 0 16px;">Enter this email address and click the magic link we send you. You will land directly on the Architecture dashboard.</p>
@@ -26377,7 +26422,7 @@ app.post('/webhook/stripe', async (req, res) => {
           html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#1a1a1a;padding:40px 32px;">
             <p style="margin:0 0 16px;">Your trial access is active.</p>
             <p style="margin:0 0 16px;">Log in here:<br>
-              <a href="https://strategic-flow-audit.replit.app/login.html" style="color:#4A8FE7;">https://strategic-flow-audit.replit.app/login.html</a>
+              <a href="https://audit.strategicflow.tech/login.html" style="color:#4A8FE7;">https://audit.strategicflow.tech/login.html</a>
             </p>
             <p style="margin:0 0 16px;">You have full access to all 19 Architecture tools for 3 days. Your card will only be charged if you do not cancel before the trial ends.</p>
             <p style="margin:0 0 16px;">Questions? Reply to this email.</p>
@@ -26556,7 +26601,7 @@ const SEQ_EMAILS = [
       <p>Run it before every send. Score 1 point per check. 7/7 = ship it. Below 5 = rebuild.</p>
       <p>Most teams never check it. They just hit send.</p>
       <p>If you want a full audit on one of your own emails, reply and paste it.</p>
-      <p>Alex / Strategic Flow / <a href="https://strategic-flow-audit.replit.app" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+      <p>Alex / Strategic Flow / <a href="https://audit.strategicflow.tech" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
     `)
   },
   {
@@ -26571,7 +26616,7 @@ const SEQ_EMAILS = [
       <p>Same email. Same feature. Same product. Different architecture.</p>
       <p>This is Check #1 in the Strategic Flow Audit: Filing Label Subject. A subject line that announces the topic like a folder tab instead of naming a consequence. The reader's brain filters for relevance to their situation — not product capability. One change. Different open rate.</p>
       <p>55 more rebuilds: <a href="https://strategicflow-tech.github.io/showcase/teardowns.html" style="color:#00d4c8;">https://strategicflow-tech.github.io/showcase/teardowns.html</a></p>
-      <p>Alex / Strategic Flow / <a href="https://strategic-flow-audit.replit.app" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+      <p>Alex / Strategic Flow / <a href="https://audit.strategicflow.tech" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
     `)
   },
   {
@@ -26584,7 +26629,7 @@ const SEQ_EMAILS = [
       <p>Here is why: Subject line. First line. CTA. These three decisions happen before the copy exists. If the structure is wrong, better words make no difference.</p>
       <p>A subject line that announces the feature instead of naming the consequence. A lead that opens with context instead of the reader's problem. A CTA that says "Learn more" instead of naming what the reader owns after clicking.</p>
       <p>That is not a copy problem. That is an architecture problem. And it is the only thing Strategic Flow fixes.</p>
-      <p>Alex / Strategic Flow / <a href="https://strategic-flow-audit.replit.app" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+      <p>Alex / Strategic Flow / <a href="https://audit.strategicflow.tech" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
     `)
   },
   {
@@ -26599,7 +26644,7 @@ const SEQ_EMAILS = [
          3. Generic Urgency Theatre — the CTA says "Learn more" — describing the brand's action, not the reader's gain.</p>
       <p>These three failures account for most of the conversion gap in SaaS email. The fix is not rewriting the copy. It is rebuilding the sequence of decisions that happens before the copy.</p>
       <p>Full teardown archive: <a href="https://strategicflow-tech.github.io/showcase/teardowns.html" style="color:#00d4c8;">https://strategicflow-tech.github.io/showcase/teardowns.html</a></p>
-      <p>Alex / Strategic Flow / <a href="https://strategic-flow-audit.replit.app" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+      <p>Alex / Strategic Flow / <a href="https://audit.strategicflow.tech" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
     `)
   },
   {
@@ -26614,7 +26659,7 @@ const SEQ_EMAILS = [
       <p>After the rebuild — Subject: "Your reports now update in real time — no manual refresh" — Lead: "If you have ever refreshed a dashboard three times waiting for data to load — that problem is gone." — CTA: "See my live dashboard" — Score: 9/10.</p>
       <p>Same product. Same send list. Different architecture. This is what Strategic Flow does. Not copy edits. Architecture rebuilds.</p>
       <p>Full teardown archive: <a href="https://strategicflow-tech.github.io/showcase/teardowns.html" style="color:#00d4c8;">https://strategicflow-tech.github.io/showcase/teardowns.html</a></p>
-      <p>Alex / Strategic Flow / <a href="https://strategic-flow-audit.replit.app" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+      <p>Alex / Strategic Flow / <a href="https://audit.strategicflow.tech" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
     `)
   },
   {
@@ -26630,7 +26675,7 @@ const SEQ_EMAILS = [
       <p>5 spots available.</p>
       <p>See what is included: <a href="https://strategicflow-tech.github.io/showcase/strategic-flow-pricing.html" style="color:#00d4c8;">https://strategicflow-tech.github.io/showcase/strategic-flow-pricing.html</a></p>
       <p>Reply to this email to start this week.</p>
-      <p>Alex / Strategic Flow / <a href="https://strategic-flow-audit.replit.app" style="color:#00d4c8;">strategic-flow-audit.replit.app</a></p>
+      <p>Alex / Strategic Flow / <a href="https://audit.strategicflow.tech" style="color:#00d4c8;">audit.strategicflow.tech</a></p>
     `)
   }
 ];
@@ -26690,7 +26735,7 @@ const ARCH_EMAILS = [
     subject: 'Your deep dive is ready',
     html: () => seqWrap(`
       <p>Here's the link you asked for.</p>
-      <p><a href="https://strategic-flow-audit.replit.app/architecture-layer.html" style="display:inline-block;background:#00d4c8;color:#0d1117;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;">READ THE DEEP DIVE →</a></p>
+      <p><a href="https://audit.strategicflow.tech/architecture-layer.html" style="display:inline-block;background:#00d4c8;color:#0d1117;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;">READ THE DEEP DIVE →</a></p>
       <p>Four layers. One loop. Built on the stack you already run.</p>
       <p>Reply to this email if a question comes up while you're reading it. I read every reply myself.</p>
       <p>Alex<br>Strategic Flow</p>
@@ -26716,7 +26761,7 @@ const ARCH_EMAILS = [
     subject: 'See the same thinking applied to one email',
     html: () => seqWrap(`
       <p>The deep dive was about systems. Here's the same structural thinking applied to something small enough to check in 90 seconds.</p>
-      <p><a href="https://strategic-flow-audit.replit.app/why.html" style="display:inline-block;background:#00d4c8;color:#0d1117;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;">RUN THE FREE DIAGNOSTIC →</a></p>
+      <p><a href="https://audit.strategicflow.tech/why.html" style="display:inline-block;background:#00d4c8;color:#0d1117;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:6px;font-size:14px;">RUN THE FREE DIAGNOSTIC →</a></p>
       <p>Paste your last SaaS email in. Get the score, the named failure, and the rebuild. Free, no card.</p>
       <p>Alex<br>Strategic Flow</p>
     `)
@@ -27342,7 +27387,7 @@ app.get('/subscribe/thanks', (req, res) => {
   <h1>Check your <em>inbox.</em></h1>
   <p class="sub">The checklist is on its way.</p>
   <div class="divider"></div>
-  <a href="https://strategic-flow-audit.replit.app" class="back">← Back to Strategic Flow</a>
+  <a href="https://audit.strategicflow.tech" class="back">← Back to Strategic Flow</a>
 </div>
 </body>
 </html>`);
@@ -32309,7 +32354,7 @@ setupDB().then(async () => {
       { loc: `${base}/friction-model`,                           priority: '0.8', changefreq: 'monthly' },
       { loc: `${base}/friction-model/guide`,                     priority: '0.7', changefreq: 'monthly' },
       { loc: `${base}/blog`,                                          priority: '0.8', changefreq: 'weekly'  },
-      { loc: `${base}/blog/domain-rating-explained-dr86-vs-low-dr-backlinks`, priority: '0.9', changefreq: 'monthly' },
+      { loc: `${base}/blog/domain-rating-explained-low-vs-high-dr-backlinks`, priority: '0.9', changefreq: 'monthly' },
       { loc: `${base}/blog/directory-submission-times-2026`,          priority: '0.9', changefreq: 'monthly' },
       { loc: `${base}/blog/do-ai-search-engines-crawl-saas-directories`, priority: '0.9', changefreq: 'monthly' },
       { loc: `${base}/blog/best-free-saas-directories-2026`,         priority: '0.9', changefreq: 'monthly' },
@@ -32347,7 +32392,7 @@ setupDB().then(async () => {
     try {
       const r = await pool.query(
         `SELECT id, name, vote_count FROM directory_listings
-         WHERE status='active' ORDER BY vote_count DESC NULLS LAST LIMIT 5000`
+         WHERE status='active' ORDER BY vote_count DESC NULLS LAST, id LIMIT 50000`
       );
       const base = 'https://audit.strategicflow.tech';
       const now  = new Date().toISOString().slice(0, 10);
@@ -32547,7 +32592,7 @@ setupDB().then(async () => {
             [email, domain, category, visibilityScore]
           ).catch(e => console.error('[ai-visibility-index leads insert]', e.message));
 
-          const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+          const baseUrl = PUBLIC_LINK_URL;
           const scoreLabel = visibilityScore != null ? Number(visibilityScore).toFixed(1) : '—';
           const summary = buildAiVisScanSummary(name, modelResults);
           await resend.emails.send({
@@ -33172,7 +33217,7 @@ setupDB().then(async () => {
               `INSERT INTO magic_tokens (token, email, expires_at) VALUES ($1, $2, $3)`,
               [token, email, expiresAt]
             );
-            const baseUrl = process.env.APP_URL || 'https://strategic-flow-audit.replit.app';
+            const baseUrl = PUBLIC_LINK_URL;
             await resend.emails.send({
               from: 'Strategic Flow <noreply@strategicflow.tech>',
               replyTo: 'strategicflow@proton.me',
@@ -33686,6 +33731,7 @@ full HTML body here
       content:          get('CONTENT'),
     };
     if (!article.title || !article.content) throw new Error('[blog-auto] Claude response missing required fields');
+    for (const field of ['title', 'excerpt', 'meta_description', 'content']) article[field] = removeDrClaims(article[field]);
 
     // Sanitize slug, ensure uniqueness
     let slug = (article.slug || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
@@ -34217,7 +34263,7 @@ full HTML body here
         }
         try {
           const slug = toListingSlug(listing.name, listing.id);
-          const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+          const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
            const name = listing.name;
           const canonicalFollowup = buildClaimFollowupEmail(name, listingUrl, listing.contact_email);
           await resend.emails.send({
@@ -34274,7 +34320,7 @@ full HTML body here
         }
         try {
           const slug = toListingSlug(listing.name, listing.id);
-          const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+          const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
           const name = listing.name;
           const subject = `One final note about ${name}'s ToolIndex profile`;
           const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:32px auto;color:#1a1a2e;line-height:1.7;font-size:15px;">
@@ -34307,13 +34353,13 @@ full HTML body here
 <p style="margin-top:28px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:13px;color:#555;line-height:2;">
   <strong>Alex Iliescu</strong><br>
   Strategic Flow — <a href="https://strategicflow.tech" style="color:#00d4c8;">strategicflow.tech</a><br>
-  ToolIndex — <a href="https://strategic-flow-audit.replit.app/directory" style="color:#00d4c8;">strategic-flow-audit.replit.app/directory</a><br>
+  ToolIndex — <a href="https://audit.strategicflow.tech/directory" style="color:#00d4c8;">audit.strategicflow.tech/directory</a><br>
   LinkedIn: <a href="https://www.linkedin.com/in/strategic-flow-tech" style="color:#00d4c8;">linkedin.com/in/strategic-flow-tech</a><br>
   Tenerife, Spain
 </p>
 ${buildUnsubFooterHtml(listing.contact_email)}
 </div>`;
-          const text = `Hi,\n\nTwo weeks ago we drafted ${name}'s ToolIndex profile from public information. It is still unclaimed, so the people behind the product have not had a chance to correct or complete it.\n\nIf you take ownership of the profile, you can set the wording, links, and logo yourself. The listing page includes a dofollow link to your product.\n\nWhat you can control:\n  ✓ The description and product facts\n  ✓ The logo and links attached to the profile\n  ✓ The public listing link to your product\n\nTake ownership of ${name}'s profile: ${listingUrl}\n\nClaiming is free. If the profile is already accurate, no action is needed.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://strategic-flow-audit.replit.app/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
+          const text = `Hi,\n\nTwo weeks ago we drafted ${name}'s ToolIndex profile from public information. It is still unclaimed, so the people behind the product have not had a chance to correct or complete it.\n\nIf you take ownership of the profile, you can set the wording, links, and logo yourself. The listing page includes a dofollow link to your product.\n\nWhat you can control:\n  ✓ The description and product facts\n  ✓ The logo and links attached to the profile\n  ✓ The public listing link to your product\n\nTake ownership of ${name}'s profile: ${listingUrl}\n\nClaiming is free. If the profile is already accurate, no action is needed.\n\n--\nAlex Iliescu\nStrategic Flow — strategicflow.tech\nToolIndex — https://audit.strategicflow.tech/directory\nLinkedIn: https://www.linkedin.com/in/strategic-flow-tech\nTenerife, Spain${buildUnsubFooterText(listing.contact_email)}`;
           await resend.emails.send({
             from: SENDER, to: listing.contact_email, replyTo: 'strategicflow@proton.me',
             subject, html, text,
@@ -34799,7 +34845,7 @@ ${buildUnsubFooterHtml(listing.contact_email)}
         }
         try {
           const slug = toListingSlug(listing.name, listing.id);
-          const listingUrl = `https://strategic-flow-audit.replit.app/directory/${slug}`;
+          const listingUrl = `https://audit.strategicflow.tech/directory/${slug}`;
           const { subject, html: htmlBody, text: textBody } =
             buildClaimOutreachEmail(listing.name, listingUrl, listing.ai_insights, listing.contact_email);
           const providerResult = await resend.emails.send({
