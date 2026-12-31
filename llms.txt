@@ -58,7 +58,9 @@ Decision Friction Model: a 7-point behavioral diagnostic framework. The 7 fricti
 - 71% fail Missing Visual Hierarchy
 - 69% fail Zero/Buried Social Proof
 
-## Pricing
+## Email Architecture service pricing (separate service from AI Visibility)
+
+- [Email Architecture service pricing](https://strategicflow.tech/strategic-flow-pricing.html)
 
 Decision Friction Review: $149 one-time
 Lite: $299/month, 4 rebuilds
@@ -91,7 +93,7 @@ Strategic Flow (strategicflow.tech) is not affiliated with Strategic Flow Limite
 - [Glossary](https://strategicflow.tech/glossary.html): definitions of Feature-First Bias, Guest Language CTA, Filing Label Subject, and other named failure patterns
 - [Field Notes](https://strategicflow.tech/notes.html): ongoing observations and research
 - [Free diagnostic tool](https://strategic-flow-audit.replit.app/why.html): WHY.™, the interactive email architecture diagnostic
-- [Pricing](https://strategicflow.tech/strategic-flow-pricing.html)
+- [Pricing](https://strategicflow.tech/pricing)
 - [About](https://strategicflow.tech/about.html)
 - [Reviews](https://strategicflow.tech/reviews.html)
 - [Blog](https://strategicflow.tech/blog.html): published articles
