@@ -63,82 +63,50 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is the Strategic Flow Method?",
+      "name": "What exactly does a Strategic Flow audit diagnose?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Strategic Flow Method is a 7-point behavioral diagnostic framework for B2B SaaS email conversion. It diagnoses the structural failures that stop readers from clicking after opening an email — not copy problems, not deliverability problems, but architecture problems. The 7 checks are: (1) subject line structure, (2) lead construction, (3) feature-to-outcome translation, (4) visual hierarchy, (5) before/after contrast, (6) social proof placement, (7) CTA language ownership. Each email receives a score from 1 to 10 and a named failure pattern."
+        "text": "The audit runs all 7 Decision Friction Model checks on your email and returns: a score from 1 to 10, the named failure pattern with a specific explanation of where it appears in your email, and a rebuilt version — rebuilt subject line, rebuilt lead, rebuilt CTA — delivered as finished HTML ready to paste into your ESP. This same diagnostic is also available as an MCP (Model Context Protocol) server, so an AI agent can run it directly: mcp.strategicflow.tech."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the Decision Friction Model?",
+      "name": "My open rate is fine. Why would I need an architecture audit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Decision Friction Model is the core diagnostic engine inside the Strategic Flow Method. It identifies the architectural elements in a SaaS email that interrupt, delay, or eliminate the reader's decision to act. Decision friction is structural — it lives in the order of information, the visual hierarchy, and the CTA language — not in the tone or style of the copy. The model scores each of the 7 diagnostic checkpoints and outputs a composite score from 1 to 10."
+        "text": "Open rate and click rate are caused by different things. Open rate is subject line plus sender trust. Click rate is email architecture — lead construction, visual hierarchy, CTA language. An email with a 40% open rate and a 1% click rate has a structural problem in the body, not the subject line. That structural problem has a name. The audit names it."
       }
     },
     {
       "@type": "Question",
-      "name": "What are the 7 structural failure patterns the Strategic Flow Method identifies?",
+      "name": "What is the difference between the Strategic Flow Method and a copywriting review?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The 7 named failure patterns are: (1) Guest Language CTA — CTA verb places the reader outside the action, found in 96% of audited SaaS emails. (2) Feature-First Bias — email leads with what the product does instead of what changes for the reader, found in 83%. (3) Filing Label Subject — subject line announces the topic with no consequence or curiosity gap, found in 83%. (4) Consequence-After-Caveat — outcome buried behind qualifications and context, found in 74%. (5) Missing Visual Hierarchy — flat layout with no structural priority, found in 71%. (6) Zero/Buried Social Proof — no third-party voice, named result, or specific number, found in 69%."
+        "text": "A copywriting review evaluates tone, clarity, and word choice. The Strategic Flow Method evaluates structure — the order of information, the presence or absence of specific architectural elements, and the relationship between those elements and reader behavior. Most copywriting reviews leave the architecture intact. Most architecture failures survive a copywriting review unchanged."
       }
     },
     {
       "@type": "Question",
-      "name": "What is Feature-First Bias?",
+      "name": "Does the method apply to onboarding sequences or only single emails?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Feature-First Bias is a structural email failure where the email leads with what the product does instead of what changes for the reader. The hook announces a feature — not the reader's consequence. It is an architecture problem, not a copywriting problem. Found in 83% of 67 Strategic Flow teardowns. Average original score for affected emails: 3.4/10. Average rebuilt score: 9/10."
+        "text": "Both. A single-email teardown applies all 7 checks to one email. A sequence audit — the Activation Intelligence diagnostic — maps the same checks across an entire onboarding or lifecycle sequence and identifies where the activation gap occurs across Days 1, 3, and 7. Most sequences fail at the same checkpoint on every send, compounding the conversion loss across the entire program."
       }
     },
     {
       "@type": "Question",
-      "name": "What is a Guest Language CTA?",
+      "name": "What does the rebuild include?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Guest Language CTA is a call-to-action where the verb places the reader outside the action — observing the brand's offer instead of performing their own decision. Examples: 'Learn more', 'See features', 'Explore now'. Found in 96% of 67 Strategic Flow teardowns — the single most consistent failure pattern across every industry audited. The fix is Ownership Language: 'Fix my reporting', 'See my data', 'Start my free audit'."
+        "text": "Every rebuild includes: a scored diagnostic across all 7 checkpoints, the named failure pattern with the specific instance in your email, a rebuilt subject line (consequence-first, not filing label), a rebuilt lead (reader's problem before product announcement), an ownership CTA rewrite, and finished HTML delivered the same day. Not a list of suggestions. A finished email."
       }
     },
     {
       "@type": "Question",
-      "name": "What is a Filing Label Subject line?",
+      "name": "How is this different from an ESP analytics report?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A Filing Label Subject is a subject line that announces the topic like a folder tab — no consequence, no curiosity gap, no reason to open. Examples: 'New Feature: Dashboard Update', 'Monthly Newsletter #7', 'Q1 Product Update'. Found in 83% of audited SaaS emails. The fix: replace the category label with the reader's failure state or a specific consequence."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is Consequence-After-Caveat?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Consequence-After-Caveat is an email structure where the outcome is buried behind qualifications, context, or disclaimers. The reader encounters the caveat first and the consequence second — reducing the incentive to keep reading. Found in 74% of audited SaaS emails. The fix: state the consequence in line 1, move context after."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between email architecture and email copywriting?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Email copy is tone, word choice, and style. Email architecture is the order of information — what comes first, what gets buried, what is missing entirely. Most SaaS email problems are architecture problems, not copy problems. Rewriting the copy without fixing the architecture is like repainting a house with a broken foundation. The Strategic Flow Method diagnoses architecture failures, not stylistic ones."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does the Strategic Flow Method differ from deliverability tools?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Deliverability tools fix inbox placement — whether the email arrives. The Strategic Flow Method fixes message architecture — whether the email converts after it arrives. If your open rate is acceptable but your click rate is not, the problem is not deliverability. It is structural. The Decision Friction Model diagnoses which of the 7 failure patterns is causing the conversion gap."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does a Strategic Flow email rebuild include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A Strategic Flow rebuild includes: a 1-10 score across all 7 diagnostic checkpoints, the named failure pattern with explanation, a rebuilt subject line (consequence-first), rebuilt lead construction (reader's problem before product announcement), ownership CTA rewrite, and finished HTML ready to paste into any ESP. Not suggestions. A finished email. Same day."
+        "text": "An ESP report tells you what happened: open rate, click rate, unsubscribe rate. The Strategic Flow Method tells you why it happened and which structural element caused it. An ESP report shows the symptom. The Decision Friction Model names the diagnosis and delivers the fix."
       }
     }
   ]
