@@ -3633,6 +3633,9 @@ pt:{t:'Bússola 2027',lead:'O seu ano, mês a mês: numerologia e astrologia cal
 function bsU(){return BSUI[lang]||BSUI.en}
 function bsEnc(d,n){return btoa(unescape(encodeURIComponent(d+'|'+n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function bsDec(s){try{var x=decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))),i=x.indexOf('|');return /^\d{4}-\d\d-\d\d$/.test(x.slice(0,i))?{dob:x.slice(0,i),name:x.slice(i+1)}:null}catch(e){return null}}
+function bsTL(){var o={ro:{l:'Ora nașterii (opțional)',h:'Dacă o știi, Luna din harta ta se calculează exact. Ora locală; dacă nu o știi, lasă gol.'},en:{l:'Birth time (optional)',h:'If you know it, the Moon in your chart is calculated exactly. Local time; leave empty if unknown.'},es:{l:'Hora de nacimiento (opcional)',h:'Si la sabes, la Luna de tu carta se calcula con exactitud. Hora local; déjalo vacío si no la sabes.'},pt:{l:'Hora de nascimento (opcional)',h:'Se souber, a Lua do seu mapa é calculada com exatidão. Hora local; deixe vazio se não souber.'}};return o[lang]||o.en}
+function bsTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(t||'')?t:''}
+function sfBsPatch(src){return src.replace("Date.UTC(p[0],p[1]-1,p[2],10)",function(){return "Date.UTC(p[0],p[1]-1,p[2],window.SF_BTIME?+window.SF_BTIME.slice(0,2):10,window.SF_BTIME?+window.SF_BTIME.slice(3,5):0)"}).replace("m2=sign(lon(A,'Moon',t0.AddDays(11/24)));",function(){return "m2=sign(lon(A,'Moon',t0.AddDays(11/24)));if(window.SF_BTIME){m1=m2=sign(lon(A,'Moon',t0))}"}).replace("b==='Moon'?moon+' *':",function(){return "b==='Moon'&&!window.SF_BTIME?moon+' *':"})}
 function bsValid(n,d){return /[A-Za-z]/.test(String(n).normalize('NFD'))&&/^(19|20)\d\d-\d\d-\d\d$/.test(d)&&d<='2027-12-31'}
 var BS_SIGN=[[1,20,10],[2,19,11],[3,21,0],[4,20,1],[5,21,2],[6,21,3],[7,23,4],[8,23,5],[9,23,6],[10,23,7],[11,22,8],[12,22,9]];
 var BS_SN={ro:['Berbec','Taur','Gemeni','Rac','Leu','Fecioară','Balanță','Scorpion','Săgetător','Capricorn','Vărsător','Pești'],en:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'],es:['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'],pt:['Áries','Touro','Gêmeos','Câncer','Leão','Virgem','Libra','Escorpião','Sagitário','Capricórnio','Aquário','Peixes']};
@@ -3697,7 +3700,7 @@ function busolaHTML(){
  '<h2>'+esc(x.h_how)+'</h2><ul class="bs-list">'+x.how.map(function(h){return '<li>'+esc(h)+'</li>'}).join('')+'</ul>'+
  '<h2>'+esc(x.h_steps)+'</h2><ol class="bsx-steps">'+x.steps.map(function(h){return '<li>'+esc(h)+'</li>'}).join('')+'</ol>'+
  '<h2 id="bsx-form">'+esc(x.h_form)+'</h2>'+
- '<form class="bs-card" id="bs-form" novalidate><label>'+u.name+'<input type="text" id="bs-name" maxlength="60" autocomplete="off" value="'+esc(f.name)+'"></label><label>'+u.dob+'<input type="date" id="bs-dob" min="1900-01-01" max="2027-12-31" value="'+esc(f.dob)+'"></label><button type="submit" class="btn dark">'+u.calc+'</button><p id="bs-err" role="alert"></p></form><div id="bs-prev" aria-live="polite"></div>'+
+ '<form class="bs-card" id="bs-form" novalidate><label>'+u.name+'<input type="text" id="bs-name" maxlength="60" autocomplete="off" value="'+esc(f.name)+'"></label><label>'+u.dob+'<input type="date" id="bs-dob" min="1900-01-01" max="2027-12-31" value="'+esc(f.dob)+'"></label><label>'+esc(bsTL().l)+'<input type="time" id="bs-time" value="'+esc(f.time||'')+'"><small class="muted" style="display:block;font-weight:400;margin-top:4px">'+esc(bsTL().h)+'</small></label><button type="submit" class="btn dark">'+u.calc+'</button><p id="bs-err" role="alert"></p></form><div id="bs-prev" aria-live="polite"></div>'+
  '<h2>'+esc(x.h_faq)+'</h2><div class="bsx-faq">'+x.faq.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')+'</div>'+
  '<div class="bsx-fin"><h2>'+esc(x.fin_t)+'</h2><p style="margin:0 0 8px">19 € · '+esc(u.disc)+'</p><button type="button" class="bsx-go" id="bsx-go2" style="background:#fff;color:#2E1065">'+esc(x.go)+'</button></div>'+
  '<p class="muted small">'+u.disc+' <a href="#/terms">'+ui('ft_terms')+'</a></p></div>';
@@ -3739,9 +3742,10 @@ function bsUnlock(box,sid){
   return fetch('busola/busola.enc',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('file');return r.arrayBuffer()}).then(function(buf){
    var raw=Uint8Array.from(atob(j.key),function(c){return c.charCodeAt(0)}),a=new Uint8Array(buf);
    return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))});
-  }).then(function(pt){var s=document.createElement('script');s.textContent=new TextDecoder().decode(pt);document.head.appendChild(s);if(!window.SFBusolaFull)throw new Error('run');return j});
+  }).then(function(pt){var s=document.createElement('script');s.textContent=sfBsPatch(new TextDecoder().decode(pt));document.head.appendChild(s);if(!window.SFBusolaFull)throw new Error('run');return j});
  }).then(function(j){
   var d=j.ref&&bsDec(j.ref)||sget('bs_form',null);if(!d||!bsValid(d.name,d.dob))throw new Error('data');
+  var sf=sget('bs_form',null);window.SF_BTIME=sf&&sf.dob===d.dob?bsTime(sf.time):'';
   var l=BSUI[lang]?lang:'en',html=sfLiveBusola(window.SFBusolaFull.build(d.name,d.dob,l),l),url=URL.createObjectURL(new Blob([html],{type:'text/html'})),file=u.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-')+'.html';
   box.innerHTML='<div class="bs-card"><h2>✓ '+u.ready+'</h2><p>'+esc(d.name)+'</p><a class="btn dark" href="'+url+'" target="_blank">'+u.open+'</a><a class="btn" href="'+url+'" download="'+file+'">'+u.dl+'</a><p class="muted small">'+u.how+'</p><button type="button" class="btn" id="bs-new">'+u.another+'</button></div>';
   $('#bs-new',box).onclick=function(){sset('bs_sid',null);sset('bs_form',{name:'',dob:''});show(true)};
@@ -3750,7 +3754,7 @@ function bsUnlock(box,sid){
 function bindBusola(root){
  bsxBind(root);['bsx-go','bsx-go2'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){var t=document.getElementById('bsx-form')||root;t.scrollIntoView({behavior:'smooth',block:'start'});var n=document.getElementById('bs-name');if(n)setTimeout(function(){n.focus({preventScroll:true})},500)})});
  var form=$('#bs-form',root),nm=$('#bs-name',root),dob=$('#bs-dob',root),err=$('#bs-err',root),box=$('#bs-prev',root),paid=$('#bs-paid',root),sid=bsSid();
- form.addEventListener('submit',function(e){e.preventDefault();var n=nm.value.trim(),d=dob.value;if(!bsValid(n,d)){err.textContent=bsU().bad;return}err.textContent='';sset('bs_form',{name:n,dob:d});bsPreview(box,n,d);box.scrollIntoView({behavior:'smooth',block:'start'})});
+ form.addEventListener('submit',function(e){e.preventDefault();var n=nm.value.trim(),d=dob.value,tm=bsTime($('#bs-time',root)&&$('#bs-time',root).value);if(!bsValid(n,d)){err.textContent=bsU().bad;return}err.textContent='';sset('bs_form',{name:n,dob:d,time:tm});bsPreview(box,n,d);box.scrollIntoView({behavior:'smooth',block:'start'})});
  if(sid)bsUnlock(paid,sid);
 }
 
