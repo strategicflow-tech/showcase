@@ -627,7 +627,7 @@ html{overflow-x:hidden}
 @media (max-width:600px){.nz-chip{padding:7px 11px;font-size:.86rem}.nd-pri li{padding-left:50px}}
 .mbtn{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-size:20px;line-height:1;border-radius:8px}
 .mmenu{position:fixed;top:56px;right:clamp(10px,3vw,28px);z-index:60;width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 140px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35);padding:8px;border-radius:10px}
-.mmenu[hidden]{display:none}
+.mmenu[hidden]{display:none}[hidden]{display:none!important}
 .mmenu a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:8px 12px;color:inherit;text-decoration:none;border-radius:8px;font-weight:600}
 .mmenu a:hover,.mmenu a:focus-visible{background:var(--tint)}
 .mmenu a.hl{background:var(--tint);border:1px solid var(--accent-ink);color:var(--accent-ink)}
@@ -2445,8 +2445,8 @@ function toolCross(el){
  el.innerHTML='<form class="frm" novalidate>'+fieldsHTML(true)+'<div class="row"><button class="btn primary" type="submit">'+ui('cx_go')+'</button> <button class="btn" type="button" data-act="copy" hidden>'+ui('cx_copy')+'</button> <button class="btn" type="button" data-act="prx" hidden>'+ui('rp_print')+'</button> <button class="btn" type="button" data-act="dlx" hidden>\u2b07 '+ui('rp_dl')+'</button></div></form><div class="out" aria-live="polite"></div>';
  bindProfile(el);var out=$('.out',el),cp=$('[data-act="copy"]',el),dx=$('[data-act="dlx"]',el),px=$('[data-act="prx"]',el),last=null;
  function run(){last=crossAnalyze(S.profile);S.lastCross=last;out.innerHTML=crossHTML(last);cp.hidden=!(last.nums||last.sc);dx.hidden=px.hidden=cp.hidden;}
- px.addEventListener('click',function(){printLive(ndLiveDoc(lang,ui('rp_title'),S.profile.name,crossLongHTML(last,{client:S.profile.name,date:new Date().toLocaleDateString(loc())}),'Cross'));});
- dx.addEventListener('click',function(){var nm=(S.profile.name||'cross').replace(/[^a-z0-9]+/gi,'-').toLowerCase();download('sfnn-cross-'+nm+'.html','text/html',ndLiveDoc(lang,ui('rp_title'),S.profile.name,crossLongHTML(last,{client:S.profile.name,date:new Date().toLocaleDateString(loc())}),'Cross'));});
+ px.addEventListener('click',function(){run();printLive(ndLiveDoc(lang,ui('rp_title'),S.profile.name,crossLongHTML(last,{client:S.profile.name,date:new Date().toLocaleDateString(loc())}),'Cross'));});
+ dx.addEventListener('click',function(){run();var nm=(S.profile.name||'cross').replace(/[^a-z0-9]+/gi,'-').toLowerCase();download('sfnn-cross-'+nm+'.html','text/html',ndLiveDoc(lang,ui('rp_title'),S.profile.name,crossLongHTML(last,{client:S.profile.name,date:new Date().toLocaleDateString(loc())}),'Cross'));});
  $('form',el).addEventListener('submit',function(e){e.preventDefault();run();});
  cp.addEventListener('click',function(){if(last)copyText(crossText(last),cp);});
 }
@@ -2626,11 +2626,11 @@ function toolCrosspro(el){
  if(!has('crosspro')){el.innerHTML=lockedCard('crosspro');return;}
  el.innerHTML='<form class="frm" novalidate>'+fieldsHTML(true)+'<label class="full">'+ui('rp_notes_l')+'<textarea class="notes-in" rows="3" placeholder="'+esc(ui('rp_notes_ph'))+'"></textarea></label><div class="row"><button class="btn primary" type="submit">'+ui('rp_go')+'</button> <button class="btn" type="button" data-act="print" hidden>'+ui('rp_print')+'</button> <button class="btn" type="button" data-act="dl" hidden>'+ui('rp_dl')+'</button></div></form><div class="out report" aria-live="polite"></div>';
  bindProfile(el);var out=$('.out',el),bp=$('[data-act="print"]',el),bd=$('[data-act="dl"]',el),html='';
- $('form',el).addEventListener('submit',function(e){e.preventDefault();
-  var r=crossAnalyze(S.profile);if(!r.nums&&!r.sc){out.innerHTML='<p class="warnbox">'+ui('cx_empty_p')+'</p>';return;}
-  html=crossLongHTML(r,{client:S.profile.name,date:new Date().toLocaleDateString(loc()),notes:$('.notes-in',el).value});out.innerHTML=html;bp.hidden=bd.hidden=false;});
- bp.addEventListener('click',function(){printLive(ndLiveDoc(lang,ui('rp_title'),S.profile.name,html,'Cross'));});
- bd.addEventListener('click',function(){var logo=(getComputedStyle($('.logo')||document.body).backgroundImage||'');var name=(S.profile.name||'report').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+ function gen(){var r=crossAnalyze(S.profile);if(!r.nums&&!r.sc){html='';out.innerHTML='<p class="warnbox">'+ui('cx_empty_p')+'</p>';return false;}
+  html=crossLongHTML(r,{client:S.profile.name,date:new Date().toLocaleDateString(loc()),notes:$('.notes-in',el).value});out.innerHTML=html;bp.hidden=bd.hidden=false;return true;}
+ $('form',el).addEventListener('submit',function(e){e.preventDefault();gen();});
+ bp.addEventListener('click',function(){if(!gen())return;printLive(ndLiveDoc(lang,ui('rp_title'),S.profile.name,html,'Cross'));});
+ bd.addEventListener('click',function(){if(!gen())return;var logo=(getComputedStyle($('.logo')||document.body).backgroundImage||'');var name=(S.profile.name||'report').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
   download('sfnn-'+name+'.html','text/html',ndLiveDoc(lang,ui('rp_title'),S.profile.name,html,'Cross'));});
 }
 /* ===== Numerology Deep v1.2: the expanded reading (texts live in the package) ===== */
@@ -2911,7 +2911,7 @@ function ndLiveDoc(lg,title,name,inner,kick){
  if(inner.indexOf('nd-sec')<0)inner='<section class="nd-sec"><h3>'+esc(title)+'</h3>'+inner+'</section>';
  inner=inner.replace(/<nav class="nd-nav"[\s\S]*?<\/nav>/,'').replace(/class="nd-sec"/g,'class="nd-sec rv"').replace(/class="ncard nd-card"/g,'class="ncard nd-card rv"').replace(/class="nd-period/g,'class="rv nd-period');
  var orb='<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gg"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f472b6"/></radialGradient></defs><circle class="r3" cx="100" cy="100" r="94" fill="none" stroke="#a78bfa" stroke-opacity=".5" stroke-dasharray="2 9" stroke-width="2"/><g class="r1"><circle cx="100" cy="100" r="76" fill="none" stroke="#f7d27a" stroke-opacity=".7" stroke-width="1.2"/><circle cx="100" cy="24" r="6" fill="#f7d27a"/><circle cx="176" cy="100" r="4" fill="#5eead4"/></g><g class="r2"><circle cx="100" cy="100" r="58" fill="none" stroke="#f472b6" stroke-opacity=".7" stroke-width="1.2"/><circle cx="42" cy="100" r="5" fill="#f472b6"/><circle cx="100" cy="158" r="3.5" fill="#fff"/></g><g class="core"><circle cx="100" cy="100" r="34" fill="url(#gg)"/><path d="M100 78l6 16 17 1-13 11 4 17-14-9-14 9 4-17-13-11 17-1z" fill="#2a1650"/></g></svg>';
- return '<!doctype html><!-- '+c+'. '+T.r+'. strategicflow.tech -->\n<html lang="'+lg+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="copyright" content="'+c+'"><meta name="author" content="Strategic Flow"><title>'+esc(title)+(name?' \u00b7 '+esc(name):'')+'</title><style>'+ND_LIVE_CSS+'</style></head><body><canvas id="stars"></canvas><div id="bar"></div><main><header class="hero"><div class="orb">'+orb+'</div><div class="kick">'+esc(kick||T.k)+' \u00b7 '+yr+'</div><h1>'+esc(name||title)+'</h1><div class="sub">'+esc(title)+'</div><div class="chipsrow"><span>\u2726 '+yr+'</span><span>'+esc(kick||T.k)+'</span></div></header><nav class="nav" id="nav"></nav>'+inner+'</main><footer><b>'+c+'</b> \u00b7 '+T.r+' \u00b7 strategicflow.tech/numerologie-nlp</footer><button class="dl" id="dl" type="button">\u2b07 '+T.dl+'</button><script>'+ND_LIVE_JS+'<\/script></body></html>';
+ return '<!doctype html><!-- '+c+'. '+T.r+'. strategicflow.tech -->\n<html lang="'+lg+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="copyright" content="'+c+'"><meta name="author" content="Strategic Flow"><title>'+esc(title)+(name?' \u00b7 '+esc(name):'')+'</title><style>'+ND_LIVE_CSS+'</style></head><body><canvas id="stars"></canvas><div id="bar"></div><main><header class="hero"><div class="orb">'+orb+'</div><div class="kick">'+esc(kick||T.k)+' \u00b7 '+yr+'</div><h1>'+esc(name||title)+'</h1><div class="sub">'+esc(title)+'</div><div class="chipsrow"><span>\u2726 '+yr+'</span><span>'+esc(kick||T.k)+'</span></div></header><nav class="nav" id="nav"></nav>'+inner+'</main><footer><b>'+c+'</b> \u00b7 '+T.r+' \u00b7 strategicflow.tech/numerologie-nlp</footer><button class="dl" id="dl" type="button">\u2b07 '+T.dl+'</button><script>if(location.protocol!==\'blob:\'){var b0=document.getElementById(\'dl\');if(b0)b0.style.display=\'none\'}<\/script><script>'+ND_LIVE_JS+'<\/script></body></html>';
 }
 function printLive(doc){var f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';var done=function(){setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);},800)};f.onload=function(){try{var w=f.contentWindow;w.focus();w.addEventListener('afterprint',done);setTimeout(function(){w.print();},400);setTimeout(done,120000);}catch(e){done();}};document.body.appendChild(f);f.srcdoc=doc;}
 function toolNumdeep(el){
@@ -3731,7 +3731,7 @@ function sfLiveBusola(h,l){
   .replace('<meta charset="utf-8">',function(){return '<meta charset="utf-8"><meta name="copyright" content="'+c+'"><meta name="author" content="Strategic Flow">'})
   .replace(/>strategicflow\.tech\/numerologie-nlp<\/a><em>/g,function(){return '>'+c+' \u00b7 strategicflow.tech/numerologie-nlp</a><em>'})
   .replace('</style>',function(){return '</style><style>'+SF_LIVE_CSS+'</style>'})
-  .replace(/<button class="pbtn" onclick="window\.print\(\)">[^<]*<\/button>/,function(){return '<p class="sfc">'+c+'. '+rg+'.</p><button class="pbtn" onclick="sfSaveHtml()">\u2b07 '+dl+'</button>'})
+  .replace(/<button class="pbtn" onclick="window\.print\(\)">[^<]*<\/button>/,function(){return '<p class="sfc">'+c+'. '+rg+'.</p><button class="pbtn" onclick="sfSaveHtml()">\u2b07 '+dl+'</button><script>if(location.protocol!==\'blob:\'){[].forEach.call(document.querySelectorAll(\'.pbtn\'),function(b){b.style.display=\'none\'})}<\/script>'})
   .replace(/<script>function fit\(\)[\s\S]*?<\/script>/,function(){return '<script>'+SF_LIVE_JS+'<\/script>'});
 }
 function bsUnlock(box,sid){
